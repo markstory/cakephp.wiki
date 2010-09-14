@@ -67,6 +67,7 @@ p. The core database, and cache presets will use this handler array to define th
 
 h3. Concept for handlers
 
+pre.. 
 Configure::write('Session', array(
 	...
 	'handler' => array(
@@ -79,6 +80,7 @@ Configure::write('Session', array(
 ));
 
 
+pre.. 
 Configure::write('Session', array(
 	...
 	'handler' => array(
