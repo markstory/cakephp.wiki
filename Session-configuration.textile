@@ -64,3 +64,25 @@ Configure::write('Session', array(
 ));
 
 p. The core database, and cache presets will use this handler array to define their custom save handlers as well.  Defining a handler implies that @session.save_handler@ will be set to 'user'. 
+
+h3. Concept for handlers
+
+Configure::write('Session', array(
+	...
+	'handler' => array(
+		'engine' => 'Database',
+		'model' => 'Session',
+		// Use the Session model for saving. Rely on model standards for table name etc.
+		// Unless overridden on that model in the app, as normal.
+	),
+	...
+));
+
+
+Configure::write('Session', array(
+	...
+	'handler' => array(
+		'engine' => 'PHP',
+	),
+	...
+));
