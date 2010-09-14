@@ -1,0 +1,62 @@
+h3. Session Configuration
+
+Session configuration is currently scattered across several settings, and is fairly incomplete, and inconsistent with the granularity of control afforded.  CakePHP is founded on conventions over configuration, and I think any replacement solution for session configuration should keep that idea in mind.
+
+h3. Current Configuration options
+
+* @Session.save@ - how to save sessions. Implements different handlers, and allows for custom user handlers. Which do not benefit from any conventions.
+* @Session.model, Session.table, Session.database@ - All related to database sessions, that are enabled by Session.save == database.
+* @Session.cookie@ - Change the name of the session cookie.
+* @Session.timeout@ - A modifier value for session timeouts, and in 1.3 cookie timeouts.
+* @Session.start@ - Do you actually want to use the sessions you configured, automatically?
+* @Session.checkAgent@ - Should the user agent be checked, on each request.
+* @Security.level@ - A big factor in session configuration, even though its not called that.
+
+h3. Limitations with the current configuration
+
+There are a few issues with the current session configuration and implementation.
+
+* Db/Cache Sessions are mixed in with other Session related features.  I think these should be separated, as they are different roles and responsibilities.
+* Needing to set additional ini flags and attempting to use a core session macro is not possible.
+* Controlling the https flag for sessions requires a full custom handler.
+* Core and userland configurations are two totally separate code paths, meaning a reasonable amount of duplication to make changes.
+
+
+h3. Suggestions for improvement
+
+Unify the way core built in configurations and userland configurations work, providing one way of working will make things easier to test, level the playing field, and force the setup to be flexible.  Configuration should be done in one place and all settings controlled by that configuration.
+
+A basic configuration could look like.
+
+pre.. 
+Configure::write('Session', array(
+	'userAgent' => false,
+	'cookie' => 'my_cookie',
+	'timeout' => 600, //no multipliers used.
+	'handler' => 'php', // Built in handlers would be php, cake, database
+	'ini' => array(
+		'cookie_secure' => 1,
+		'use_trans_sid' => 0
+	)
+));
+
+p. Handlers, can either be a string that is a preset config file, or a custom user preset file. Built in session config files, could be stored in @app/config/session/cake.php@ Handlers can also be arrays, which allows you to map class methods into the @session_save_handler@.
+
+pre.. 
+Configure::write('Session', array(
+	'userAgent' => false,
+	'cookie' => 'my_cookie',
+	'timeout' => 600, //no multipliers used.
+	'handler' => array(
+		array('Foo', 'open'),
+		array('Foo', 'close'),
+		array('Foo', 'read'),
+		array('Foo', 'write'),
+		array('Foo', 'destroy'),
+		array('Foo', 'gc'),
+	),
+	'ini' => array(
+		'cookie_secure' => 1,
+		'use_trans_sid' => 0
+	)
+));
