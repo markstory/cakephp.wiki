@@ -33,6 +33,7 @@ HelperCollection provides an API similar to @BehaviorCollection@, but for managi
 * @enabled($name)@ Get a list of enabled helpers.  Helpers that are not enabled will not have callbacks fired on them. If a name is passed in a boolean will be returned indicating whether or not the helper is enabled.
 * @enable($name)@ Re-enables a helper.  Enabled helpers have callbacks fired on them.
 * @disable($name)@ Disables a helper.  Disabled helpers do not have callbacks fired on them.
+* @trigger($callback, $params)@ Trigger a callback on all the enabled helpers.
 
 All of the following are run from inside a view/element/layout.
 
@@ -109,6 +110,7 @@ Inside a controller @$this->Component@ has been renamed to @$this->Components@ t
 * @enabled($name)@ Get a list of enabled components.  Components that are not enabled will not have callbacks fired on them. If a name is passed in a boolean will be returned indicating whether or not the component is enabled.
 * @enable($name)@ Re-enables a component.  Enabled components have callbacks fired on them.
 * @disable($name)@ Disables a component.  Disabled components do not have callbacks fired on them.
+* @trigger($callback, $params)@ Trigger a callback on all the enabled components.
 
 h4. Disabling callbacks on a component
 
