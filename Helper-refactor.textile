@@ -84,7 +84,7 @@ All userland components should now extend Component.  In addition if your compon
 
 <pre>
 function __construct(ComponentCollection $collection, $settings = array()) {
-		
+	
 }
 </pre>
 
@@ -100,4 +100,10 @@ Much like helpers you can now create Components on demand easily by using the lo
 
 <pre>
 $Prg = $this->Components->load('Prg');
+</pre>
+
+By leaving the 3rd parameter (default to true).  Runtime loaded components will have all future callbacks triggered on them.  You can exclude components from callbacks by either using @$this->Components->disable('Prg');@ or by setting the third parameter to false.
+
+<pre>
+$Prg = $this->Components->load('Prg', array(), false);
 </pre>
