@@ -73,8 +73,9 @@ Configure::write('Session', array(
 	'handler' => array(
 		'engine' => 'Database',
 		'model' => 'Session',
-		// Use the Session model for saving. Rely on model standards for table name etc.
-		// Unless overridden on that model in the app, as normal.
+		// Use the Session model for saving. Rely on model standards
+		// for table name etc. Unless overridden on that model in the app,
+		// as normal.
 	),
 	...
 ));
