@@ -64,3 +64,40 @@ h4. Added methods
 h3. View->Helpers
 
 By default View objects contain a @HelperCollection@ in @$this->Helpers@.
+
+
+h2. Component Refactor
+
+Components were refactored in 2.0 to solve a number of inconsistencies and provide a more uniform API.  In the past @Component@ was the loader and manager of Components for a Controller.  In 2.0 @ComponentCollection@ takes over that responsibility and @Component@ is now a base class for components.  This unifies the API between Helpers and Components as a collection.  It also makes the longstanding mistake of having Components extending Component result it errors.
+
+h3. $this->Component --> $this->Components
+
+Inside a controller @$this->Component@ has been renamed to @$this->Components@ this makes it more uniform with Behaviors and Helpers.
+
+h3. Deprecated callbacks removed
+
+All the deprecated callbacks in Component have not been transfered to ComponentCollection. Instead you should use the @trigger()@ method to interact with callbacks.
+
+h3. Component as a base class and a new constructor
+
+All userland components should now extend Component.  In addition if your components declare a constructor, you should be sure to update that constructor to reflect the new signature.
+
+<pre>
+	function __construct(ComponentCollection $collection, $settings = array()) {
+		
+	}
+</pre>
+
+As with helpers is important to call @parent::__construct()@ in components with overridden constructors. Settings for a component are also passed into the constructor now, and not the @initialize()@ callback.  This makes getting well constructed objects easier, and allows the base class to handle setting the properties up.
+
+h3. Component components are now lazy loaded.
+
+Components used by a Component are now lazy loaded through @__get()@.  All components of the same name are still references of each other.
+
+h3. Loading Components on demand
+
+Much like helpers you can now create Components on demand easily by using the load method of the ComponentCollection.
+
+<pre>
+	$Prg = $this->Components->load('Prg');
+</pre>
