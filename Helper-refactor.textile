@@ -10,7 +10,7 @@ The motivations for refactoring this functionality came from a few issues.
 
 h3. View no longer registered in ClassRegistry
 
-The view being registered ClassRegistry invited abuse and effectively created global variables. This can promote brittle and bad designs.  In 2.0 each Helper receives the current @View@ instance in its constructor.  This allows helpers access to the view in a similar fashion as in the past, without creating global symbols. 
+The view being registered ClassRegistry invited abuse and effectively created global variables. This can promote brittle and bad designs.  In 2.0 each Helper receives the current @View@ instance in its constructor.  This allows helpers access to the view in a similar fashion as in the past, without creating global symbols.  You can access the view instance at @$this->_View@ in any helper.
 
 h3. Constructors changed
 
