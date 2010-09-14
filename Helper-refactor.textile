@@ -1,0 +1,66 @@
+h2. Helper refactor
+
+Helpers along with components were dramatically rebuilt in 2.0.  @View@ is no longer responsible for loading and constructing helpers.  After examining the responsibilities of each class involved in the View layer, it became clear that View was handling much more than a single task.  The responsibility of creating helpers is very similar to that of building components.  That responsibility has been shifted out to @HelperCollection@.  HelperCollection is responsible for loading and constructing helpers, as well as triggering callbacks on helpers.  By default View creates a HelperCollection in its constructor, and uses it for subsequent operations.
+
+The motivations for refactoring this functionality came from a few issues.
+
+* View being registered in ClassRegistry could cause registry poisoning issues when requestAction or the EmailComponent were used.
+* View being accessible as a global symbol invited abuse.
+* Helpers were not self contained.  After constructing a helper, you had to manually construct several other objects in order to get a functioning object.
+
+h3. View no longer registered in ClassRegistry
+
+The view being registered ClassRegistry invited abuse and effectively created global variables. This can promote brittle and bad designs.  In 2.0 each Helper receives the current @View@ instance in its constructor.  This allows helpers access to the view in a similar fashion as in the past, without creating global symbols. 
+
+h3. Constructors changed
+
+In order to facilitate the changes made above, helper constructors should now have a signature like 
+
+<pre>
+function __construct(View $View, $settings = array())
+</pre>
+
+When overriding the constructor you should always call @parent::__construct@ as well.  @Helper::__construct@ stores the view instance at @$this->_View@ for later reference.
+
+h3. Helper helpers lazy load
+
+A benefit from using HelperCollection to manage Helpers, is that Helpers inside helpers now lazy load.  This should create faster running scripts when all the inner helpers are not accessed.
+
+h3. Loading helpers on demand
+
+You can now load individual Helpers on-demand using @View::loadHelper()@.  This method attaches the Helper to the HelperCollection and returns the helper as well.
+
+<pre>
+$Media = $this->loadHelper('Media.Media');
+</pre>
+
+The Media helper will now be inside @$Media@ and available as @$this->Media@.  loadHelper() also takes an array of settings as the second parameter for helpers that need configuration arrays.
+
+h3. HelperCollection
+
+HelperCollection is a new class introduced in 2.0.  It is responsible for constructing helpers and maintaining already loaded helpers.  It also handles triggering callbacks on all the enabled helpers.  It provides an API similar to @BehaviorCollection@
+
+* @load($name, $settings = array(), $attach = true)@  Load is used to load individual helpers, and provide them with settings.
+* @unload($name)@ Remove a helper from the collection.
+* @attached()@ Get a list of attached helpers.
+* @enabled($name)@ Get a list of enabled helpers.  Helpers that are not enabled will not have callbacks fired on them. If a name is passed in a boolean will be returned indicating whether or not the helper is enabled.
+* @enable($name)@ Re-enables a helper.  Enabled helpers have callbacks fired on them.
+* @disable($name)@ Disables a helper.  Disabled helpers do not have callbacks fired on them.
+
+h3. View API changes
+
+As methods were moved around @View@ lost some methods, and gained a few others.
+
+h4. Removed methods
+
+* @View::_triggerHelpers()@ Use @$this->Helpers->trigger()@ instead.
+* @View::_loadHelpers()@ Use @$this->loadHelpers()@ instead.  Helpers now lazy load their own helpers now.
+
+h4. Added methods
+
+* @View::loadHelper($name, $settings = array(), $attach = true);@ Load a single helper.
+* @View::loadHelpers()@ Loads all the helpers indicated in @View::$helpers@.
+
+h3. View->Helpers
+
+By default View objects contain a @HelperCollection@ in @$this->Helpers@.
