@@ -107,3 +107,8 @@ By leaving the 3rd parameter (default to true).  Runtime loaded components will 
 <pre>
 $Prg = $this->Components->load('Prg', array(), false);
 </pre>
+
+
+h3. Task Refactor
+
+Tasks have also been removed from the ClassRegistry.  Instead Tasks are put into a @TaskCollection@ object attached to the @ShellDispatcher@ for a given command.  The TaskCollection for a command is used to load and construct tasks.  In addition you can use it to load tasks at runtime. If you need to access the TaskCollection inside a shell,  use @$this->Dispatch->getTaskCollection()@.
