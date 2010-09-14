@@ -24,7 +24,7 @@ There are a few issues with the current session configuration and implementation
 
 h3. Suggestions for improvement
 
-Unify the way core built in configurations and userland configurations work, providing one way of working will make things easier to test, level the playing field, and force the setup to be flexible.  Configuration should be done in one place and all settings controlled by that configuration.
+Unify the way core built in configurations and user-land configurations work, providing one way of working will make things easier to test, level the playing field, and force the setup to be flexible.  Configuration should be done in one place and all settings controlled by that configuration.
 
 A basic configuration could look like.
 
@@ -65,9 +65,78 @@ Configure::write('Session', array(
 
 p. The core database, and cache presets will use this handler array to define their custom save handlers as well.  Defining a handler implies that @session.save_handler@ will be set to 'user'. Handlers can also use an 'engine' key instead of defining 5 callbacks.  This engine key should be set to a classname that implements @CakeSessionHandlerInterface@.  Implementing this interface will allow CakeSession to automatically map the methods for the handler.  Both the core Cache and Database session handlers use this method for saving sessions.
 
+
+h2. Session Changes in 2.0
+
+CakeSession and SessionComponent have been simplified and made more flexible for 2.0.  A number of hidden magic parts have been removed, and replaced with a more 'what you type is what you get' system.  These changes also give you more control and flexibility in configuring your session, without sacrificing the ease of just getting sessions working the CakePHP has always offered.
+
+
+h3. Session Configuration
+
+Session configuration is still stored in @Configure@.  The number of configuration options have been expanded and made more simple. A laundry list of all available is:
+
+* @Session.cookie@ - Change the name of the session cookie.
+* @Session.timeout@ - The number of *minutes* you want sessions to last.
+* @Session.cookieTimeout@ - The number of *minutes* you want sessions to last.  If this is undefined, the value from @Session.timeout@ will be used.
+* @Session.checkAgent@ - Should the user agent be checked, on each request.  If the useragent does not match the session will be destroyed.
+* @Session.harden@ - Should sessions be hardened?  Hardening a session used to only be available when @Security.level@ was set to high.  Enabling this setting, turns on automatic renewal of sessions, and sessionids that change frequently.
+* @Session.defaults@ - Allows you to use one the built-in default session configurations as a base for your session configuration.
+* @Session.handler@ - Allows you to define a custom session handler. The core database and cache session handlers use this.  This option replaces @Session.save@ in previous versions. See below for additional information on Session handlers.
+* @Session.ini@ - Allows you to set additional session ini settings for your config.  This combined with @Session.handler@ replace the custom session handling features of previous versions.
+
+h3. Using defaults
+
+CakePHP comes with several built in session configurations.  You can either use these as the basis for your session configuration, or you can create a fully custom solution.  To use defaults, simply set the 'defaults' key to the name of the default you want to use.  You can then override any sub setting by declaring it in your Session config.
+
+pre.. 
+Configure::write('Session', array(
+	'defaults' => 'php'
+));
+
+p. The above will use the built-in 'php' session configuration.  You could augment part or all of it by doing the following:
+
+pre.. 
+Configure::write('Session', array(
+	'defaults' => 'php',
+	'cookie' => 'my_app',
+	'timeout' => 4320 //3 days
+));
+
+p. The above overrides the timeout and cookie name for the 'php' session configuration.  The built-in configurations are:
+
+* `php` - Saves sessions with the standard settings in your php.ini file.
+* `cake` - Saves sessions as files inside @app/tmp/sessions@.  This is a good option when on hosts that don't allow you to write outside your own home dir.
+* `database` - Use the built in database sessions. See below for more information.
+* `cache` - Use the built in cache sessions. See below for more information.
+
+h3. Session Handlers
+
+Session handlers can also be defined in the session config array.  When defined they allow you to map the various @session_save_handler@ values to a class or object you want to use for session saving. There are two ways to use the 'handler'.  The first is to provide an array with 5 callables.  These callables are then applied to @session_set_save_handler@.
+
+pre.. 
+Configure::write('Session', array(
+	'userAgent' => false,
+	'cookie' => 'my_cookie',
+	'timeout' => 600,
+	'handler' => array(
+		array('Foo', 'open'),
+		array('Foo', 'close'),
+		array('Foo', 'read'),
+		array('Foo', 'write'),
+		array('Foo', 'destroy'),
+		array('Foo', 'gc'),
+	),
+	'ini' => array(
+		'cookie_secure' => 1,
+		'use_trans_sid' => 0
+	)
+));
+
+p. The second mode is to define an 'engine' key.  This key should be a classname that implements @CakeSessionHandlerInterface@.  Implementing this interface will allow CakeSession to automatically map the methods for the handler.  Both the core Cache and Database session handlers use this method for saving sessions.  Additional settings for the handler should be placed inside the handler array.
+
 h3. CakeSessionHandlerInterface
 
-This interface is used for all custom session handlers inside CakePHP, and can be used to create custom userland session handlers.  Simply implement the interface in your class and set @Session.handler.engine@  to the classname you've created.  CakePHP will attempt to load the handler from inside @app/libs/session/$classname.php@.  So if your classname is @AppSessionHandler@ the file should be @app/libs/session/AppSessionHandler.php@.
+This interface is used for all custom session handlers inside CakePHP, and can be used to create custom user land session handlers.  Simply implement the interface in your class and set @Session.handler.engine@  to the classname you've created.  CakePHP will attempt to load the handler from inside @app/libs/session/$classname.php@.  So if your classname is @AppSessionHandler@ the file should be @app/libs/session/app_session_handler.php@.
 
 h3. Database sessions
 
