@@ -83,9 +83,9 @@ h3. Component as a base class and a new constructor
 All userland components should now extend Component.  In addition if your components declare a constructor, you should be sure to update that constructor to reflect the new signature.
 
 <pre>
-	function __construct(ComponentCollection $collection, $settings = array()) {
+function __construct(ComponentCollection $collection, $settings = array()) {
 		
-	}
+}
 </pre>
 
 As with helpers is important to call @parent::__construct()@ in components with overridden constructors. Settings for a component are also passed into the constructor now, and not the @initialize()@ callback.  This makes getting well constructed objects easier, and allows the base class to handle setting the properties up.
@@ -99,5 +99,5 @@ h3. Loading Components on demand
 Much like helpers you can now create Components on demand easily by using the load method of the ComponentCollection.
 
 <pre>
-	$Prg = $this->Components->load('Prg');
+$Prg = $this->Components->load('Prg');
 </pre>
