@@ -1,6 +1,6 @@
 h3. Session Configuration
 
-Session configuration is currently scattered across several settings, and is fairly incomplete, and inconsistent with the granularity of control afforded.  CakePHP is founded on conventions over configuration, and I think any replacement solution for session configuration should keep that idea in mind.
+Session configuration historically has been scattered across several settings, is fairly incomplete, and inconsistent with the granularity of control afforded.  CakePHP is founded on conventions over configuration, and any replacement solution for session configuration should keep that idea in mind.
 
 h3. Current Configuration options
 
@@ -20,51 +20,6 @@ There are a few issues with the current session configuration and implementation
 * Needing to set additional ini flags and attempting to use a core session macro is not possible.
 * Controlling the https flag for sessions requires a full custom handler.
 * Core and userland configurations are two totally separate code paths, meaning a reasonable amount of duplication to make changes.
-
-
-h3. Suggestions for improvement
-
-Unify the way core built in configurations and user-land configurations work, providing one way of working will make things easier to test, level the playing field, and force the setup to be flexible.  Configuration should be done in one place and all settings controlled by that configuration.
-
-A basic configuration could look like.
-
-pre.. 
-Configure::write('Session', array(
-	'userAgent' => false,
-	'cookie' => 'my_cookie',
-	'timeout' => 600, //no multipliers used.
-	'defaults' => 'php', // Built in default config sets would be php, cake, database
-	'ini' => array(
-		'cookie_secure' => 1,
-		'use_trans_sid' => 0
-	)
-));
-
-p. The defaults key defines a file that contains a set of defaults that you want to use as a baseline for you session configuration.  CakePHP's core will come with several built in presets, and users could create their own. Built in session config files, could be stored in @app/config/session/cake.php@.  These files would simply return an array of data to be merged with the provided array when configuring the session.  If no defaults are used, only the provided values will be used.
-
-Handlers can also be defined in the session config array.  When defined they allow you to map the various session_save_handler values to a class or object you want to use for session saving.
-
-pre.. 
-Configure::write('Session', array(
-	'userAgent' => false,
-	'cookie' => 'my_cookie',
-	'timeout' => 600, //no multipliers used.
-	'handler' => array(
-		array('Foo', 'open'),
-		array('Foo', 'close'),
-		array('Foo', 'read'),
-		array('Foo', 'write'),
-		array('Foo', 'destroy'),
-		array('Foo', 'gc'),
-	),
-	'ini' => array(
-		'cookie_secure' => 1,
-		'use_trans_sid' => 0
-	)
-));
-
-p. The core database, and cache presets will use this handler array to define their custom save handlers as well.  Defining a handler implies that @session.save_handler@ will be set to 'user'. Handlers can also use an 'engine' key instead of defining 5 callbacks.  This engine key should be set to a classname that implements @CakeSessionHandlerInterface@.  Implementing this interface will allow CakeSession to automatically map the methods for the handler.  Both the core Cache and Database session handlers use this method for saving sessions.
-
 
 h2. Session Changes in 2.0
 
