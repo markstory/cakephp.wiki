@@ -63,4 +63,4 @@ Configure::write('Session', array(
 	)
 ));
 
-The core database, and cache presets will use this handler array to define their custom save handlers as well.  Defining a handler implies that @session.save_handler@ will be set to 'user'. 
+p. The core database, and cache presets will use this handler array to define their custom save handlers as well.  Defining a handler implies that @session.save_handler@ will be set to 'user'. 
