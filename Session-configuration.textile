@@ -33,14 +33,16 @@ Configure::write('Session', array(
 	'userAgent' => false,
 	'cookie' => 'my_cookie',
 	'timeout' => 600, //no multipliers used.
-	'handler' => 'php', // Built in handlers would be php, cake, database
+	'defaults' => 'php', // Built in default config sets would be php, cake, database
 	'ini' => array(
 		'cookie_secure' => 1,
 		'use_trans_sid' => 0
 	)
 ));
 
-p. Handlers, can either be a string that is a preset config file, or a custom user preset file. Built in session config files, could be stored in @app/config/session/cake.php@ Handlers can also be arrays, which allows you to map class methods into the @session_save_handler@.
+p. The defaults key defines a file that contains a set of defaults that you want to use as a baseline for you session configuration.  CakePHP's core will come with several built in presets, and users could create their own. Built in session config files, could be stored in @app/config/session/cake.php@.  These files would simply return an array of data to be merged with the provided array when configuring the session.  If no defaults are used, only the provided values will be used.
+
+Handlers can also be defined in the session config array.  When defined they allow you to map the various session_save_handler values to a class or object you want to use for session saving.
 
 pre.. 
 Configure::write('Session', array(
@@ -60,3 +62,5 @@ Configure::write('Session', array(
 		'use_trans_sid' => 0
 	)
 ));
+
+The core database, and cache presets will use this handler array to define their custom save handlers as well.  Defining a handler implies that @session.save_handler@ will be set to 'user'. 
