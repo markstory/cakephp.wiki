@@ -67,7 +67,7 @@ p. The core database, and cache presets will use this handler array to define th
 
 h3. CakeSessionHandlerInterface
 
-This interface is used for all custom session handlers inside CakePHP, and can be used to create custom userland session handlers.  Simply implement the interface in your class and set @Session.handler.engine@  to the classname you've created.  CakePHP will attempt to load the handler from inside @app/config/session/$classname.php@.  So if your classname is @AppSessionHandler@ the file should be @app/config/session/AppSessionHandler.php@.
+This interface is used for all custom session handlers inside CakePHP, and can be used to create custom userland session handlers.  Simply implement the interface in your class and set @Session.handler.engine@  to the classname you've created.  CakePHP will attempt to load the handler from inside @app/libs/session/$classname.php@.  So if your classname is @AppSessionHandler@ the file should be @app/libs/session/AppSessionHandler.php@.
 
 h3. Database sessions
 
