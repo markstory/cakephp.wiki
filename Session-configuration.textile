@@ -79,7 +79,7 @@ Session configuration is still stored in @Configure@.  The number of configurati
 * @Session.timeout@ - The number of *minutes* you want sessions to last.
 * @Session.cookieTimeout@ - The number of *minutes* you want sessions to last.  If this is undefined, the value from @Session.timeout@ will be used.
 * @Session.checkAgent@ - Should the user agent be checked, on each request.  If the useragent does not match the session will be destroyed.
-* @Session.harden@ - Should sessions be hardened?  Hardening a session used to only be available when @Security.level@ was set to high.  Enabling this setting, turns on automatic renewal of sessions, and sessionids that change frequently.
+* @Session.autoRegenerate@ - Auto regeneration used to only be available when @Security.level@ was set to high.  Enabling this setting, turns on automatic renewal of sessions, and sessionids that change frequently.
 * @Session.defaults@ - Allows you to use one the built-in default session configurations as a base for your session configuration.
 * @Session.handler@ - Allows you to define a custom session handler. The core database and cache session handlers use this.  This option replaces @Session.save@ in previous versions. See below for additional information on Session handlers.
 * @Session.ini@ - Allows you to set additional session ini settings for your config.  This combined with @Session.handler@ replace the custom session handling features of previous versions.
