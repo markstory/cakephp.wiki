@@ -1,6 +1,19 @@
-h2. Helper refactor
+h2. Helper, Behavior, Component and Task refactor
 
-Helpers along with components were dramatically rebuilt in 2.0.  @View@ is no longer responsible for loading and constructing helpers.  After examining the responsibilities of each class involved in the View layer, it became clear that View was handling much more than a single task.  The responsibility of creating helpers is very similar to that of building components.  That responsibility has been shifted out to @HelperCollection@.  HelperCollection is responsible for loading and constructing helpers, as well as triggering callbacks on helpers.  By default View creates a HelperCollection in its constructor, and uses it for subsequent operations.
+Helpers, behaviors, components, and tasks were restructured for 2.0. After examining the various things these objects did, there were some striking similarities.  All the object types except Tasks provided callbacks and custom methods.  However, the loading and usage of callbacks was slightly different in each case.  For 2.0 these different loading/callback triggering API's were simplified and made uniform.  Using @BehaviorCollection@ as the base of how things should work.  Each object type now has a Collection object.  This collection object is responsible for loading, unloading and triggering callbacks.  The Collection object API looks like:
+
+* @load()@ - Load a new object, and add it to the collection
+* @unload()@ - Remove an object from the collection
+* @trigger()@ - Trigger a callback on all objects in the collection.
+* @enable()@ - Enables a disabled object in the collection
+* @disable()@ - Disable an object in the collection
+* @attached()@ - Get the names of the attached objects, or find out if a specific object is attached.
+* @enabled()@ - Get the names of the enabled objects, or find out if a specific object is enabled.
+
+
+h3. HelperCollection
+
+After examining the responsibilities of each class involved in the View layer, it became clear that View was handling much more than a single task. The responsibility of creating helpers, is not central to what View does, and was moved into HelperCollection. HelperCollection is responsible for loading and constructing helpers, as well as triggering callbacks on helpers.  By default View creates a HelperCollection in its constructor, and uses it for subsequent operations.  The HelperCollection for a view can be found at @$this->Helpers@
 
 The motivations for refactoring this functionality came from a few issues.
 
@@ -8,37 +21,11 @@ The motivations for refactoring this functionality came from a few issues.
 * View being accessible as a global symbol invited abuse.
 * Helpers were not self contained.  After constructing a helper, you had to manually construct several other objects in order to get a functioning object.
 
-h3. View no longer registered in ClassRegistry
+The refactoring to HelperCollection solved all of the above issues as well as provided additional new features, such as lazy loading.
 
-The view being registered ClassRegistry invited abuse and effectively created global variables. This can promote brittle and bad designs.  In 2.0 each Helper receives the current @View@ instance in its constructor.  This allows helpers access to the view in a similar fashion as in the past, without creating global symbols.  You can access the view instance at @$this->_View@ in any helper.
+h3. Using HelperCollection
 
-h3. Constructors changed
-
-In order to facilitate the changes made above, helper constructors should now have a signature like 
-
-<pre>
-function __construct(View $View, $settings = array())
-</pre>
-
-When overriding the constructor you should always call @parent::__construct@ as well.  @Helper::__construct@ stores the view instance at @$this->_View@ for later reference.
-
-h3. Helper helpers lazy load
-
-A benefit from using HelperCollection to manage Helpers, is that Helpers inside helpers now lazy load.  This should create faster running scripts when all the inner helpers are not accessed.
-
-h3. Loading helpers on demand
-
-You can now load individual Helpers on-demand using @View::loadHelper()@.  This method attaches the Helper to the HelperCollection and returns the helper as well.
-
-<pre>
-$Media = $this->loadHelper('Media.Media');
-</pre>
-
-The Media helper will now be inside @$Media@ and available as @$this->Media@.  loadHelper() also takes an array of settings as the second parameter for helpers that need configuration arrays.
-
-h3. HelperCollection
-
-HelperCollection is a new class introduced in 2.0.  It is responsible for constructing helpers and maintaining already loaded helpers.  It also handles triggering callbacks on all the enabled helpers.  It provides an API similar to @BehaviorCollection@
+HelperCollection provides an API similar to @BehaviorCollection@, but for managing helpers.
 
 * @load($name, $settings = array(), $attach = true)@  Load is used to load individual helpers, and provide them with settings.
 * @unload($name)@ Remove a helper from the collection.
@@ -46,6 +33,48 @@ HelperCollection is a new class introduced in 2.0.  It is responsible for constr
 * @enabled($name)@ Get a list of enabled helpers.  Helpers that are not enabled will not have callbacks fired on them. If a name is passed in a boolean will be returned indicating whether or not the helper is enabled.
 * @enable($name)@ Re-enables a helper.  Enabled helpers have callbacks fired on them.
 * @disable($name)@ Disables a helper.  Disabled helpers do not have callbacks fired on them.
+
+All of the following are run from inside a view/element/layout.
+
+h4. Loading helpers on demand in the View
+
+You can now load individual Helpers on-demand using @View::loadHelper()@.  This method attaches the Helper to the HelperCollection and returns the helper as well.
+
+<pre>
+$Media = $this->loadHelper('Media.Media');
+// or
+$Media = $this->Helpers->load('Media');
+</pre>
+
+The Media helper will now be inside @$Media@ and available as @$this->Media@.  View::loadHelper() is provided as a wrapper method to be used by helpers to load additional helpers.  Both load methods also takes an array of settings as the second parameter for helpers that need configuration arrays.
+
+h4. Disabling callbacks on a helper
+
+<pre>
+$this->Helpers->disable('Html');
+</pre>
+
+The HtmlHelper will no longer have view callbacks triggered on it.  You will however be able to use its methods normally.
+
+h3. View no longer registered in ClassRegistry
+
+The view being registered ClassRegistry invited abuse and effectively created a global symbol.  In 2.0 each Helper receives the current @View@ instance in its constructor.  This allows helpers access to the view in a similar fashion as in the past, without creating global symbols.  You can access the view instance at @$this->_View@ in any helper.
+
+h3. Helper constructors changed
+
+In order to facilitate the changes made above, helper constructors should now have a signature like 
+
+<pre>
+function __construct(View $View, $settings = array())
+</pre>
+
+When overriding the constructor you should always call @parent::__construct@ as well.  @Helper::__construct@ stores the view instance at @$this->_View@ for later reference.  The settings are not handled by the parent constructor.
+
+h3. Helper of helpers load lazily
+
+A benefit from using HelperCollection to manage Helpers, is that Helpers inside helpers now load lazily.  This should help create faster running scripts when all the inner helpers are not accessed.  The first time a helper's helper is accessed it will be created/loaded from the View's HelperCollection.  These changes do not affect that only one of each helper is loaded per HelperCollection.  As in previous versions of CakePHP, all helpers of the same name are references to one another.
+
+
 
 h3. View API changes
 
@@ -68,19 +97,40 @@ By default View objects contain a @HelperCollection@ in @$this->Helpers@.
 
 h2. Component Refactor
 
-Components were refactored in 2.0 to solve a number of inconsistencies and provide a more uniform API.  In the past @Component@ was the loader and manager of Components for a Controller.  In 2.0 @ComponentCollection@ takes over that responsibility and @Component@ is now a base class for components.  This unifies the API between Helpers and Components as a collection.  It also makes the longstanding mistake of having Components extending Component result it errors.
+Components were refactored in 2.0 to solve a number of inconsistencies and provide a more uniform API.  In the past @Component@ was the loader and manager of Components for a Controller.  In 2.0 @ComponentCollection@ takes over that responsibility and @Component@ is now a base class for components.  This unifies the API between Helpers and Components as a collection.
 
 h3. $this->Component --> $this->Components
 
-Inside a controller @$this->Component@ has been renamed to @$this->Components@ this makes it more uniform with Behaviors and Helpers.
+Inside a controller @$this->Component@ has been renamed to @$this->Components@ this makes it more uniform with Behaviors and Helpers.  @$this->Components@ is a ComponentCollection instance.  ComponentCollection provides the following methods.
+
+* @load($name, $settings = array(), $attach = true)@  Load is used to load individual components, and provide them with settings.
+* @unload($name)@ Remove a component from the collection.
+* @attached()@ Get a list of attached components.
+* @enabled($name)@ Get a list of enabled components.  Components that are not enabled will not have callbacks fired on them. If a name is passed in a boolean will be returned indicating whether or not the component is enabled.
+* @enable($name)@ Re-enables a component.  Enabled components have callbacks fired on them.
+* @disable($name)@ Disables a component.  Disabled components do not have callbacks fired on them.
+
+h4. Disabling callbacks on a component
+
+<pre>
+$this->Components->disable('Cookie');
+</pre>
+
+The CookieComponent will no longer have view callbacks triggered on it.  You will however be able to use its methods normally.
 
 h3. Deprecated callbacks removed
 
-All the deprecated callbacks in Component have not been transfered to ComponentCollection. Instead you should use the @trigger()@ method to interact with callbacks.
+All the deprecated callbacks in Component have not been transferred to ComponentCollection. Instead you should use the @trigger()@ method to interact with callbacks.  If you need to trigger a callback you could do so by calling
+
+<pre>
+$this->Components->trigger('someCallback', array(&$this));
+</pre>
+
+Keep in mind that all components must implement the callbacks you want to trigger.  If they don't an error will be raised.
 
 h3. Component as a base class and a new constructor
 
-All userland components should now extend Component.  In addition if your components declare a constructor, you should be sure to update that constructor to reflect the new signature.
+All userland components should now extend @Component@.  In addition if your components declare a constructor, you should be sure to update that constructor to reflect the new signature.
 
 <pre>
 function __construct(ComponentCollection $collection, $settings = array()) {
@@ -90,9 +140,9 @@ function __construct(ComponentCollection $collection, $settings = array()) {
 
 As with helpers is important to call @parent::__construct()@ in components with overridden constructors. Settings for a component are also passed into the constructor now, and not the @initialize()@ callback.  This makes getting well constructed objects easier, and allows the base class to handle setting the properties up.
 
-h3. Component components are now lazy loaded.
+h3. Component components are now loaded lazily
 
-Components used by a Component are now lazy loaded through @__get()@.  All components of the same name are still references of each other.
+Components used by a Component are now lazy loaded through @__get()@.  All components of the same name are still references of each other, and each component will only be constructed once per request.
 
 h3. Loading Components on demand
 
@@ -112,3 +162,7 @@ $Prg = $this->Components->load('Prg', array(), false);
 h3. Task Refactor
 
 Tasks have also been removed from the ClassRegistry.  Instead Tasks are put into a @TaskCollection@ object attached to the @ShellDispatcher@ for a given command.  The TaskCollection for a command is used to load and construct tasks.  In addition you can use it to load tasks at runtime. If you need to access the TaskCollection inside a shell,  use @$this->Dispatch->getTaskCollection()@.
+
+h4. Using plugin tasks
+
+With TaskCollection, using plugin tasks is quite simple.  You just declare them in the $tasks array like any other Task.  The TaskCollection, will find and construct the desired task.
