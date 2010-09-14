@@ -132,7 +132,10 @@ Configure::write('Session', array(
 	)
 ));
 
-p. The second mode is to define an 'engine' key.  This key should be a classname that implements @CakeSessionHandlerInterface@.  Implementing this interface will allow CakeSession to automatically map the methods for the handler.  Both the core Cache and Database session handlers use this method for saving sessions.  Additional settings for the handler should be placed inside the handler array.
+p. The second mode is to define an 'engine' key.  This key should be a classname that implements @CakeSessionHandlerInterface@.  Implementing this interface will allow CakeSession to automatically map the methods for the handler.  Both the core Cache and Database session handlers use this method for saving sessions.  Additional settings for the handler should be placed inside the handler array.  You can then read those values out from inside your handler.
+
+You can also use session handlers from inside plugins.  By setting the engine to something like @MyPlugin.PluginSessionHandler@.  This will load and use the @PluginSessionHandler@ class from inside the MyPlugin of your application.
+
 
 h3. CakeSessionHandlerInterface
 
