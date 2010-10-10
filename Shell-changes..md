@@ -1,0 +1,112 @@
+### Shell changes
+
+- Shells no longer have an AppModel instance.  This AppModel instance was not correctly built and was problematic
+- Shell::_loadDbConfig() has been removed.  It was not generic enough to stay in Shell.
+- Shells no longer use $this->Dispatcher to access stdin, stdout, and stderr.  They have ConsoleOutput and ConsoleInput objects to handle that now.
+- Shells lazy load tasks, and use TaskCollection to provide a consistent interface for on the fly loading of tasks 
+- ShellDispatcher no longer has stdout, stdin, stderr file handles.
+
+
+## ConsoleOutput
+
+ConsoleOutput is a new class for 2.0.  It encapsulates styling and outputting content from shells.  It replaces the `stderr()` and `stdout()` methods on `ShellDispatcher`.  Usually you won't have to directly interact with it, as you can just use the `out()`, `err()` and `error()` methods on your Shell.  The addition of ConsoleOutput means you can now style console output using [ansi colours](http://en.wikipedia.org/wiki/ANSI_escape_code) and formatting.
+
+### Styling output
+
+Styling output is done by including tags - just like html - in your output.  ConsoleOutput will replace these tags with the correct ansi code sequence, or remove the tags if you are on a console that doesn't support ansi codes. There are several built in styles, and you can create more.  The built in ones are
+
+- `error` Error messages. Red underlined text.
+- `warning` Warning messages. Yellow text.
+- `info` Informational messages. Cyan text.
+- `comment` Additional text. Blue text.
+
+You can create additional styles using `$this->stdout->styles()`.  To declare a new output style you could do:
+
+	$this->stdout->styles('flashy', array('text' => 'magenta', 'blink' => true));
+
+This would then allow you to use a `<flashy>` tag in your shell output, and if ansi colours are enabled, the following would be rendered as blinking magenta text `$this->out('<flashy>Whoooa</flashy> Something went wrong');`.  When defining styles you can use the following colours for the `text` and `background` attributes:
+
+- black
+- red
+- green
+- yellow
+- blue
+- magenta
+- cyan
+- white
+
+You can also use the following options as boolean switches, setting them to a truthy value enables them.
+
+- bold
+- underline
+- blink
+- reverse
+
+Adding a style makes it available on all instances of ConsoleOutput as well, so you don't have to redeclare styles for both stdout and stderr objects.
+
+## Console Input
+
+Console input replaces `ShellDispatcher::stdin()` and is just a simple wrapper around the filehandle for `php://stdin`.
+
+## ConsoleOptionParser
+
+Console option parsing in CakePHP has always been a little bit different from everything else on the command line.  For 2.0 `ConsoleOptionParser` helps provide a more familiar command line option and argument parser. It greatly enhances the option parsing in CakePHP and allows you to easily generate help output which has always been another sore point for CakePHP console applications.
+
+### Configuring the ConsoleOptionParser
+
+The console framework gets your shell's option parser by calling `$this->getOptionParser()`.  Overriding this method allows you to configure the OptionParser to match the expected inputs of your shell.  You can also configure subcommand option parsers, which allow you to have different option parsers for subcommands and tasks.  The ConsoleOptionParser implements a fluent interface and includes methods for easily setting multiple options/arguments at once.
+
+	function getOptionParser() {
+		$parser = parent::getOptionParser();
+		//configure parser
+		return $parser;
+	}
+
+### Adding arguments
+
+Positional arguments are frequently used in command line tools, and `ConsoleOptionParser` allows you to define positional arguments as well as make them required.  You can add arguments one at a time with `$parser->addArgument();` or multiple at once with `$parser->addArguments();`
+
+	$parser->addArgument('model', array('help' => 'The model to bake'));
+
+You can use the following options when creating an argument:
+
+- `help` The help text to display for this argument.
+- `required` Whether this parameter is required.
+- `index` The index for the arg, if left undefined the argument will be put onto the end of the arguments. If you define the same index twice the first option will be overwritten.
+
+Arguments that have been marked as required will throw an exception when parsing the command if they have been omitted. So you don't have to handle that in your shell.
+
+### Adding Options
+
+Options or flags are also frequently used in command line tools.  In the past CakePHP only supported one format of option `-foo`.  This style of option is unlike most other command line tools, and no support for short aliases was provided.  `ConsoleOptionParser` supports creating options with short aliases, supplying defaults and creating boolean switches. Options are created with either `$parser->addOption()` or `$parser->addOptions()`.
+
+	$parser->addOption('connection', array(
+		'short' => 'c'
+		'help' => 'connection',
+		'default' => 'default'
+	));
+
+The above would allow you to use either `cake myshell --connection=other`, `cake myshell --connection other`, or `cake myshell -c other` when invoking the shell.  You can also create boolean switches, these switches do not consume values, and their presence just enables them in the parsed parameters.
+
+	$parser->addOption('no-commit', array('boolean' => true));
+
+With this option, when calling a shell like `cake myshell --no-commit something` the no-commit param would have a value of true, and 'something' would be a treated as a positional argument.  The built-in `--help`, `--verbose`, and `--quiet` options use this feature.
+
+When creating options you can use the following options to define the behavior of the option:
+
+- `short` - The single letter variant for this option, leave undefined for none.
+- `help` - Help text for this option.  Used when generating help for the option.
+- `default` - The default value for this option.  If not defined the default will be true.
+- `boolean` - The option uses no value, its just a boolean switch. Defaults to false.
+
+
+### Adding subcommands
+
+Console applications are often made of subcommands, and these subcommands may require special option parsing and have their own help.  A perfect example of this is `bake`.  Bake is made of many separate tasks that all have their own help and options.  `ConsoleOptionParser` allows you to define subcommands and provide command specific option parsers so the shell knows how to parse commands for its tasks.
+
+	$parser->addSubcommand('model', array(
+		'help' => 'Bake a model',
+		'parser' => $this->Model->getOptionParser()
+	));
+
+The above is an example of how could provide help and a specialized option parser for a shell's task. By calling the Task's `getOptionParser()` we don't have to duplicate the option parser generation, or mix concerns in our shell.  Adding subcommands in this way has two advantages.  First it lets your shell easily document its subcommands in the generated help, and it also allows easy access to the subcommand help.  With the above subcommand created you could call `cake myshell --help` and see the list of subcommands, and also run `cake myshell model --help` to view the help for just the model task.
