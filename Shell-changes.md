@@ -56,7 +56,7 @@ Console option parsing in CakePHP has always been a little bit different from ev
 
 The console framework gets your shell's option parser by calling `$this->getOptionParser()`.  Overriding this method allows you to configure the OptionParser to match the expected inputs of your shell.  You can also configure subcommand option parsers, which allow you to have different option parsers for subcommands and tasks.  The ConsoleOptionParser implements a fluent interface and includes methods for easily setting multiple options/arguments at once.
 
-	function getOptionParser() {
+	public function getOptionParser() {
 		$parser = parent::getOptionParser();
 		//configure parser
 		return $parser;
