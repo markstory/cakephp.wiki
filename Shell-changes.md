@@ -77,6 +77,16 @@ You can use the following options when creating an argument:
 
 Arguments that have been marked as required will throw an exception when parsing the command if they have been omitted. So you don't have to handle that in your shell.
 
+If you have an array with multiple arguments you can use `$parser->addArguments()` to add multiple arguments at once.
+
+	$parser->addArguments(array(
+		'node', array('help' => 'The node to create', 'required' => true),
+		'parent' => array('help' => 'The parent node', 'required' => true)
+	));
+
+As with all the builder methods on ConsoleOptionParser, addArguments can be used as part of a fluent method chain.
+
+
 ### Adding Options
 
 Options or flags are also frequently used in command line tools.  In the past CakePHP only supported one format of option `-foo`.  This style of option is unlike most other command line tools, and no support for short aliases was provided.  `ConsoleOptionParser` supports creating options with short aliases, supplying defaults and creating boolean switches. Options are created with either `$parser->addOption()` or `$parser->addOptions()`.
@@ -101,6 +111,15 @@ When creating options you can use the following options to define the behavior o
 - `boolean` - The option uses no value, its just a boolean switch. Defaults to false.
 - `choices` An array of valid choices for this option.  If left empty all values are valid. An exception will be raised when parse() encounters an invalid value.
 
+If you have an array with multiple options you can use `$parser->addOptions()` to add multiple options at once.
+
+	$parser->addOptions(array(
+		'node', array('short' => 'n', 'help' => 'The node to create'),
+		'parent' => array('short' => 'p', 'help' => 'The parent node')
+	));
+
+As with all the builder methods on ConsoleOptionParser, addOptions is can be used as part of a fluent method chain.
+
 
 ### Adding subcommands
 
@@ -117,6 +136,8 @@ When defining a subcommand you can use the following options:
 
 - `help` - Help text for the subcommand.
 - `parser` - A ConsoleOptionParser for the subcommand.  This allows you to create method specific option parsers.  When help is generated for a subcommand, if a parser is present it will be used. You can also supply the parser as an array that is compatible with `ConsoleOptionParser::buildFromArray()`
+
+Adding subcommands can be done as part of a fluent method chain.
 
 ### Building a ConsoleOptionParser from an array
 
@@ -138,6 +159,45 @@ As previously mentioned, when creating subcommand option parsers you can define 
 		)
 	));
 
-Inside the parser spec, you can define keys for `definition`, `arguments`, `options`, and `epilog`.  You cannot define subcommands inside an array style builder.
+Inside the parser spec, you can define keys for `definition`, `arguments`, `options`, and `epilog`.  You cannot define subcommands inside an array style builder.  The values for arguments, and options, should follow the format that ConsoleOptionParser::addArguments() and ConsoleOptionParser::addOptions use.  You can also use buildFromArray on its own, to build an option parser.
 
+	public function getOptionParser() {
+		return ConsoleOptionParser::buildFromArray(array(
+			'description' => array(
+				__("Use this command to grant ACL permissions. Once executed, the ARO "),
+				__("specified (and its children, if any) will have ALLOW access to the"),
+				__("specified ACO action (and the ACO's children, if any).")
+			),
+			'arguments' => array(
+				'aro' => array('help' => __('ARO to check.'), 'required' => true),
+				'aco' => array('help' => __('ACO to check.'), 'required' => true),
+				'action' => array('help' => __('Action to check'))
+			)
+		));
+	}
+
+### Configuring an option parser with the fluent interface
+
+All of the methods that configure an option parser can be chained, allowing you to define an entire option parser in one series of method calls.
+
+	$parser->addArgument('type', array(
+		'help' => 'Either a full path or type of class (model, behavior, controller, component, view, helper)'
+	))->addArgument('className', array(
+		'help' => 'A CakePHP core class name (e.g: Component, HtmlHelper).'
+	))->addOption('method', array(
+		'short' => 'm',
+		'help' => __('The specific method you want help on.')
+	))->description(__('Lookup doc block comments for classes in CakePHP.'));
+
+The methods that allow chaining are:
+
+- description()
+- epilog()
+- command()
+- addArgument()
+- addArguments()
+- addOption()
+- addOptions()
+- addSubcommand()
+- addSubcommands()
 
