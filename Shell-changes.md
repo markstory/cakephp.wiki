@@ -5,6 +5,13 @@
 - Shells no longer use $this->Dispatcher to access stdin, stdout, and stderr.  They have ConsoleOutput and ConsoleInput objects to handle that now.
 - Shells lazy load tasks, and use TaskCollection to provide a consistent interface for on the fly loading of tasks 
 - ShellDispatcher no longer has stdout, stdin, stderr file handles.
+- Controller task no longer takes `public` and `admin` as passed arguments.  They are now options, indicated like `--admin` and `--public`
+
+## Lib changes
+
+### String::wrap()
+
+`String::wrap()` was added to help making fixed width formatting of text easier. Its used in Shells whenever you use `Shell::wrapText()`
 
 
 ## ConsoleOutput
@@ -86,6 +93,17 @@ If you have an array with multiple arguments you can use `$parser->addArguments(
 
 As with all the builder methods on ConsoleOptionParser, addArguments can be used as part of a fluent method chain.
 
+#### Validating arguments
+
+In the past you could use `Shell::_checkArgs()` to check that you had received the correct number of arguments.  In 2.0 Shell::_checkArgs() has been removed. Instead you should use the `required` flag when creating arguments, and use sub-parsers for individual commands on your shell.  Additional you can use `choices` to force an argument to be from a list of valid choices.
+
+	$parser->addArgument('type', array(
+		'help' => 'The type of node to interact with.',
+		'required' => true,
+		'choices' => array('aro', 'aco')
+	));
+
+The above will create an argument that is required and has validation on the input.  If the argument is either missing, or has an incorrect value an exception will be raised and the shell will be stopped.
 
 ### Adding Options
 
@@ -120,6 +138,31 @@ If you have an array with multiple options you can use `$parser->addOptions()` t
 
 As with all the builder methods on ConsoleOptionParser, addOptions is can be used as part of a fluent method chain.
 
+### Validating options
+
+Options can be provided with a set of choices much like positional arguments can be.  When an option has defined choices, those are the only valid choices for an option.  All other values will raise an `InvalidArgumentException`.
+
+	$parser->addOption('accept', array(
+		'help' => 'What version to accept.',
+		'choices' => array('working', 'theirs', 'mine')
+	));
+
+### Using boolean options
+
+Options can be defined as boolean options, which are useful when you need to create some flag options.  Like options with defaults, boolean options always include themselves into the parsed parameters.  When the flags are present they are set to true, when they are absent false.
+
+	$parser->addOption('verbose', array(
+		'help' => 'Enable verbose output.',
+		'boolean' => true
+	));
+
+The following option would result in `$this->params['verbose']` always being available.  This lets you omit `empty()` or `isset()` checks for boolean flags.
+
+	if ($this->params['verbose']) {
+		// do something
+	}
+
+Since the boolean options are always defined as `true` or `false` you can omit additional check methods.
 
 ### Adding subcommands
 
