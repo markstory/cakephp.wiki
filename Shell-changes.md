@@ -1,18 +1,72 @@
-### Shell changes
+## Console changes
 
-- Shells no longer have an AppModel instance.  This AppModel instance was not correctly built and was problematic
-- Shell::_loadDbConfig() has been removed.  It was not generic enough to stay in Shell.
-- Shells no longer use $this->Dispatcher to access stdin, stdout, and stderr.  They have ConsoleOutput and ConsoleInput objects to handle that now.
-- Shells lazy load tasks, and use TaskCollection to provide a consistent interface for on the fly loading of tasks 
-- ShellDispatcher no longer has stdout, stdin, stderr file handles.
-- Controller task no longer takes `public` and `admin` as passed arguments.  They are now options, indicated like `--admin` and `--public`
+### app/console
 
-## Lib changes
+app/console is a new directory in 2.0.  It contains a cake executable for windows and *nix system.  This removes the need to add cake to your PATH in order to easily access the cake console.  From inside an app dir.
+
+	console/cake bake
+
+Would start up the bake shell.
+
+### app/console/shells
+
+Application shells no longer live in `app/vendors/shells`.  They should be moved to `app/console/shells`.  CakePHP will still look for shells in `app/vendors/shells`, but support for is deprecated and will be dropped next version.
+
+### Backwards incompatible Shell API changes
+
+- Shell no longer has an `AppModel` instance.  This `AppModel` instance was not correctly built and was problematic
+- `Shell::_loadDbConfig()` has been removed.  It was not generic enough to stay in Shell.  You can use the `DbConfigTask` if you need to ask the user to create a db config.
+- Shells no longer use `$this->Dispatcher` to access stdin, stdout, and stderr.  They have `ConsoleOutput` and `ConsoleInput` objects to handle that now.
+- Shells lazy load tasks, and use `TaskCollection` to provide an interface similar to that used for Helpers, Components, and Behaviors for on the fly loading of tasks.
+- `Shell::$command` has been removed.
+- `Shell::$shell` has been removed.
+- `Shell::_checkArgs()` has been removed. Configure a `ConsoleOptionParser`
+
+### Backwards incompatible ShellDispatcher API changes
+
+- `ShellDispatcher` no longer has stdout, stdin, stderr file handles.
+- `ShellDispatcher::$shell` has been removed.
+- `ShellDispatcher::$shellClass` has been removed.
+- `ShellDispatcher::$shellName` has been removed.
+- `ShellDispatcher::$shellCommand` has been removed.
+- `ShellDispatcher::$shellPaths` has been removed, use `App::path('shells');` instead.
+- ShellDispatcher no longer uses 'help' as a magic method that has special status. Instead use the `--help/-h` options, and an option parser.
+
+### Backwards incompatible Shell Changes
+
+- Bake's ControllerTask no longer takes `public` and `admin` as passed arguments.  They are now options, indicated like `--admin` and `--public`
+
+Its recommended that you use the help on shells you use to see what if any parameters have changed.
+
+
+## New Lib features
 
 ### String::wrap()
 
 `String::wrap()` was added to help making fixed width formatting of text easier. Its used in Shells whenever you use `Shell::wrapText()`
 
+## New Console/Shell Features
+
+CakePHP has had a console framework since 1.2.  For 2.0 that framework was heavily re-factored and de-coupled. Several features have been introduced as separate classes.
+
+- ConsoleOutput - For outputting console content.
+- ConsoleInput - For getting user input in the console.
+- ConsoleOptionParser - For defining command line API's to your shells, and providing help and parameter validation.
+- TaskCollection - A loader for loading tasks.
+
+Additional new features have been introduced on `Shell` as well.
+
+### Plugin tasks
+
+Tasks can now be loaded from plugins using the plugin dot syntax.
+
+	public $tasks = array('ProgressBar.ProgressBar');
+
+Would allow your Shell/Task to access $this->ProgressBar which will load and construct the task from inside the ProgressBar Task.
+
+### Task chains can be infinite in depth
+
+Previously getting Tasks of Tasks working required some workarounds.  Tasks and Shells now use TaskCollection to lazily load tasks.  This allows task chains to be traversed indefinitely.
 
 ## ConsoleOutput
 
