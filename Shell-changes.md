@@ -298,3 +298,72 @@ The methods that allow chaining are:
 - addSubcommand()
 - addSubcommands()
 
+## Getting help from shells
+
+With the addition of ConsoleOptionParser getting help from shells is done in a consistent and uniform way. By using the `--help` or -`h` option you can view the help for any core shell, and any shell that implements a ConsoleOptionParser.
+
+    cake bake --help
+    cake bake -h
+
+Would both generate the help for bake.  If the shell supports subcommands you can get help for those in a similar fashion.
+
+    cake bake model --help
+    cake bake model -h
+
+This would get you the help specific to bake's model task.
+
+### Getting help as XML
+
+When building automated tools or development tools that need to interact with CakePHP shells, its nice to have help available in a machine parseable format.  The ConsoleOptionParser can provide help in xml by setting an additional argument.
+
+    cake bake --help xml
+    cake bake -h xml
+
+The above would return an XML document with the generated help, options, arguments and subcommands for the selected shell.  A sample XML document would look like:
+
+```xml
+<?xml version="1.0"?>
+<shell>
+	<commmand>bake fixture</commmand>
+	<description>Generate fixtures for use with the test suite. You can use `bake fixture all` to bake all fixtures.</description>
+	<epilog>Omitting all arguments and options will enter into an interactive mode.</epilog>
+	<subcommands/>
+	<options>
+		<option name="--help" short="-h" boolean="1">
+			<default/>
+			<choices/>
+		</option>
+		<option name="--verbose" short="-v" boolean="1">
+			<default/>
+			<choices/>
+		</option>
+		<option name="--quiet" short="-q" boolean="1">
+			<default/>
+			<choices/>
+		</option>
+		<option name="--count" short="-n" boolean="">
+			<default>10</default>
+			<choices/>
+		</option>
+		<option name="--connection" short="-c" boolean="">
+			<default>default</default>
+			<choices/>
+		</option>
+		<option name="--plugin" short="-p" boolean="">
+			<default/>
+			<choices/>
+		</option>
+		<option name="--records" short="-r" boolean="1">
+			<default/>
+			<choices/>
+		</option>
+	</options>
+	<arguments>
+		<argument name="name" help="Name of the fixture to bake. Can use Plugin.name to bake plugin fixtures." required="">
+			<choices/>
+		</argument>
+	</arguments>
+</shell>
+```
+
+
