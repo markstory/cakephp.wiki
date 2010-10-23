@@ -1,20 +1,5 @@
 ## Console changes
 
-### app/console
-
-app/console is a new directory in 2.0.  It contains a cake executable for windows and *nix system.  This removes the need to add cake to your PATH in order to easily access the cake console.  From inside an app dir.
-
-	console/cake bake
-
-Would start up the bake shell.
-
-### app/console/shells
-
-Application shells no longer live in `app/vendors/shells`.  They should be moved to `app/console/shells`.  CakePHP will still look for shells in `app/vendors/shells`, but support for is deprecated and will be dropped next version.  Additionally you can put tasks and templates in app/console.
-
-- app/console/shells/tasks - Where shells live
-- app/console/shells/templates/<name> - Application specific code generation templates.
-
 ### Backwards incompatible Shell API changes
 
 - Shell no longer has an `AppModel` instance.  This `AppModel` instance was not correctly built and was problematic
@@ -41,6 +26,21 @@ Application shells no longer live in `app/vendors/shells`.  They should be moved
 
 Its recommended that you use the help on shells you use to see what if any parameters have changed.
 
+### app/console
+
+app/console is a new directory in 2.0.  It contains a cake executable for windows and *nix system.  This removes the need to add cake to your PATH in order to easily access the cake console.  From inside an app dir.
+
+	console/cake bake
+
+Would start up the bake shell.
+
+### app/console/shells
+
+Application shells no longer live in `app/vendors/shells`.  They should be moved to `app/console/shells`.  CakePHP will still look for shells in `app/vendors/shells`, but support for is deprecated and will be dropped next version.  Additionally you can put tasks and templates in app/console.
+
+- app/console/shells/tasks - Where shells live
+- app/console/shells/templates/<name> - Application specific code generation templates.
+
 
 ## New Lib features
 
@@ -66,6 +66,10 @@ Tasks can now be loaded from plugins using the plugin dot syntax.
 	public $tasks = array('ProgressBar.ProgressBar');
 
 Would allow your Shell/Task to access $this->ProgressBar which will load and construct the task from inside the ProgressBar Task.
+
+### Plugin shells
+
+Plugin shells should also be moved to `$plugin_name/console/shells/` instead of `$plugin_name/vendors/shells`. This was done to make the directories more consistent with app, and cake internals.
 
 ### Task chains can be infinite in depth
 
