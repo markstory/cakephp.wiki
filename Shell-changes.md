@@ -41,6 +41,9 @@ Application shells no longer live in `app/vendors/shells`.  They should be moved
 - app/console/shells/tasks - Where shells live
 - app/console/shells/templates/<name> - Application specific code generation templates.
 
+### Plugin shells
+
+Plugin shells should also be moved to `$plugin_name/console/shells/` instead of `$plugin_name/vendors/shells`. This was done to make the directories more consistent with app, and cake internals.
 
 ## New Lib features
 
@@ -66,10 +69,6 @@ Tasks can now be loaded from plugins using the plugin dot syntax.
 	public $tasks = array('ProgressBar.ProgressBar');
 
 Would allow your Shell/Task to access $this->ProgressBar which will load and construct the task from inside the ProgressBar Task.
-
-### Plugin shells
-
-Plugin shells should also be moved to `$plugin_name/console/shells/` instead of `$plugin_name/vendors/shells`. This was done to make the directories more consistent with app, and cake internals.
 
 ### Task chains can be infinite in depth
 
