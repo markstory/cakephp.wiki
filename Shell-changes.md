@@ -74,6 +74,17 @@ Would allow your Shell/Task to access $this->ProgressBar which will load and con
 
 Previously getting Tasks of Tasks working required some workarounds.  Tasks and Shells now use TaskCollection to lazily load tasks.  This allows task chains to be traversed indefinitely.
 
+### Loading tasks on the fly with TaskCollection
+
+You can load tasks on the fly using the Task collection object.  You can load tasks that were not declared in `$tasks` this way.
+
+	$Project = $this->Tasks->load('Project');
+
+Would load and return a `ProjectTask` instance.  You can load tasks from plugins using 
+
+	$ProgressBar = $this->Tasks->load('ProgressBar.ProgressBar');
+
+
 ## ConsoleOutput
 
 ConsoleOutput is a new class for 2.0.  It encapsulates styling and outputting content from shells.  It replaces the `stderr()` and `stdout()` methods on `ShellDispatcher`.  Usually you won't have to directly interact with it, as you can just use the `out()`, `err()` and `error()` methods on your Shell.  The addition of ConsoleOutput means you can now style console output using [ansi colours](http://en.wikipedia.org/wiki/ANSI_escape_code) and formatting.
