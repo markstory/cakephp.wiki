@@ -10,7 +10,10 @@ Would start up the bake shell.
 
 ### app/console/shells
 
-Application shells no longer live in `app/vendors/shells`.  They should be moved to `app/console/shells`.  CakePHP will still look for shells in `app/vendors/shells`, but support for is deprecated and will be dropped next version.
+Application shells no longer live in `app/vendors/shells`.  They should be moved to `app/console/shells`.  CakePHP will still look for shells in `app/vendors/shells`, but support for is deprecated and will be dropped next version.  Additionally you can put tasks and templates in app/console.
+
+- app/console/shells/tasks - Where shells live
+- app/console/shells/templates/<name> - Application specific code generation templates.
 
 ### Backwards incompatible Shell API changes
 
@@ -18,9 +21,9 @@ Application shells no longer live in `app/vendors/shells`.  They should be moved
 - `Shell::_loadDbConfig()` has been removed.  It was not generic enough to stay in Shell.  You can use the `DbConfigTask` if you need to ask the user to create a db config.
 - Shells no longer use `$this->Dispatcher` to access stdin, stdout, and stderr.  They have `ConsoleOutput` and `ConsoleInput` objects to handle that now.
 - Shells lazy load tasks, and use `TaskCollection` to provide an interface similar to that used for Helpers, Components, and Behaviors for on the fly loading of tasks.
-- `Shell::$command` has been removed.
 - `Shell::$shell` has been removed.
 - `Shell::_checkArgs()` has been removed. Configure a `ConsoleOptionParser`
+- Shells no longer have direct access to `ShellDispatcher`.  You should use the `ConsoleInput`, and `ConsoleOutput` objects instead.  If you need to dispatch other shells, see the section on 'Invoking other shells from your shell'.
 
 ### Backwards incompatible ShellDispatcher API changes
 
@@ -104,6 +107,21 @@ You can also use the following options as boolean switches, setting them to a tr
 - reverse
 
 Adding a style makes it available on all instances of ConsoleOutput as well, so you don't have to redeclare styles for both stdout and stderr objects.
+
+### Turning off colouring
+
+Although colouring is pretty awesome, there may be times when you want to turn it off, or force it on.
+
+	$this->output->outputAs(ConsoleOutput::RAW);
+
+The above will put the output object into raw output mode.  In raw output mode, no styling is done at all.  There are three modes you can use.
+
+- `ConsoleOutput::RAW` - Raw output, no styling or formatting will be done. This is a good mode to use if you are outputting XML or, want to debug why your styling isn't working.
+- `ConsoleOutput::PLAIN` - Plain text output, known style tags will be stripped from the output.
+- `ConsoleOutput::COLOR` - Output with color escape codes in place.
+
+By default on *nix systems ConsoleOutput objects default to colour output.  On windows systems, plain output is the default unless the `ANSICON` environment variable is present. 
+
 
 ## Console Input
 
@@ -314,7 +332,7 @@ This would get you the help specific to bake's model task.
 
 ### Getting help as XML
 
-When building automated tools or development tools that need to interact with CakePHP shells, its nice to have help available in a machine parseable format.  The ConsoleOptionParser can provide help in xml by setting an additional argument.
+When building automated tools or development tools that need to interact with CakePHP shells, its nice to have help available in a machine parse-able format.  The ConsoleOptionParser can provide help in xml by setting an additional argument.
 
     cake bake --help xml
     cake bake -h xml
@@ -365,5 +383,14 @@ The above would return an XML document with the generated help, options, argumen
 	</arguments>
 </shell>
 ```
+### Invoking other shells from your shell
 
+Shells no longer have direct access to the ShellDispatcher any more through `$this->Dispatch`.  There are still many cases where you will want to invoke one shell from another though.  `Shell::dispatchShell()` gives you the ability to call other shells by providing the `argv` for the sub shell.  You can provide arguments and options either as var argsor as a string.
 
+	// As a string
+	$this->dispatchShell('schema create Blog --plugin Blog');
+	
+	// As an array
+	$this->dispatchShell('schema', 'create',  'Blog', '--plugin',  'Blog');
+
+The above shows how you can call the schema shell to create the schema for a plugin from inside your plugin's shell.
