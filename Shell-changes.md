@@ -51,6 +51,19 @@ Plugin shells should also be moved to `$plugin_name/console/shells/` instead of 
 
 `String::wrap()` was added to help making fixed width formatting of text easier. Its used in Shells whenever you use `Shell::wrapText()`
 
+### debug()
+
+`debug()` no longer outputs html in the console.  Instead it makes output like the following
+
+	########## DEBUG ##########
+	Array
+	(
+	    [0] => test
+	)
+	###########################
+
+This should improve readability of `debug()` on the command line.
+
 ## New Console/Shell Features
 
 CakePHP has had a console framework since 1.2.  For 2.0 that framework was heavily re-factored and de-coupled. Several features have been introduced as separate classes.
