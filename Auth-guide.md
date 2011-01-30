@@ -15,7 +15,9 @@ By default `AuthComponent` uses `FormAuthenticate`.
 
 ### Configuring Authentication handlers
 
-You can configure multiple authentication handlers in your controllers `beforeFilter` or, in the `$components` array.  You can pass configuration information into each authentication object, using an array.
+You configure authentication handlers using `$this->Auth->authenticate`.  You can configure one or many handlers for authentication.  Using multiple handlers allows you to support different ways of logging users in.  When logging users in, authentication handlers are checked in the order they are declared.  Once one handler is able to identify the user, no other handlers will be checked.  Conversely you can halt all authentication by throwing an exception.  You will need to catch any thrown exceptions, and handle them as needed.
+
+You can configure authentication handlers in your controller's `beforeFilter` or, in the `$components` array.  You can pass configuration information into each authentication object, using an array.
 
 	<?php
 	// Basic setup
@@ -88,11 +90,27 @@ When authenticating users, attached authentication objects are checked in the or
 
 The above code, will attempt to log a user in using the POST data, and if successful redirect the user to either the last page they were visiting, or `AuthComponent::$loginRedirect`.  If the login is unsuccessful, a flash message is set.
 
+### Using Digest and Basic Authentication for logging in
+
+Because basic and digest authentication don't require an initial POST to be performed before they initiate the login sequence, your `login()` function will look a bit different than when using `FormAuthentication`.
+
+	<?php
+	public function login() {
+		if ($this->Auth->login()) {
+			return $this->redirect($this->Auth->redirect());
+		} else {
+			$this->Session->setFlash(__('Username or password is incorrect'), 'default', array(), 'auth');
+		}
+	}
+
+**Note** One caveat to using Basic and Digest authentication with `AuthComponent`, is that clients **must** support using cookies.
+
+Clients that do not support cookies will end up doing numerous redirects back to the login method for each request they try to do.
+
 
 ### Displaying auth related flash messages
 
 In order to display the session error messages that Auth generates, you need to add the following code to your layout. Add the following two lines to the views/layouts/default.ctp file in the body section preferable before the content_for_layout line.
-
 
 	<?php
 	echo $session->flash();
@@ -109,7 +127,7 @@ In addition to the flash message settings you can customize other error messages
 
 	<?php
 	$this->Auth->authError = "This error shows up with the user tries to access a part of the website that is protected.";
-	
+
 
 
 ### Hashing passwords
@@ -180,6 +198,74 @@ Eventually you'll want a quick way to de-authenticate someone, and redirect them
 
 ## Authorization
 
+Authorization is the process of ensuring that an identified/authenticated user is allowed to access the resources they are requesting.  If enabled `AuthComponent` can automatically check authorization handlers and ensure that logged in users are allowed to access the resources they are requesting.  There are several built-in authorization handlers, and you can create custom ones for your application, or as part of a plugin.
+
+- `ActionsAuthorize` Uses the AclComponent to check for permissions on an action level.
+- `CrudAuthorize` Uses action -> CRUD mappings to check permissions for resources.
+- `ControllerAuthorize` Calls `isAuthorized()` on the active controller, and uses the return of that to authorize a user.  This is often the most simple way to authorize users.
+
+### Configuring Authorization handlers
+
+You configure authorization handlers using `$this->Auth->authorize`.  You can configure one or many handlers for authorization.  Using multiple handlers allows you to support different ways of checking authorization.  When authorization handlers are checked, they will be called in the order they are declared.  Handlers should return false, if they are unable to check authorization, or the check has failed.  Handlers should return true if they were able to check authorization successfully. Handlers will be called in sequence until one passes.  If all checks fail, the user will be redirected to the page they came from.  Additionally you can halt all authorization by throwing an exception.  You will need to catch any thrown exceptions, and handle them.
+
+You can configure authorization handlers in your controller's `beforeFilter` or, in the `$components` array.  You can pass configuration information into each authorization object, using an array.
+
+	<?php
+	// Basic setup
+	$this->Auth->authorize = array('Controller');
+	
+	// Pass settings in
+	$this->Auth->authorize = array(
+		'Actions' => array('actionPath' => 'controllers/'),
+		'Controller'
+	);
+
+Much like `Auth->authenticate`,  `Auth->authorize`, allows helps you keep your code DRY, by using the `all` key.  This special key allows you to set settings that are passed to every attached object.  The all key is also exposed as `AuthComponent::ALL`.
+
+	<?php
+	// Pass settings in using 'all'
+	$this->Auth->authorize = array(
+		AuthComponent::ALL => array('actionPath' => 'controllers/')
+		'Actions',
+		'Controller'
+	);
+
+In the above example, both the `Actions` and `Controller` will get the settings defined for the 'all' key.  The core authorize objects support the following configuration keys.
+
+- `actionPath` Used by `ActionsAuthorize` to locate controller action ACO's in the ACO tree.
+- `actionMap` Action -> CRUD mappings.  Used by `CrudAuthorize` and authorization objects that want to map actions to CRUD roles.
+
+
+### Creating Custom Authorize objects
+
+Because authorize objects are pluggable, you can create custom authorize objects in your application or plugins.  If for example you wanted to create an LDAP authorize object.  In `app/controller/components/auth/ldap_authorize.php` you could put the following:
+
+	<?php
+	App::import('Component', 'auth/base_authorize');
+	
+	class LdapAuthorize extends BaseAuthenticate {
+		public function authorize($user, CakeRequest $request); {
+			// Do things for ldap here.
+		}
+	}
+
+Authorize objects should return `false` if the user is denied access, or if the object is unable to perform a check.  If the object is able to verify the user's access, `true` should be returned. Its not required that you extend `BaseAuthorize`, only that your authorize object implements an `authorize()` method.  The `BaseAuthorize` class provides a number of helpful methods that are commonly used.
+
+#### Using custom authorize objects
+
+Once you've created your custom authorize object, you can use them by including them in AuthComponents authorize array.
+
+	<?php
+	$this->Auth->authorize = array(
+		'Ldap', // app authorize object.
+		'AuthBag.Combo', // plugin authorize object.
+	);
+
+### Using no authorization
+
+If you'd like to not use any of the built-in authorization objects, and want to handle things entirely outside of AuthComponent you can set `$this->Auth->authorize = false`;
+
+
 ### Making actions public
 
 ( Using allow() )
@@ -187,7 +273,3 @@ Eventually you'll want a quick way to de-authenticate someone, and redirect them
 ### Making actions require authorization
 
 ( Using deny() )
-
-### Configuring Authorization handlers
-
-### Creating custom Authorization handlers
