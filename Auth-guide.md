@@ -162,7 +162,9 @@ Because Digest authentication requires a password hashed in the format defined b
 		}
 	}
 
-Passwords for digest authentication need a bit more information than other password hashes, based on the RFC for digest authentication.
+Passwords for digest authentication need a bit more information than other password hashes, based on the RFC for digest authentication. If you use AuthComponent::password() for digest hashes you will not be able to login.
+
+**Note** The second parameter of DigestAuthenticate::password() must match the config value.  This defaults to `env('SCRIPT_NAME)`.  You may wish to use a static string if you want consistent hashes in multiple environments.
 
 ### Manually logging users in
 
