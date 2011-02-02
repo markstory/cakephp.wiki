@@ -265,13 +265,36 @@ Once you've created your custom authorize object, you can use them by including 
 
 ### Using no authorization
 
-If you'd like to not use any of the built-in authorization objects, and want to handle things entirely outside of AuthComponent you can set `$this->Auth->authorize = false`;
+If you'd like to not use any of the built-in authorization objects, and want to handle things entirely outside of AuthComponent you can set `$this->Auth->authorize = false;`.  By default AuthComponent starts off with `authorize = false`.  If you don't use an authorization scheme, make sure to check authorization yourself in your controller's beforeFilter, or with another component.
 
 
 ### Making actions public
 
-( Using allow() )
+There are often times controller actions that you wish to remain entirely public, or that don't require users to be logged in.  AuthComponent is pessimistic, and defaults to denying access. You can mark actions as public actions by using `AuthComponent::allow()`.  By marking actions as public, AuthComponent, will not check for a logged in user, nor will authorize objects be checked.
+
+	// Allow all actions.
+	$this->Auth->allow('*');
+	
+	// Allow only the view and index actions.
+	$this->Auth->allow('view', 'index');
+	
+	// Allow only the view and index actions.
+	$this->Auth->allow(array('view', 'index'));
+
+You can provide as many action names as you need to `allow()`.  You can also supply an array containing all the action names.
 
 ### Making actions require authorization
 
-( Using deny() )
+If after making actions public, you want to revoke the public access.  You can do so using `AuthComponent::deny()`.
+
+	// remove one action
+	$this->Auth->deny('add');
+
+	// remove all the actions.
+	$this->Auth->deny('*');
+	
+	// remove a group of actions.
+	$this->Auth->deny('add', 'edit');
+	$this->Auth->deny(array('add', 'edit'));
+
+You can provide as many action names as you need to `deny()`.  You can also supply an array containing all the action names.
