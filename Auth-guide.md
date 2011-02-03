@@ -113,8 +113,8 @@ Clients that do not support cookies will end up doing numerous redirects back to
 In order to display the session error messages that Auth generates, you need to add the following code to your layout. Add the following two lines to the views/layouts/default.ctp file in the body section preferable before the content_for_layout line.
 
 	<?php
-	echo $session->flash();
-	echo $session->flash('auth');
+	echo $this->Session->flash();
+	echo $this->Session->flash('auth');
 	?>
 
 You can customize the error messages, and flash settings AuthComponent uses.  Using `$this->Auth->flash` you can configure the parameters AuthComponent uses for setting flash messages.  The available keys are
