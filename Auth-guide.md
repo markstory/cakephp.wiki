@@ -298,3 +298,44 @@ If after making actions public, you want to revoke the public access.  You can d
 	$this->Auth->deny(array('add', 'edit'));
 
 You can provide as many action names as you need to `deny()`.  You can also supply an array containing all the action names.
+
+### Mapping actions when using CrudAuthorize
+
+When using CrudAuthorize or any other authorize objects that use action mappings, it is might be necessary to map additional methods.  You can map actions -> CRUD permissions using mapAction().  Calling this on AuthComponent will delegate to all the of the configured authorize objects, so you can be sure the settings were applied every where.
+
+    <?php
+    $this->Auth->mapActions(array(
+        'create' => array('register'),
+        'view' => array('show', 'display')
+    ));
+
+The keys for mapActions should be the CRUD permissions you want to set, while the values should be an array of all the actions that are mapped to the CRUD permission.
+
+### Using ControllerAuthorize
+
+ControllerAuthorize allows you to handle authorization checks in a controller callback.  This is ideal when you have very simple authorization, or you need to use a combination of models + components to do your authorization, and don't want to create a custom authorize object.
+
+The callback is always called `isAuthorized()` and it should return a boolean as to whether or not the user is allowed to access resources in the request.  The callback is passed the active user, so it can be checked.
+
+    <?php
+    class AppController extends Controller {
+        function isAuthorized($user) {
+            if (isset($this->request->params['admin'])) {
+                return (bool)($user['role'] == 'admin')
+            }
+            return true;
+        }
+    }
+
+The above callback would provide a very simple authorization system where, only users with role = admin could access actions that were in the admin prefix.
+
+
+### Using ActionsAuthorize
+
+ActionsAuthorize integrates with the AclComponent, and provides a fine grained per action ACL check on each request.  ActionsAuthorize is often paired with DbAcl to give dynamic and flexible permission systems that can be edited by admin users through the application.  It can however, be combined with other Acl implementations such as IniAcl and custom application Acl backends.
+
+### Using CrudAuthorize
+
+CrudAuthorize integrates with AclComponent, and provides the ability to map requests to CRUD operations.  Provides the ability to authorize using CRUD mappings. These mapped results are then checked in the AclComponent as specific permissions.
+
+For example, taking `/posts/index` as the current request.  The default mapping for `index`, is a `read` permission check. The Acl check would then be for the `posts` controller with the `read` permission.  This allows you to create permission systems that focus more on what is being done to resources, rather than the specific actions being visited.
