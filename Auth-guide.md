@@ -59,7 +59,7 @@ Because authentication objects are pluggable, you can create custom authenticati
 		}
 	}
 
-Authentication objects should return `false` if they cannot identify the user.  And an array of user information if they can. Its not required that you extend `BaseAuthenticate`, only that your authentication object implements an `authenticate()` method.  The `BaseAuthenticate` class provides a number of helpful methods that are commonly used.
+Authentication objects should return `false` if they cannot identify the user.  And an array of user information if they can. Its not required that you extend `BaseAuthenticate`, only that your authentication object implements an `authenticate()` method.  The `BaseAuthenticate` class provides a number of helpful methods that are commonly used.  You can also implement a `getUser()` method if your authentication object needs to support stateless or cookie-less authentication. See the sections on basic and digest authentication below for more information.
 
 #### Using custom authentication objects
 
@@ -103,9 +103,7 @@ Because basic and digest authentication don't require an initial POST to be perf
 		}
 	}
 
-**Note** One caveat to using Basic and Digest authentication with `AuthComponent`, is that clients **must** support using cookies.
-
-Clients that do not support cookies will end up doing numerous redirects back to the login method for each request they try to do.
+Once logged in, users using digest and basic auth are not required to have cookies.  In fact, all authentication objects are able to provide *stateless* authentication through implementing the `getUser()` method. If the client supports cookies, basic and digest auth will store a user in session much like any other authentication object.  If a client doesn't support cookies, (such as a simple HTTP client built on top of CURL) stateless authentication is also supported.  Stateless authentication will re-verify the user's credentials on each request, this creates a small amount of additional overhead, but allows clients that cannot or do not support cookies to login in.
 
 
 ### Displaying auth related flash messages
@@ -196,6 +194,8 @@ Eventually you'll want a quick way to de-authenticate someone, and redirect them
 	public function logout() {
 		$this->redirect($this->Auth->logout());
 	}
+
+Logging out users that logged in with Digest or Basic auth is difficult to accomplish for all clients.  Most browsers will retain credentials for the duration they are still open.  Some clients can be forced to logout by sending a 401 status code.  Changing the authentication realm is another solution that works for some clients.
 
 
 ## Authorization
