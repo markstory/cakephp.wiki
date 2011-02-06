@@ -45,6 +45,16 @@ In the above example, both `Form` and `Basic` will get the settings defined for 
 - `userModel` The model name of the User, defaults to User.
 - `scope` Additional conditions to use when looking up and authenticating users, i.e. `array('User.is_active' => 1).`
 
+In addition to the common configuration, Basic authentication supports the following keys:
+
+- `realm` The realm being authenticated. Defaults to `env('SERVER_NAME')`.
+
+In addition to the common configuration Digest authentication supports the following keys:
+
+- `realm` The realm authentication is for, Defaults to the servername.
+- `nonce` A nonce used for authentication.  Defaults to `uniqid()`.
+- `qop` Defaults to auth, no other values are supported at this time.
+- `opaque` A string that must be returned unchanged by clients. Defaults to `md5($settings['realm'])`
 
 ### Creating Custom Authentication objects
 
@@ -162,7 +172,7 @@ Because Digest authentication requires a password hashed in the format defined b
 
 Passwords for digest authentication need a bit more information than other password hashes, based on the RFC for digest authentication. If you use AuthComponent::password() for digest hashes you will not be able to login.
 
-**Note** The second parameter of DigestAuthenticate::password() must match the config value.  This defaults to `env('SCRIPT_NAME)`.  You may wish to use a static string if you want consistent hashes in multiple environments.
+**Note** The third parameter of DigestAuthenticate::password() must match the 'realm' config value defined when DigestAuthentication was configured in AuthComponent::$authenticate.  This defaults to `env('SCRIPT_NAME)`.  You may wish to use a static string if you want consistent hashes in multiple environments.
 
 ### Manually logging users in
 
