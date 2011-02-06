@@ -39,7 +39,7 @@ In the second example you'll notice that we had to declare the `userModel` key t
 		'Basic'
 	);
 
-In the above example, both `Form` and `Basic` will get the settings defined for the 'all' key.  The core authentication objects support the following configuration keys.
+In the above example, both `Form` and `Basic` will get the settings defined for the 'all' key.  Any settings passed to a specific authentication object will override the matching key in the 'all' key. The core authentication objects support the following configuration keys.
 
 - `fields` The fields to use to identify a user by.
 - `userModel` The model name of the User, defaults to User.
@@ -142,7 +142,7 @@ After validating the password, you can hash a password in the beforeSave callbac
 		}
 	}
 
-You don't need to hash passwords before calling `$this->Auth->login()`.  The various authentication objects will hash passwords individually.
+You don't need to hash passwords before calling `$this->Auth->login()`.  The various authentication objects will hash passwords individually. If you are using Digest authentication, use should not use AuthComponent::password() for generating passwords.  See below for how to generate digest hashes.
 
 
 #### Hashing passwords for digest authentication
@@ -154,7 +154,7 @@ Because Digest authentication requires a password hashed in the format defined b
 		function beforeSave($options = array()) {
 			// make a password for digest auth.
 			$this->data['User']['digest_hash'] = DigestAuthenticate::password(
-				$this->data['User']['username'], env('SERVER_NAME'), $this->data['User']['password']
+				$this->data['User']['username'], $this->data['User']['password'], env('SERVER_NAME')
 			);
 			return true;
 		}
@@ -232,7 +232,7 @@ Much like `Auth->authenticate`,  `Auth->authorize`, allows helps you keep your c
 		'Controller'
 	);
 
-In the above example, both the `Actions` and `Controller` will get the settings defined for the 'all' key.  The core authorize objects support the following configuration keys.
+In the above example, both the `Actions` and `Controller` will get the settings defined for the 'all' key.  Any settings passed to a specific authentication object will override the matching key in the 'all' key. The core authorize objects support the following configuration keys.
 
 - `actionPath` Used by `ActionsAuthorize` to locate controller action ACO's in the ACO tree.
 - `actionMap` Action -> CRUD mappings.  Used by `CrudAuthorize` and authorization objects that want to map actions to CRUD roles.
