@@ -203,7 +203,7 @@ Logging out users that logged in with Digest or Basic auth is difficult to accom
 Authorization is the process of ensuring that an identified/authenticated user is allowed to access the resources they are requesting.  If enabled `AuthComponent` can automatically check authorization handlers and ensure that logged in users are allowed to access the resources they are requesting.  There are several built-in authorization handlers, and you can create custom ones for your application, or as part of a plugin.
 
 - `ActionsAuthorize` Uses the AclComponent to check for permissions on an action level.
-- `CrudAuthorize` Uses action -> CRUD mappings to check permissions for resources.
+- `CrudAuthorize` Uses the AclComponent and action -> CRUD mappings to check permissions for resources.
 - `ControllerAuthorize` Calls `isAuthorized()` on the active controller, and uses the return of that to authorize a user.  This is often the most simple way to authorize users.
 
 ### Configuring Authorization handlers
