@@ -26,20 +26,21 @@
 
 Its recommended that you use the help on shells you use to see what if any parameters have changed.
 
-### app/console
+### app/Console
 
-app/console is a new directory in 2.0.  It contains a cake executable for windows and *nix system.  This removes the need to add cake to your PATH in order to easily access the cake console.  From inside an app dir.
+app/Console is a new directory in 2.0.  It contains a cake executable for windows and *nix system.  This removes the need to add cake to your PATH in order to easily access the cake console.  From inside an app dir.
 
-	console/cake bake
+	Console/cake bake
 
 Would start up the bake shell.
 
-### app/console/shells
+### app/Console/Command
 
-Application shells no longer live in `app/vendors/shells`.  They should be moved to `app/console/shells`.  CakePHP will still look for shells in `app/vendors/shells`, but support for is deprecated and will be dropped next version.  Additionally you can put tasks and templates in app/console.
+Application shells no longer live in `app/vendors/shells`.  They should be moved to `app/Console/Command`.  CakePHP will still look for shells in `app/vendors/shells`, but support for is deprecated and will be dropped next version.  Additionally you can put tasks and templates in app/Console.
 
-- app/console/shells/tasks - Where shells live
-- app/console/shells/templates/<name> - Application specific code generation templates.
+- app/Console/Command/ - Where shells live
+- app/Console/Command/Task - Where tasks live
+- app/Console/templates/<name> - Application specific code generation templates.
 
 ### Plugin shells
 
