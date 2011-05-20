@@ -44,7 +44,7 @@ Application shells no longer live in `app/vendors/shells`.  They should be moved
 
 ### Plugin shells
 
-Plugin shells should also be moved to `$plugin_name/console/shells/` instead of `$plugin_name/vendors/shells`. This was done to make the directories more consistent with app, and cake internals.
+Plugin shells should also be moved to `$plugin_name/Console/Command/` instead of `$plugin_name/vendors/shells`. This was done to make the directories more consistent with app, and cake internals.
 
 ## New Lib features
 
