@@ -66,12 +66,29 @@ Template inheritance would work in tandem with blocks/slots to provide a differe
 	<h3><?php echo $this->fetch('sub_title'); ?></h3>
 	<?php echo $this->fetch('content'); ?>
 
-Some implementation ideas:
+Some implementation points:
 
 * Extended views can be nested to any depth.
 * Any view section - Elements, views, layouts can be extended.
 * Any un-captured content from the child template is available as the 'content' block.
-* Once the extension stack is done for a view, the layout will be rendered. It can be extended as necessary.
+* Once the extension stack is done for a view, the layout will be rendered. The layout can also be extended as necessary.
+
+### Additional callbacks
+
+In order for Helpers like CacheHelper to continue functioning as they have in the past, two new callbacks will be introduced.  `beforeRenderFile` and `afterRenderFile`.  These callbacks are similar to `beforeRender`, `afterRender`, `beforeLayout` and `afterLayout`.  The key difference is that the new callbacks will be fired around every view fragment.  Elements, extended views, views, and layouts.  The existing callbacks could possibly be deprecated and/or replaced with a more consistent API when a backwards incompatible release is reached.
+
+### Callback listeners
+
+Since there will be many more callbacks being fired during view rendering it might make sense to provide a way for helpers to opt-out of receiving callbacks, or require that the new callbacks be opt-in.  One possible solution would be to have a `$callbacks` property on a helper.  This would contain the list of callbacks a helper wants to receive:
+
+    // no callbacks.
+    protected $callbacks = array();
+    
+    // only a few callbacks.
+    protected $callbacks = array('beforeRender', 'beforeLayout');
+
+This could help with view layer performance overall as well.  Helpers could be omitted from the callback cycle as desired. 
+
 
 ### Open issues
 
