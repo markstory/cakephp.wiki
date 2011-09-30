@@ -22,7 +22,7 @@ Blocks/slots allow for the creation of inline sections of content, similar to el
 	$this->end();
 
 	// In the parent view/layout
-	echo $this->get('sidebar');
+	echo $this->fetch('sidebar');
 
 Blocks could be fetched multiple times, if necessary.  You could also modify/replace blocks:
 
@@ -41,7 +41,7 @@ Blocks could be fetched multiple times, if necessary.  You could also modify/rep
 	$this->append('sidebar', $this->element('some_content'));
 
 	// replace/set (Note this method has overlay with existing View::set())
-	$this->set('sidebar', $this->element('some_content'));
+	$this->assign('sidebar', $this->element('some_content'));
 
 ### Template inheritance
 
@@ -56,15 +56,15 @@ Template inheritance would work in tandem with blocks/slots to provide a differe
 	$this->end();
 
 	// set another block
-	$this->set('sub_title', 'The sub title');
+	$this->assign('sub_title', 'The sub title');
 
 	// The rest of the content not in blocks goes into the 'content' block
 	echo 'This is some content';
 	?>
 
 	// In view_page.ctp
-	<h3><?php echo $this->get('sub_title'); ?></h3>
-	<?php echo $this->get('content'); ?>
+	<h3><?php echo $this->fetch('sub_title'); ?></h3>
+	<?php echo $this->fetch('content'); ?>
 
 Some implementation ideas:
 
