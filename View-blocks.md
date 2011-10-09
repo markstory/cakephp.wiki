@@ -86,6 +86,8 @@ Some implementation points:
 
 In order for Helpers like CacheHelper to continue functioning as they have in the past, two new callbacks will be introduced.  `beforeRenderFile` and `afterRenderFile`.  These callbacks are similar to `beforeRender`, `afterRender`, `beforeLayout` and `afterLayout`.  The key difference is that the new callbacks will be fired around every view fragment.  Elements, extended views, views, and layouts.  The existing callbacks could possibly be deprecated and/or replaced with a more consistent API when a backwards incompatible release is reached.
 
+CacheHelper would also finally be able to handle nocache tags in elements, which is a nice win.
+
 ### Callback listeners
 
 Since there will be many more callbacks being fired during view rendering it might make sense to provide a way for helpers to opt-out of receiving callbacks, or require that the new callbacks be opt-in.  One possible solution would be to have a `$callbacks` property on a helper.  This would contain the list of callbacks a helper wants to receive:
