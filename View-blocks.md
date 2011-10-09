@@ -6,6 +6,7 @@ Blocks and slots are a concept found in other templating systems.  I think CakeP
 * There is no existing way to 'extend' a view or a layout, and provide only the parts that are different.  You must either make extensive use of elements, or repeat HTML + view code.
 * Using elements can be difficult in CMS style applications, as it requires having additional files on the filesystem.
 * `$scripts_for_layout` is a known problem. It doesn't give enough flexibility, and is hard to extend/divide.
+* `$content_for_layout` is crufty and annoying.
 
 ### Possible solution
 
@@ -42,6 +43,14 @@ Blocks could be fetched multiple times, if necessary.  You could also modify/rep
 
 	// replace/set (Note this method has overlay with existing View::set())
 	$this->assign('sidebar', $this->element('some_content'));
+
+Blocks would also be used by CakePHP internally.  Helper methods like HtmlHelper::meta|script|css would all use blocks instead of View:addScript().  `$content_for_layout` would be replaced with a `content` block.  This makes extended views and layouts work the same.
+
+Blocks would be implemented as a separate object, but have wrapper methods in `View` to hide the implementation.
+
+    // the following are the same
+    $this->Blocks->get('content');
+    $this->fetch('content');
 
 ### Template inheritance
 
@@ -87,9 +96,5 @@ Since there will be many more callbacks being fired during view rendering it mig
     // only a few callbacks.
     protected $callbacks = array('beforeRender', 'beforeLayout');
 
-This could help with view layer performance overall as well.  Helpers could be omitted from the callback cycle as desired. 
+This could help with view layer performance overall as well.  Helpers could be omitted from the callback cycle as desired. It may not be required, but benchmarking will tell.
 
-
-### Open issues
-
-* Method names, many of the method names are short, but some are not due to collisions with existing methods.  This could be solvable, by adding a delgate so blocks are supported by `$this->Blocks->start()` etc.
