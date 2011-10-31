@@ -20,39 +20,39 @@ Separate the row/record behaviour.  App models would represent the record, and t
 
 #### Example API
 
-  // create a new record
-  $post = Post::create();
+    // create a new record
+    $post = Post::create();
   
-  // save that record
-  $post->save();
-  Post::table()->save($post);
+    // save that record
+    $post->save();
+    Post::table()->save($post);
 
-  // delete that record
-  $post->delete();
-  Post::table()->delete($post);
+    // delete that record
+    $post->delete();
+    Post::table()->delete($post);
 
-  // Fetch a record with id = 1
-  $post = Post::find(1);
+    // Fetch a record with id = 1
+    $post = Post::find(1);
 
-  // Fetch a record with some conditions
-  // Since conditions are provided, the query is evaluated right away.
-  $post = Post::find('first', array(
-    'conditions' => array('Post.id' => 1)
-  ));
+    // Fetch a record with some conditions
+    // Since conditions are provided, the query is evaluated right away.
+    $post = Post::find('first', array(
+      'conditions' => array('Post.id' => 1)
+    ));
 
-  // Gets a query object
-  $query = Post::find('all')->where('Post.active', true);
-  $query->order('Post.id', 'ASC');
+    // Gets a query object
+    $query = Post::find('all')->where('Post.active', true);
+    $query->order('Post.id', 'ASC');
 
-  // Iterating a query fetches the results.
-  foreach ($query as $post) { ... }
+    // Iterating a query fetches the results.
+    foreach ($query as $post) { ... }
 
-  // Include associations.  By default no associations are included.
-  $posts = Post::find('all', array('with' => array('Comment', 'User');
-  $query = Post::find('all')->with('Comment', 'User');
+    // Include associations.  By default no associations are included.
+    $posts = Post::find('all', array('with' => array('Comment', 'User');
+    $query = Post::find('all')->with('Comment', 'User');
 
-  // update all the posts
-  Post::updateAll($conditions, $values);
+    // update all the posts
+    Post::updateAll($conditions, $values);
 
 ### Open issues
 
