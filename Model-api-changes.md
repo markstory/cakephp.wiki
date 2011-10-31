@@ -1,0 +1,61 @@
+The current model class/system has served CakePHP well for the last 6 years, however its showing its age, and some of the decisions made in the past have aged poorly.  There have been advancements in PHP as well, which allow the creation of a better data access layer.
+
+h3. Problems
+
+Existing model has a few problems.
+
+* Frankenstein - is it a record, or a table? Currently its both.
+* Inconsistent API - Model::read() for example.
+* No query object - Queries are always defined as arrays, this has some limitations and restrictions.
+* Returns arrays.  This is a common complaint about CakePHP, and has probably reduced adoption at some levels.
+* No record object - This makes attaching formatting methods difficult/impossible.
+* Containable - Should be part of the ORM, not a crazy hacky behaviour.
+* Recursive - This should be better controlled as defining which associations are included, not a level of recursiveness.
+* DboSource - Its a beast, and Model relies on it more than datasource.  That separation could be cleaner easier.
+* Validation - Should be separate, its a giant crazy function right now.  Making it a reusable bit would make the framework more extensible.
+
+h3. Possible solution
+
+Separate the row/record behaviour.  App models would represent the record, and there would be an easy way to replace a table gateway for a specific model.  This allows extension at the record and table gateway/entity manager level.
+
+h4. Example API
+
+  // create a new record
+  $post = Post::create();
+  
+  // save that record
+  $post->save();
+  Post::table()->save($post);
+
+  // delete that record
+  $post->delete();
+  Post::table()->delete($post);
+
+  // Fetch a record with id = 1
+  $post = Post::find(1);
+
+  // Fetch a record with some conditions
+  // Since conditions are provided, the query is evaluated right away.
+  $post = Post::find('first', array(
+    'conditions' => array('Post.id' => 1)
+  ));
+
+  // Gets a query object
+  $query = Post::find('all')->where('Post.active', true);
+  $query->order('Post.id', 'ASC');
+
+  // Iterating a query fetches the results.
+  foreach ($query as $post) { ... }
+
+  // Include associations.  By default no associations are included.
+  $posts = Post::find('all', array('with' => array('Comment', 'User');
+  $query = Post::find('all')->with('Comment', 'User');
+
+  // update all the posts
+  Post::updateAll($conditions, $values);
+
+h3. Open issues
+
+* Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
+* Behaviors - They straddle the boundary as well.  Half table, half record.  Having to create two behaviour classes seems terrible.
+* 
