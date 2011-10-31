@@ -1,6 +1,6 @@
 The current model class/system has served CakePHP well for the last 6 years, however its showing its age, and some of the decisions made in the past have aged poorly.  There have been advancements in PHP as well, which allow the creation of a better data access layer.
 
-h3. Problems
+### Problems
 
 Existing model has a few problems.
 
@@ -14,11 +14,11 @@ Existing model has a few problems.
 * DboSource - Its a beast, and Model relies on it more than datasource.  That separation could be cleaner easier.
 * Validation - Should be separate, its a giant crazy function right now.  Making it a reusable bit would make the framework more extensible.
 
-h3. Possible solution
+### Possible solution
 
 Separate the row/record behaviour.  App models would represent the record, and there would be an easy way to replace a table gateway for a specific model.  This allows extension at the record and table gateway/entity manager level.
 
-h4. Example API
+#### Example API
 
   // create a new record
   $post = Post::create();
@@ -54,7 +54,7 @@ h4. Example API
   // update all the posts
   Post::updateAll($conditions, $values);
 
-h3. Open issues
+### Open issues
 
 * Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
 * Behaviors - They straddle the boundary as well.  Half table, half record.  Having to create two behaviour classes seems terrible.
