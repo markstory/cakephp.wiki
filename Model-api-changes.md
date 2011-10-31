@@ -1,3 +1,5 @@
+**Note** This wiki page reflect my thoughts, and don't indicate changes that will actually happen in CakePHP.
+
 The current model class/system has served CakePHP well for the last 6 years, however its showing its age, and some of the decisions made in the past have aged poorly.  There have been advancements in PHP as well, which allow the creation of a better data access layer.
 
 ### Problems
