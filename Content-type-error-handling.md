@@ -26,12 +26,14 @@ When you just want a simple data export you can use the serialize key.  This key
 When you need to do some manipulation of data before creating the output, you can exclude the serialize key, and use a normal view + layout file. 
 
     // app/View/Posts/json/index.ctp
+    <?php
     foreach ($posts as &$post) {
         unset($post['secret_field']); 
     }
     echo json_encode($posts);
 
     // app/View/Posts/json/default.ctp
+    <?php
     echo $content_for_layout;
 
 
