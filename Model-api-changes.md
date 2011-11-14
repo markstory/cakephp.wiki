@@ -18,9 +18,9 @@ Existing model has a few problems.
 
 ### Possible solution
 
-Separate the row/record behaviour.  App models would represent the record, and there would be an easy way to replace a table gateway for a specific model.  This allows extension at the record and table gateway/entity manager level.
+Separate the row/record behaviour.  App models would represent the record, and there would be an easy way to replace a table gateway for a specific model.  This allows extension at the record and table gateway/entity manager level.  Separating the row/table/query/driver layers allows a more flexible and robust API.  Developers can choose the API that provides them what they need.
 
-#### Example API
+#### Example Table/Record API
 
     // create a new record
     $post = Post::create();
@@ -46,7 +46,7 @@ Separate the row/record behaviour.  App models would represent the record, and t
     $query = Post::find('all')->where('Post.active', true);
     $query->order('Post.id', 'ASC');
 
-    // Iterating a query fetches the results.
+    // Iterating a query executes & fetches the results.
     foreach ($query as $post) { ... }
 
     // Include associations.  By default no associations are included.
@@ -56,7 +56,24 @@ Separate the row/record behaviour.  App models would represent the record, and t
     // update all the posts
     Post::updateAll($conditions, $values);
 
-### Open issues
+### Table objects
+
+Table objects are a new concept to CakePHP.  By default models would use a generic instance, which could be customized per model.
+
+...
+
+### Record classes
+
+#### Getters and Setters
+
+Having to write attribute accessors for every property is a pain.  However there are many times you want to have methods handle the get/set of a field.  By defining a get/set method you can override the default behavior:
+
+```php
+function setPassword($value) {
+    $this->_attributes['password'] = $this->_hash($value);
+}
+
+## Open issues
 
 * Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
 * Behaviors - They straddle the boundary as well.  Half table, half record.  Having to create two behaviour classes seems terrible.
