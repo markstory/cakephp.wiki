@@ -69,9 +69,9 @@ Table objects are a new concept to CakePHP.  By default models would use a gener
 Having to write attribute accessors for every property is a pain.  However there are many times you want to have methods handle the get/set of a field.  By defining a get/set method you can override the default behavior:
 
 ```php
-function setPassword($value) {
-    $this->_attributes['password'] = $this->_hash($value);
-}
+    function setPassword($value) {
+        $this->_attributes['password'] = $this->_hash($value);
+    }
 
 ## Open issues
 
