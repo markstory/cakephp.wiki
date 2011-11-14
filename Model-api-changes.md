@@ -70,7 +70,7 @@ Having to write attribute accessors for every property is a pain.  However there
 
 ```php
 <?php
-class User extends \Cake\Model\Record {
+class User extends \App\Model\AppModel {
     function setPassword($value) {
         $this->_attributes['password'] = $this->_hash($value);
     }
