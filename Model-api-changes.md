@@ -88,6 +88,7 @@ $table->update($fields, $conditions);
 Record classes contain the logic related to a single row/instance.  They can access associated data and perform operations and checks for instance data.
 
 ```php
+<?php
 $post = Post::find('first')->where('Post.id', 1);
 $post->title; // get the post's title.
 
