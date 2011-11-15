@@ -35,11 +35,10 @@ Post::table()->save($post);
 $post->delete();
 Post::table()->delete($post);
 
-// Fetch a record with id = 1
-$post = Post::find(1);
-
 // Fetch a record with some conditions
 // Since conditions are provided, the query is evaluated right away.
+// Since the query type is 'first' a single Record will be returned instead
+// of a RecordSet.
 $post = Post::find('first', array(
       'conditions' => array('Post.id' => 1)
 ));
@@ -49,9 +48,13 @@ $query = Post::find('all')->where('Post.active', true);
 $query->order('Post.id', 'ASC');
 
 // Iterating a query executes & fetches the results.
+// Queries always result in a recordset.  Using find('first') can
+// get a single record instead.
 foreach ($query as $post) { ... }
 
 // Include associations.  By default no associations are included.
+// Included associations will be joined if possible based on the association type.
+// and join information.
 $posts = Post::find('all', array('with' => array('Comment', 'User');
 $query = Post::find('all')->with('Comment', 'User');
 
@@ -61,10 +64,40 @@ Post::updateAll($conditions, $values);
 
 ### Table objects
 
-Table objects are a new concept to CakePHP.  By default models would use a generic instance, which could be customized per model.  Table objects can load/persist/delete objects.  They also provide access to table level operations like find(), deleteAll, updateAll() and creating new records.  Table objects also reverse-engineer the table schema. Many of the static methods on model instances proxy to the table object.
+Table objects are a new concept to CakePHP.  By default models would use a generic instance, which could be customized per model.  Table objects provide a number of features:
+
+* They can load/persist/delete objects.  
+* They provide access to table level operations like find(), delete(), update(), create().
+* Access schema and use a schema object to reflect on existing schema.
+* Build association chains for eager/lazy loading later.
+
+Many of the static methods on the Record instances proxy to the table object, for each of use. Methods like
+
+* Post::find()
+* Post::create()
+* Post::updateAll()
+* Post::deleteAll()
+* Post::findAllBySomeField()
+
+All proxy to the table instance retrieved through Post::table().  The existing CakePHP behaviors best fit onto Table objects because of the callback system.  Table objects could handle callbacks like:
+
+* beforeFind()
+* afterFind()
+* beforeDelete()
+* afterDelete()
+* Provide custom find methods.
+
 
 ```php
 <?php
+$options = array(
+    'table' => 'posts',
+    'connection' => 'default',
+    'primaryKey' => 'id', // could be an array for composite keys.
+);
+$table = new \Cake\Model\Table($options);
+
+// short form
 $table = Post::table();
 
 // get a record.
@@ -80,12 +113,35 @@ $table->delete($conditions);
 
 // Update a pile of records
 $table->update($fields, $conditions);
+
+// Get things
+$row = $table->first($query);
+$count = $table->count($query)
+$rows = $table->all($query);
+
+// Magic methods.
+$results = $table->findAllByTitle('great');
+$results = $table->countByTitle('super');
 ```
 
 
 ### Record classes
 
-Record classes contain the logic related to a single row/instance.  They can access associated data and perform operations and checks for instance data.
+Record classes contain the logic related to a single row/instance.  They can:
+
+* Access record data.
+* Provide row level formatting, like getName().
+* Access associated data and perform operations on instance data.
+* Validate themselves.
+* Save, delete, and update themselves.
+* Check for new-ness.
+* Use a serializer to convert to a format `to('json')`
+* Use 'traits' for shared behaviour, these could either be actual PHP traits, or use a compatibility class that emulates it for PHP5.3.
+
+Records have a few callbacks as well:
+
+* beforeValidate()
+* afterValidate()
 
 ```php
 <?php
@@ -97,6 +153,9 @@ $post->title; // get the post's title.
 $post->Comment[0]->text;
 
 $post->User->id;
+
+// Updating deleting
+$post->saveField('name', 'Mark');
 ```
 
 #### Getters and Setters
@@ -128,7 +187,8 @@ Whenever a model is validated the current validation rules will be converted int
 use app\Model\AppModel
 class Post extends AppModel {
     static $validate = array(
-        'title' => array('notEmpty')
+        'title' => array('notEmpty'),
+        'on' => 'create'
     );
 }
 
@@ -145,11 +205,13 @@ $validator->add('title', array(
     'rule' => function ($value) { },
     'message' => 'Wrong!'
 ));
+// Either a record or a hash of properties to validate.
 $errors = $validator->validate(array());
 ```
+
+Create/Update flags would be supported only when using a Record instance.
 
 ## Open issues
 
 * Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
-* Behaviors - They straddle the boundary as well.  Half table, half record.  Having to create two behaviour classes seems terrible.
 * 
