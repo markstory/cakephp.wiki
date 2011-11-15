@@ -116,6 +116,37 @@ $user->password = 'something';
 var_dump($user->password); // Hashed value.
 ```
 
+
+### Validation
+
+Validation is currently contained in one giant function, that munges through various validation definitions, runs callbacks and creates error messages.  Ideally Model validation would be a separate class that can be re-used in other places as well.  Separating the responsibilities will also ease testing, and make validation easier to replace should someone want that.
+
+Whenever a model is validated the current validation rules will be converted into a validation object and the record will be validated against it.
+
+```php
+<?php
+use app\Model\AppModel
+class Post extends AppModel {
+    static $validate = array(
+        'title' => array('notEmpty')
+    );
+}
+
+$post->validate(); //return boolean
+$post->errors; // array of invalid fields + messages.
+```
+
+The userlevel api would be consistent with previous versions, however there would also be a standalone validation api available.
+
+```php
+$validator = new \Cake\Model\Validation();
+$validator->add('title', array(
+    'rule' => function ($value) { },
+    'message' => 'Wrong!'
+));
+$errors = $validator->validate(array());
+```
+
 ## Open issues
 
 * Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
