@@ -139,6 +139,7 @@ $post->errors; // array of invalid fields + messages.
 The userlevel api would be consistent with previous versions, however there would also be a standalone validation api available.
 
 ```php
+<?php
 $validator = new \Cake\Model\Validation();
 $validator->add('title', array(
     'rule' => function ($value) { },
