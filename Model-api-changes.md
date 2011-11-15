@@ -22,47 +22,81 @@ Separate the row/record behaviour.  App models would represent the record, and t
 
 #### Example Table/Record API
 
-    // create a new record
-    $post = Post::create();
+```php
+<?php
+// create a new record
+$post = Post::create();
   
-    // save that record
-    $post->save();
-    Post::table()->save($post);
+// save that record
+$post->save();
+Post::table()->save($post);
 
-    // delete that record
-    $post->delete();
-    Post::table()->delete($post);
+// delete that record
+$post->delete();
+Post::table()->delete($post);
 
-    // Fetch a record with id = 1
-    $post = Post::find(1);
+// Fetch a record with id = 1
+$post = Post::find(1);
 
-    // Fetch a record with some conditions
-    // Since conditions are provided, the query is evaluated right away.
-    $post = Post::find('first', array(
+// Fetch a record with some conditions
+// Since conditions are provided, the query is evaluated right away.
+$post = Post::find('first', array(
       'conditions' => array('Post.id' => 1)
-    ));
+));
 
-    // Gets a query object
-    $query = Post::find('all')->where('Post.active', true);
-    $query->order('Post.id', 'ASC');
+// Gets a query object
+$query = Post::find('all')->where('Post.active', true);
+$query->order('Post.id', 'ASC');
 
-    // Iterating a query executes & fetches the results.
-    foreach ($query as $post) { ... }
+// Iterating a query executes & fetches the results.
+foreach ($query as $post) { ... }
 
-    // Include associations.  By default no associations are included.
-    $posts = Post::find('all', array('with' => array('Comment', 'User');
-    $query = Post::find('all')->with('Comment', 'User');
+// Include associations.  By default no associations are included.
+$posts = Post::find('all', array('with' => array('Comment', 'User');
+$query = Post::find('all')->with('Comment', 'User');
 
-    // update all the posts
-    Post::updateAll($conditions, $values);
+// update all the posts
+Post::updateAll($conditions, $values);
+```
 
 ### Table objects
 
-Table objects are a new concept to CakePHP.  By default models would use a generic instance, which could be customized per model.
+Table objects are a new concept to CakePHP.  By default models would use a generic instance, which could be customized per model.  Table objects can load/persist/delete objects.  They also provide access to table level operations like find(), deleteAll, updateAll() and creating new records.  Table objects also reverse-engineer the table schema. Many of the static methods on model instances proxy to the table object.
 
-...
+```php
+<?php
+$table = Post::table();
+
+// get a record.
+$post = $table->create();
+
+// get a query object
+$query = $table->find('all');
+$query = $table->find();
+
+// Delete a pile of records
+$conditions = array('Post.id' => array(1,2,3));
+$table->delete($conditions);
+
+// Update a pile of records
+$table->update($fields, $conditions);
+```
+
 
 ### Record classes
+
+Record classes contain the logic related to a single row/instance.  They can access associated data and perform operations and checks for instance data.
+
+```php
+$post = Post::find('first')->where('Post.id', 1);
+$post->title; // get the post's title.
+
+// The text of the first comment attached to the post.  
+// Since no 'with' was used, comments are lazy loaded with an extra query.
+$post->Comments[0]->text;
+
+$post->User->id;
+```
 
 #### Getters and Setters
 
@@ -75,6 +109,10 @@ class User extends \App\Model\AppModel {
         $this->_attributes['password'] = $this->_hash($value);
     }
 }
+
+$user = new User();
+$user->password = 'something';
+var_dump($user->password); // Hashed value.
 ```
 
 ## Open issues
