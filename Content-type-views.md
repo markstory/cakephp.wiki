@@ -52,5 +52,5 @@ $this->set(array('count' => $count, 'items' => $posts));
 // app/View/Layouts/json/common.ctp
 <?php
 json_encode(compact('count', 'items'));
-
+```
 
