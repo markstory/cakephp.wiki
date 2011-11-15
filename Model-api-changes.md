@@ -94,7 +94,7 @@ $post->title; // get the post's title.
 
 // The text of the first comment attached to the post.  
 // Since no 'with' was used, comments are lazy loaded with an extra query.
-$post->Comments[0]->text;
+$post->Comment[0]->text;
 
 $post->User->id;
 ```
