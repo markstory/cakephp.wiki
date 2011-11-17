@@ -20,6 +20,8 @@ Existing model has a few problems.
 
 Separate the row/record behaviour.  App models would represent the record, and there would be an easy way to replace a table gateway for a specific model.  This allows extension at the record and table gateway/entity manager level.  Separating the row/table/query/driver layers allows a more flexible and robust API.  Developers can choose the API that provides them what they need.
 
+A multi-tiered API gives more extension points, increases the testability of the code, and gives developers tools to do the different kinds of jobs they need to do.  Active record is great for handling single rows and simple associations.  A more fully featured query api allows for reporting type features, and aggregate operations to be performed.  Aggregate and reporting queries don't work well with an ActiveRecord approach, and having more complete query api will allow easy access to those kind of features.
+
 #### Example Table/Record API
 
 ```php
@@ -73,11 +75,11 @@ Table objects are a new concept to CakePHP.  By default models would use a gener
 
 Many of the static methods on the Record instances proxy to the table object, for each of use. Methods like
 
-* Post::find()
-* Post::create()
-* Post::updateAll()
-* Post::deleteAll()
-* Post::findAllBySomeField()
+* Post::find() => table->find()
+* Post::create() => table->create()
+* Post::updateAll() => table->update()
+* Post::deleteAll() => table->delete()
+* Post::findAllBySomeField() => table::__call()
 
 All proxy to the table instance retrieved through Post::table().  The existing CakePHP behaviors best fit onto Table objects because of the callback system.  Table objects could handle callbacks like:
 
@@ -87,6 +89,14 @@ All proxy to the table instance retrieved through Post::table().  The existing C
 * afterDelete()
 * Provide custom find methods.
 
+#### Methods
+
+* schema() Get schema for the table.
+* find() Find record(s)
+* delete()
+* update()
+* insert()
+* ...
 
 ```php
 <?php
@@ -138,10 +148,20 @@ Record classes contain the logic related to a single row/instance.  They can:
 * Use a serializer to convert to a format `to('json')`
 * Use 'traits' for shared behaviour, these could either be actual PHP traits, or use a compatibility class that emulates it for PHP5.3.
 
+Methods:
+
+* save()
+* delete()
+* isNew()/exists()
+* dirty() // check if a attribute has changed.
+* validate()
+* to() // serialize to a format.
+
 Records have a few callbacks as well:
 
 * beforeValidate()
 * afterValidate()
+
 
 ```php
 <?php
@@ -152,9 +172,11 @@ $post->title; // get the post's title.
 // Since no 'with' was used, comments are lazy loaded with an extra query.
 $post->Comment[0]->text;
 
+// If an association was defined as an eager load, it will be done as a join, and
+// eagerly loaded.
 $post->User->id;
 
-// Updating deleting
+// Updating a single field.
 $post->saveField('name', 'Mark');
 ```
 
@@ -176,7 +198,7 @@ var_dump($user->password); // Hashed value.
 ```
 
 
-### Validation
+#### Validation
 
 Validation is currently contained in one giant function, that munges through various validation definitions, runs callbacks and creates error messages.  Ideally Model validation would be a separate class that can be re-used in other places as well.  Separating the responsibilities will also ease testing, and make validation easier to replace should someone want that.
 
@@ -210,6 +232,47 @@ $errors = $validator->validate(array());
 ```
 
 Create/Update flags would be supported only when using a Record instance.
+
+### Query API
+
+The Query represents an object that will turn into datasource query.  For RDBMS this would generate SQL, for Mongo it could create an array of mongo query parameters.  Since RDBMS and other datasources implement different apis, a basic shared api could contain:
+
+* where()
+* limit()
+* page()
+* order()
+
+While a SQL api should support a more fully featured API including features CakePHP has never offered before:
+
+* where()
+* limit()
+* page()
+* order()
+* from()
+* fields()
+* join()
+* group()
+* having()
+* union()
+
+```php
+<?php
+$table = Post::table();
+$query = $table->find(); // get a query object bound to the posts table.
+$query->where(array('Post.title LIKE' => '%' . $name))
+      ->limit(10)
+      ->group('Post.author');
+
+// Run the query. Iterating the query will also execute it.
+$resultSet = $query->execute();
+
+// queries can be converted to strings and executed on the database.
+$db->execute((string) $query);
+```
+
+### Driver API
+
+Drivers represent connections to Datasources such as Relational databases or NoSQL solutions.  They should offer methods for connection creation, preparing of statements, and escaping of field content, and CRUD. 
 
 ## Open issues
 
