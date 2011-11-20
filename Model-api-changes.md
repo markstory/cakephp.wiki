@@ -81,15 +81,71 @@ Many of the static methods on the Record instances proxy to the table object, fo
 * Post::deleteAll() => table->delete()
 * Post::findAllBySomeField() => table::__call()
 
-All proxy to the table instance retrieved through Post::table().  The existing CakePHP behaviors best fit onto Table objects because of the callback system.  Table objects could handle callbacks like:
+All proxy to the table instance retrieved through Post::table().  
 
-* beforeFind()
-* afterFind()
-* beforeDelete()
-* afterDelete()
-* Provide custom find methods.
+### Behaviors and callbacks
 
-#### Methods
+The existing CakePHP behaviors best fit onto Table objects because of the callback system.  Table objects could handle callbacks like:
+
+#### Query callbacks
+
+* beforeFind($query, $event)
+* afterFind($recordSet, $event)
+
+#### Save/delete/validate callbacks
+
+* beforeDelete($model, $event)
+* afterDelete($model, $event)
+* beforeSave($model, $event)
+* afterSave($model, $event)
+* beforeValidate($model, $event)
+* afterValidate($model, $event)
+
+All of these callbacks could be implemented as static methods on the Record class, instance methods on the table object, or in behaviors.  Additionally arbitrary callbacks could be registered with the table object.
+
+```php
+<?php
+Post::table()->Events->on('afterSave', function ($model, $event) { ... }, $options);
+```
+
+`$options` would allow controlling priority, and any other settings required.  The `$event` object could be used to cancel further callbacks using `$event->stop()`.
+
+### Behaviors
+
+Behaviors would be retrofitted to provide additional callbacks to models in a horizontally reusable way.  They could also be used to define custom finder methods that are applied to multiple models.  When a behavior is attached to a model, the priority of its callbacks can be defined.
+
+```php 
+<?php
+static $actsAs = array(
+    'Tree' => array('priority' => 5)
+);
+```
+
+Or individually on methods:
+
+```php 
+<?php
+static $actsAs = array(
+    'Tree' => array('priority' => array('beforeFind' => 5, 'afterFind' => 6)
+);
+```
+
+Normal instance methods on a behavior could be accessed through the table as a 'mixin' or statically on the class as they are currently.
+
+```php
+<?php
+class TestBehavior extends \Cake\Model\Behavior {
+    function doIt() {
+    }
+}
+
+Post::doIt();
+Post::table()->doIt();
+```
+
+Could both work.
+
+#### Table methods
 
 * schema() Get schema for the table.
 * find() Find record(s)
@@ -156,11 +212,6 @@ Methods:
 * dirty() // check if a attribute has changed.
 * validate()
 * to() // serialize to a format.
-
-Records have a few callbacks as well:
-
-* beforeValidate()
-* afterValidate()
 
 
 ```php
