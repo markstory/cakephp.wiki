@@ -328,4 +328,4 @@ Drivers represent connections to Datasources such as Relational databases or NoS
 ## Open issues
 
 * Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
-* 
+* Handling saving of associated objects.
