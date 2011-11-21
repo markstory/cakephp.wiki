@@ -89,8 +89,8 @@ The existing CakePHP behaviors best fit onto Table objects because of the callba
 
 #### Query callbacks
 
-* beforeFind($query, $event)
-* afterFind($recordSet, $event)
+* beforeFind($model, $event, $query)
+* afterFind($model, $event, $recordSet)
 
 #### Save/delete/validate callbacks
 
