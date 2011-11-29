@@ -349,6 +349,7 @@ Create/Update flags would be supported only when using a Record instance.
 The Query represents an object that will turn into datasource query.  For RDBMS this would generate SQL, for Mongo it could create an array of mongo query parameters.  Since RDBMS and other datasources implement different apis, a basic shared api could contain:
 
 * where()
+* exclude() (where + not)
 * limit()
 * page()
 * order()
@@ -356,6 +357,7 @@ The Query represents an object that will turn into datasource query.  For RDBMS 
 While a SQL api should support a more fully featured API including features CakePHP has never offered before:
 
 * where()
+* exclude() (where + not)
 * limit()
 * page()
 * order()
