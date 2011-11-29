@@ -29,11 +29,10 @@ A multi-tiered API gives more extension points, increases the testability of the
 // create a new record
 $post = Post::create();
   
-// save that record
+// save that record and its associations
 $post->save();
-Post::table()->save($post);
 
-// delete that record
+// delete that record, depending on cascades associations would be deleted.
 $post->delete();
 Post::table()->delete($post);
 
@@ -112,7 +111,7 @@ Post::table()->Events->on('afterSave', function ($model, $event) { ... }, $optio
 
 ### Behaviors
 
-Behaviors would be retrofitted to provide additional callbacks to models in a horizontally reusable way.  They could also be used to define custom finder methods that are applied to multiple models.  When a behavior is attached to a model, the priority of its callbacks can be defined.
+Behaviors would be retro-fitted to provide additional callbacks to models in a horizontally reusable way.  They could also be used to define custom finder methods that are applied to multiple models.  When a behavior is attached to a model, the priority of its callbacks can be defined.
 
 ```php 
 <?php
@@ -177,6 +176,9 @@ $query = $table->find();
 $conditions = array('Post.id' => array(1,2,3));
 $table->delete($conditions);
 
+// Save a single record.
+$table->save($post);
+
 // Update a pile of records
 $table->update($fields, $conditions);
 
@@ -239,7 +241,7 @@ Having to write attribute accessors for every property is a pain.  However there
 <?php
 class User extends \App\Model\AppModel {
     function setPassword($value) {
-        $this->_attributes['password'] = $this->_hash($value);
+        return $this->_hash($value);
     }
 }
 
@@ -247,6 +249,8 @@ $user = new User();
 $user->password = 'something';
 var_dump($user->password); // Hashed value.
 ```
+
+By returning the updated value, you can mutate values that are going to be set to attribute.
 
 
 #### Validation
