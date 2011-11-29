@@ -3,7 +3,6 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 h3. Table of contents
 
 * [[View blocks]]
-* [[Content type views]]
 * [[Model api changes]]
 
 This is a forked repository. Have a look at
