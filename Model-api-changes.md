@@ -63,7 +63,7 @@ $query = Post::find('all')->with('Comment', 'User');
 Post::updateAll($conditions, $values);
 ```
 
-### Table objects
+## Table objects
 
 Table objects are a new concept to CakePHP.  By default models would use a generic instance, which could be customized per model.  Table objects provide a number of features:
 
@@ -151,7 +151,6 @@ Could both work.
 * delete()
 * update()
 * insert()
-* ...
 
 ```php
 <?php
@@ -162,10 +161,13 @@ $options = array(
 );
 $table = new \Cake\Model\Table($options);
 
-// short form
+// short form, fetches the object in the registry.
 $table = Post::table();
 
-// get a record.
+// get the schema.
+$schema = $table->schema();
+
+// get a new record.
 $post = $table->create();
 
 // get a query object
@@ -176,13 +178,10 @@ $query = $table->find();
 $conditions = array('Post.id' => array(1,2,3));
 $table->delete($conditions);
 
-// Save a single record.
-$table->save($post);
-
 // Update a pile of records
 $table->update($fields, $conditions);
 
-// Get things
+// Get things, these methods do not return query objects.
 $row = $table->first($query);
 $count = $table->count($query)
 $rows = $table->all($query);
@@ -191,6 +190,63 @@ $rows = $table->all($query);
 $results = $table->findAllByTitle('great');
 $results = $table->countByTitle('super');
 ```
+
+### Associations
+
+Table classes also manage and maintain association data.  Associations would still be declared on the model classes as static properties:
+
+```php
+<?php
+class Post extends \App\Model\AppModel {
+
+  static $belongsTo = array(
+    'User' => array('className' => 'User')
+  );
+
+  static $hasMany = array(
+    'Comment' => array('className' => 'Comment')
+  );
+}
+```
+
+Associations would be available on record classes as either lazy-load properties or eagerly loaded result sets.
+
+```php
+<?php
+$post = Post::find('first', array(
+  'conditions' => array('Post.title' => 'First post'),
+);
+
+// get the second comment
+$post->comments[1];
+```
+
+Associations would be exposed on records as the lowercase pluralized form of the association name.
+
+#### Manipulating associations
+
+Adding associations on the fly would be done on the table objects:
+
+```php
+<?php
+Post::table()->addAssociation(new Cake\Model\Association\HasMany($options));
+Post::table()->addAssociation('hasMany', array(...));
+```
+
+Removing associations would also be done on the table level:
+
+```php
+<?php
+Post::table()->removeAssocation('Author');
+```
+
+There would be several built-in associations that map to the existing associations:
+
+* HasOne
+* BelongsTo
+* HasMany
+* HasAndBelongsToMany
+* HasManyThrough (replaces 'with')
 
 
 ### Record classes
