@@ -387,6 +387,23 @@ $db->execute((string) $query);
 
 Drivers represent connections to Datasources such as Relational databases or NoSQL solutions.  They should offer methods for connection creation, preparing of statements, and escaping of field content, and CRUD. 
 
+#### Methods
+
+* create()
+* update()
+* delete()
+* read()
+
+#### Expression objects
+
+Expression objects allow the insertion of arbitrary SQL / query logic, and can be used anywhere a literal value could be used.
+
+```php
+<?php
+$expr = $db->expression('some sql');
+```
+
+
 ## Open issues
 
 * Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
