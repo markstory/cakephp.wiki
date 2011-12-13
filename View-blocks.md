@@ -117,4 +117,3 @@ This could help with view layer performance overall as well.  Helpers could be o
 ### Tests to add
 
 * start(1) start(2) echo 'just in 2'; end() echo 'just in 1'; end() append(1, get(2))
-* Exceptions should be raised if a _render() completes with open blocks.  Blocks should be contained in one view file/fragment.
