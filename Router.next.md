@@ -1,6 +1,7 @@
 ### Reverse Routing
 
 ```php
+<?php
 // foo is unknown, so it becomes a query string parameter.
 Router::url('Posts::index', array('foo' => 'bar'));
 // Creates /posts/index?foo=bar
