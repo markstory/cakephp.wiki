@@ -15,6 +15,7 @@ Named routes, even if the names are not entirely unique, can speed up reverse ro
 Names could be explicit, or generated based on the route template.
 
 ```php
+<?php
 // Explicit name.
 Router::connect('/:controller/:action/*', array(), array('_name' => 'Controller::_action'));
 
