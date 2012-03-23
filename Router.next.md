@@ -35,7 +35,9 @@ If no routes are found for any fallbacks, an exception is raised.  Plugin routes
 
 ```php
 <?php
-// foo is unknown, so it becomes a query string parameter.
+// foo is unknown, and not a route element.
+// There is also a matching route for Posts::index
+// so the extra params become a query string parameter.
 Router::url('Posts::index', array('foo' => 'bar'));
 // Creates /posts/index?foo=bar
 
@@ -48,3 +50,38 @@ Router::url('Plugin.Posts::index', array('lang' => 'en'));
 Router::url('Admin.Posts::index', array('lang' => 'en'));
 // Creates /admin/posts/en/index
 ```
+
+Reverse routing could use the following pseudo code:
+
+```
+If the url has a name, and exact match in the hashtable.
+  Loop over each route in the matching set.
+    If a route matches, return the generated url
+Try the first fallback route name and
+  Loop over matching routes
+    If a route matches, return the generated url.
+Try each subsequent fallback.
+If no matches are found raise an exception.
+```
+
+Once routes have been limited to those matching the controller + action, route matching could follow the following pseudo-code:
+
+```
+If the route is not greedy, and there are numeric keyed values
+  return false
+If the route has additional route elements, check for their presence.
+  If all the required keys are not present in the url
+    return false.
+Remove route element keys from the url.
+Populate the route template.
+If there are passed arguments, append those.
+Append the serialized query string.
+```
+
+#### Backwards compatibility
+
+Since most urls do not use the `Controller::action` format, the existing controller, action, and plugin keys could be used to create the controller name.  Then normal reverse routing would apply.
+
+### Handling parameters
+
+While named parameters have been removed, passed arguments could live on.  Route parameters with numeric keys, would be treated as passed arguments, and appended to the end of greedy routes.  Non greedy routes, will not be matched by arrays containing numeric keys.  Values with string keys will be treated as query string parameters, and are acceptable for any type of route.
