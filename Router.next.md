@@ -6,7 +6,6 @@ The Router is an important, powerful and frequently used piece of CakePHP.  It i
 * Named parameters are a mess.  They are an unconventional way to build URL's that aren't implemented or supported by any other tools. They break the ideas of 'convention over configuration', as they are not a convention shared anywhere else on the internet.  This makes it difficult for other tools to parse and generate. In addition to this, named parameters incur some overhead when routes are matched, as various filtering steps are required.
 * Prefixes are poorly implemented.  I feel that prefixes could be better implemented as sub-namespaces.  This would result in smaller, easier to test code as admin/other methods are separate and contained.
 
-### Possible solutions
 
 #### Named routes
 
@@ -27,9 +26,26 @@ Generated names use the controller + action to create a name.  If a controller a
 
 * Posts::index
 * Posts::_action
-* Controller::_action
+* _controller::_action
 
-If no routes are found for any fallbacks, an exception is raised.  Plugin routes fallback in a similar fashion but with the Plugin prefix always present.
+If no routes are found for any fallbacks, an exception is raised.  Plugin routes fallback in a similar fashion but with the Plugin prefix always present. For example:
+
+* AssetCompress.Asset::get
+* AssetCompress.Asset::_action
+* AssetCompress._controller::_action
+* _controller::_action
+
+### Special route keys
+
+Currently url arrays support a few special keys.  The special keys should be expanded to contain the following:
+
+* `_scheme` - Defaults to the current request's scheme.  Would be used for creating https, or webcal links for example.
+* `_port` - Defaults to the current requests' port.  Would be used for running SSL on un-conventional ports.
+* `#` - Create fragment identifiers.
+* `_full` - Set to true to include the full protocol, port and domain. (Defaults to false)
+* `_base` - Set to false to return an application relative path.  Application relative paths are missing the subdirectory the application is running in.  This is useful for making sub requests.
+
+All special keys except `#` are prefixed with a `_`.  This is to prevent overlap with userland route elements.
 
 ### Reverse Routing examples
 
@@ -54,28 +70,30 @@ Router::url('Admin.Posts::index', array('lang' => 'en'));
 Reverse routing could use the following pseudo code:
 
 ```
-If the url has a name, and exact match in the hashtable.
+If the url has a name, and an exact match in the hashtable.
   Loop over each route in the matching set.
     If a route matches, return the generated url
-Try the first fallback route name and
-  Loop over matching routes
-    If a route matches, return the generated url.
-Try each subsequent fallback.
-If no matches are found raise an exception.
+Iterate the fallback route names
+  Get matching routes from the hashtable
+    Loop over matching routes
+      If a route matches, return the generated url.
+No matches were found raise an exception.
 ```
 
 Once routes have been limited to those matching the controller + action, route matching could follow the following pseudo-code:
 
 ```
+Check that all route element exists as keys in the url parameters.
+  return false
+For each route key check the conditions. If one fails, 
+  return false
 If the route is not greedy, and there are numeric keyed values
   return false
-If the route has additional route elements, check for their presence.
-  If all the required keys are not present in the url
-    return false.
-Remove route element keys from the url.
-Populate the route template.
+Remove route element keys from the url array -> route key values.
+Remove numerically indexed values -> passed arguments.
+Populate the route template with the route key values.
 If there are passed arguments, append those.
-Append the serialized query string.
+Append the remaining url parameters as the query string.
 ```
 
 #### Backwards compatibility
