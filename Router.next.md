@@ -44,6 +44,7 @@ Currently url arrays support a few special keys.  The special keys should be exp
 * `#` - Create fragment identifiers.
 * `_full` - Set to true to include the full protocol, port and domain. (Defaults to false)
 * `_base` - Set to false to return an application relative path.  Application relative paths are missing the subdirectory the application is running in.  This is useful for making sub requests.
+* `_ext` - The extension used for the url ie. `json` for `.json` urls.
 
 All special keys except `#` are prefixed with a `_`.  This is to prevent overlap with userland route elements.
 
@@ -103,3 +104,12 @@ Since most urls do not use the `Controller::action` format, the existing control
 ### Handling parameters
 
 While named parameters have been removed, passed arguments could live on.  Route parameters with numeric keys, would be treated as passed arguments, and appended to the end of greedy routes.  Non greedy routes, will not be matched by arrays containing numeric keys.  Values with string keys will be treated as query string parameters, and are acceptable for any type of route.
+
+## Implementation
+
+The implementation of the above could be done using the following class skeletons:
+
+* `Request` - contains data about a request, and is set to the router's request stack as each request is created.  Requests are used to retrieve data about the current request.
+* `Route` a single connected route.  Knows how to parse incoming url's, and reverse route parameters into url strings.
+* `RouteCollection` - A collection of routes, maintains the hashtables and ordered lists of routes.
+* `Router` - Used to provide an friendly API for connecting, parsing, and matching urls.
