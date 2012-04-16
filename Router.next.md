@@ -22,18 +22,18 @@ Router::connect('/:controller/:action/*', array(), array('_name' => 'Controller:
 Router::connect('/posts/:id/:action', array('controller' => 'posts'));
 ```
 
-Generated names use the controller + action to create a name.  If a controller action has multiple routes that point to it, those routes are added to a single collection.  When reverse routing only the routes for a give plugin.controller::action are considered.  In many cases this will only match against one route.  Routes also fallback in a reliable order.  If `Posts::index` was matched the following keys would be attempted:
+Generated names use the controller + action to create a name.  If a controller action has multiple routes that point to it, those routes are added to a single collection.  When reverse routing only the routes for a give plugin.controller::action are considered.  In many cases this will only match against one route.  Routes also fallback in a reliable order.  If `Posts:index` was matched the following keys would be attempted:
 
-* Posts::index
-* Posts::_action
-* _controller::_action
+* Posts:index
+* Posts:_action
+* _controller:_action
 
 If no routes are found for any fallbacks, an exception is raised.  Plugin routes fallback in a similar fashion but with the Plugin prefix always present. For example:
 
-* AssetCompress.Asset::get
-* AssetCompress.Asset::_action
-* AssetCompress._controller::_action
-* _controller::_action
+* AssetCompress.Asset:get
+* AssetCompress.Asset:_action
+* AssetCompress._controller:_action
+* _controller:_action
 
 ### Special route keys
 
@@ -56,16 +56,16 @@ All special keys except `#` are prefixed with a `_`.  This is to prevent overlap
 // foo is unknown, and not a route element.
 // There is also a matching route for Posts::index
 // so the extra params become a query string parameter.
-Router::url('Posts::index', array('foo' => 'bar'));
+Router::url('Posts:index', array('foo' => 'bar'));
 // Creates /posts/index?foo=bar
 
 // lang is a url segment.
 // Plugin.Foo allows plugin / sub-namespace access.
-Router::url('Plugin.Posts::index', array('lang' => 'en'));
+Router::url('Plugin.Posts:index', array('lang' => 'en'));
 // Creates /plugin/posts/en/index
 
 // Create a url for App\Controller\Admin\PostsController.
-Router::url('Admin.Posts::index', array('lang' => 'en'));
+Router::url('Admin.Posts:index', array('lang' => 'en'));
 // Creates /admin/posts/en/index
 ```
 
