@@ -39,6 +39,7 @@ If no routes are found for any fallbacks, an exception is raised.  Plugin routes
 
 Currently url arrays support a few special keys.  The special keys should be expanded to contain the following:
 
+* `ssl` - Set to true.  Basically a shortcut for `_scheme => https`.  Can be set to false to convert the scheme to http.
 * `_scheme` - Defaults to the current request's scheme.  Would be used for creating https, or webcal links for example.
 * `_port` - Defaults to the current requests' port.  Would be used for running SSL on un-conventional ports.
 * `#` - Create fragment identifiers.
