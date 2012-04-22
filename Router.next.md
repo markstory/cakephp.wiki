@@ -42,11 +42,11 @@ Currently url arrays support a few special keys.  The special keys should be exp
 * `ssl` - Set to true.  Basically a shortcut for `_scheme => https`.  Can be set to false to convert the scheme to http.
 * `_scheme` - Defaults to the current request's scheme.  Would be used for creating https, or webcal links for example.
 * `_port` - Defaults to the current requests' port.  Would be used for running SSL on un-conventional ports.
-* `#` - Create fragment identifiers.
 * `_host` - The host to use, defaults to the current host.
 * `_full` - Set to true to include the full protocol, port and domain. (Defaults to false)
 * `_base` - Set to false to return an application relative path.  Application relative paths are missing the subdirectory the application is running in.  This is useful for making sub requests.
 * `_ext` - The extension used for the url ie. `json` for `.json` urls.
+* `#` - Create fragment identifiers.
 
 All special keys except `#` are prefixed with a `_`.  This is to prevent overlap with userland route elements.  As long as none of the following keys are used generated urls will be domain relative (ie. `/dir/controller/action`) `_scheme`, `_port`, `_host`, `_full`.
 
