@@ -88,6 +88,8 @@ Once routes have been limited to those matching the controller + action, route m
 ```
 Check that all route element exists as keys in the url parameters.
   return false
+Check that all the default route elements exist as keys in the url parameters
+  return false
 For each route key check the conditions. If one fails, 
   return false
 If the route is not greedy, and there are numeric keyed values
