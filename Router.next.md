@@ -117,3 +117,7 @@ The implementation of the above could be done using the following class skeleton
 * `Route` a single connected route.  Knows how to parse incoming url's, and reverse route parameters into url strings.
 * `RouteCollection` - A collection of routes, maintains the hashtables and ordered lists of routes.
 * `Router` - Used to provide an friendly API for connecting, parsing, and matching urls.
+
+### Other changes proposed
+
+* [[Request object improvements]]
