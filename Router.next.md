@@ -17,6 +17,7 @@ Names could be explicit, or generated based on the route template.
 <?php
 // Explicit name.
 Router::connect('/:controller/:action/*', array(), array('_name' => 'Controller::_action'));
+Router::connect('/login', array(), array('_name' => 'login'));
 
 // Generated name. Results in 'Posts::_action'
 Router::connect('/posts/:id/:action', array('controller' => 'posts'));
@@ -68,6 +69,9 @@ Router::url('plugin.posts:index', array('lang' => 'en'));
 // Create a url for App\Controller\Admin\PostsController.
 Router::url('admin.posts:index', array('lang' => 'en'));
 // Creates /admin/posts/en/index
+
+// Use a name for the route.
+Router::url('login');
 ```
 
 Reverse routing could use the following pseudo code:
