@@ -17,7 +17,7 @@ Names could be explicit, or generated based on the route template.
 <?php
 // Explicit name.
 Router::connect('/:controller/:action/*', array(), array('_name' => 'Controller::_action'));
-Router::connect('/login', array(), array('_name' => 'login'));
+Router::connect('/login', array('controller' => 'users', 'action' => 'login'), array('_name' => 'login'));
 
 // Generated name. Results in 'Posts::_action'
 Router::connect('/posts/:id/:action', array('controller' => 'posts'));
