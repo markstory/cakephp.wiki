@@ -19,10 +19,10 @@ $request = new Cake\Network\Request(array(
   'post' => array(...),
   'files' => array(...),
   'cookies' =>  array(...),
-  'server' =>  array(...),
   'url' =>  'posts/index',
   'base' => '',
   'webroot' => '/',
+  'params' => array(...)
 ));
 ```
 
@@ -32,8 +32,8 @@ This would still process `files` to restructure it into the correct form. To kee
 <?php
 $request = Cake\Network\Request::createFromGlobals();
 
-// Helper method for chaining no 5.4 :(
-$request = Cake\Network\Request::create(array())->addParams(array(...));
+// Normal constructor + chaining
+$request = new (Cake\Network\Request())->addParams(array(...));
 ```
 
 Creating a request from globals would basically act the same as the current `new Request()` works.
