@@ -161,6 +161,22 @@ Router::url([
 Contacts\Controller\Admin\UsersController::index()
 ```
 
+#### Support for legacy prefixes
+
+Using `Router::addUrlFilter()` support for legacy prefix actions would be possible:
+
+```php
+<?php
+Router::addUrlFilter(function ($request) {
+  if (isset($url['prefix'])) {
+    $url['action'] = $url['prefix'] . '_' . $url['action'];
+  }
+  return $url;
+});
+```
+
+
+
 ## Implementation
 
 The implementation of the above could be done using the following class skeletons:
