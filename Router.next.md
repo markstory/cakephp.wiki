@@ -141,6 +141,7 @@ App\Controller\Admin\PostsController::index()
 
 Prefixes are `Inflector::camelize()` d before being combined into a namespace.  This allows for multi-word prefixes.  Prefixes in plugins would work in a similar way:
 
+```php
 // Route connection (using `prefix`)
 Router::connect(
   '/admin/contacts/:controller/:action/*',
