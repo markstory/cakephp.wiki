@@ -76,7 +76,7 @@ Router::url('login');
 
 Router::url() has two valid signatures:
 
-``php
+```php
 <?php
 Router::url($name, $params);
 Router::url($params);
