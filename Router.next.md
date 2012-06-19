@@ -23,7 +23,7 @@ Router::connect('/login', array('controller' => 'users', 'action' => 'login'), a
 Router::connect('/posts/:id/:action', array('controller' => 'posts'));
 ```
 
-Generated names use the controller + action to create a name.  If a controller action has multiple routes that point to it, those routes are added to a single collection.  When reverse routing only the routes for a give plugin.controller::action are considered.  In many cases this will only match against one route.  Routes also fallback in a reliable order.  If `Posts:index` was matched the following keys would be attempted:
+Generated names use the controller + action to create a name.  If a controller action has multiple routes that point to it, those routes are added to a single collection.  When reverse routing only the routes for a given plugin.controller::action are considered.  In many cases this will only match against one route.  Routes also fallback in a reliable order.  If `['controller' => 'posts', 'action' => 'index']` was matched the following keys would be attempted:
 
 * posts:index
 * posts:_action
