@@ -19,21 +19,21 @@ Names could be explicit, or generated based on the route template.
 Router::connect('/:controller/:action/*', array(), array('_name' => '_controller::_action'));
 Router::connect('/login', array('controller' => 'users', 'action' => 'login'), array('_name' => 'login'));
 
-// Generated name. Results in 'Posts::_action'
+// Generated name. Results in 'posts::_action'
 Router::connect('/posts/:id/:action', array('controller' => 'posts'));
 ```
 
 Generated names use the controller + action to create a name.  If a controller action has multiple routes that point to it, those routes are added to a single collection.  When reverse routing only the routes for a give plugin.controller::action are considered.  In many cases this will only match against one route.  Routes also fallback in a reliable order.  If `Posts:index` was matched the following keys would be attempted:
 
-* Posts:index
-* Posts:_action
+* posts:index
+* posts:_action
 * _controller:_action
 
 If no routes are found for any fallbacks, an exception is raised.  Plugin routes fallback in a similar fashion but with the Plugin prefix always present. For example:
 
-* AssetCompress.Asset:get
-* AssetCompress.Asset:_action
-* AssetCompress._controller:_action
+* assetcompress.asset:get
+* assetcompress.asset:_action
+* assetcompress._controller:_action
 * _controller:_action
 
 ### Special route keys
@@ -56,23 +56,33 @@ All special keys except `#` are prefixed with a `_`.  This is to prevent overlap
 ```php
 <?php
 // foo is unknown, and not a route element.
-// There is also a matching route for Posts::index
+// This url uses the _controller:_action default route.
 // so the extra params become a query string parameter.
-Router::url('posts:index', array('foo' => 'bar'));
+Router::url(array('controller' => 'posts', 'action' => 'index', 'foo' => 'bar'));
 // Creates /posts/index?foo=bar
 
-// lang is a url segment.
-// Plugin.Foo allows plugin / sub-namespace access.
-Router::url('plugin.posts:index', array('lang' => 'en'));
-// Creates /plugin/posts/en/index
-
 // Create a url for App\Controller\Admin\PostsController.
-Router::url('admin.posts:index', array('lang' => 'en'));
+Router::url(array(
+  'prefix' => 'admin',
+  'controller' => 'posts',
+  'action' => 'index',
+  'lang' => 'en'
+));
 // Creates /admin/posts/en/index
 
 // Use a name for the route.
 Router::url('login');
 ```
+
+Router::url() has two valid signatures:
+
+``php
+<?php
+Router::url($name, $params);
+Router::url($params);
+```
+
+Using named routes lets you more tersely express routes that would require long sets of parameters in normal routing arrays.  Additionally using unique names for all routes reduces the time to lookup routes to almost nothing.
 
 Reverse routing could use the following pseudo code:
 
@@ -86,6 +96,7 @@ Iterate the fallback route names
       If a route matches, return the generated url.
 No matches were found raise an exception.
 ```
+If no explicit name is used, a name will be generated based on the routing parameters and used to look at a smaller route set.  This will speed up route lookups, but has the potential to incorrectly choose routes.  In these situations its best to use explicit names for routes.
 
 Once routes have been limited to those matching the controller + action, route matching could follow the following pseudo-code:
 
@@ -104,10 +115,6 @@ Populate the route template with the route key values.
 If there are passed arguments, append those.
 Append the remaining url parameters as the query string.
 ```
-
-#### Backwards compatibility
-
-Since most urls do not use the `Controller::action` format, the existing controller, action, and plugin keys could be used to create the controller name.  Then normal reverse routing would apply.
 
 ### Handling parameters
 
