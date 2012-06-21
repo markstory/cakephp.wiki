@@ -44,6 +44,11 @@ Router::url([
 Contacts\Controller\Admin\UsersController::index()
 ```
 
+### View files
+
+All view files would be located in paths similar to the controllers.  So if your controller was `App\Controller\Admin\ContactsController` the view files would be in `App/View/Admin/Contacts/` by convention.  Of course you can change this using `Controller::$viewPath`.  Prefix controllers with alternate formats would follow the convention of `App/View/Admin/Contacts/{xml,json}/`.  
+
+
 #### Support for legacy prefixes
 
 Using `Router::addUrlFilter()` support for legacy prefix actions would be possible:
