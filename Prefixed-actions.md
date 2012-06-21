@@ -6,7 +6,7 @@ Prefixed actions have historically been implemented as prefixes to method names.
 * Prefixes require 2 parameters in calls to Router::connect().
 * Prefixed actions are in the same class as the non-prefixed actions.  This creates enormous classes that are generally handling multiple aspects of an application.  Having both the admin and non-admin actions in the same class increases the risk of accidentally making mistakes related to privilege escalation.  By using components, traits, and inheritance code reuse (the main benefit of having prefixes in the same class) could be achieved.
 
-#### Alternate solution
+#### Proposed solution
 
 Prefixes directly map to separate namespaces inside a plugin/app.  A routing key would be used to indicate the prefix.  Possible options are `_prefix`, `_ns`, `_namespace`, `prefix`, `namespace`.
 
@@ -43,6 +43,8 @@ Router::url([
 // The above resolves to.
 Contacts\Controller\Admin\UsersController::index()
 ```
+
+The `prefix` key could be set to `false` to force a route to generate as a non-prefixed method.  The `Routing.prefixes` Configure var would still be available to declaratively configure which prefixes are going to be connected by the default routes.
 
 ### View files
 
