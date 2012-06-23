@@ -53,14 +53,4 @@ All view files would be located in paths similar to the controllers.  So if your
 
 #### Support for legacy prefixes
 
-Using `Router::addUrlFilter()` support for legacy prefix actions would be possible:
-
-```php
-<?php
-Router::addUrlFilter(function ($request) {
-  if (isset($url['prefix'])) {
-    $url['action'] = $url['prefix'] . '_' . $url['action'];
-  }
-  return $url;
-});
-```
+...
