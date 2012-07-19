@@ -16,11 +16,11 @@ Names could be explicit, or generated based on the route template.
 ```php
 <?php
 // Explicit name.
-Router::connect('/:controller/:action/*', array(), array('_name' => '_controller::_action'));
-Router::connect('/login', array('controller' => 'users', 'action' => 'login'), array('_name' => 'login'));
+Router::connect('/:controller/:action/*', [], ['_name' => '_controller::_action']);
+Router::connect('/login', ['controller' => 'users', 'action' => 'login'], ['_name' => 'login']);
 
 // Generated name. Results in 'posts::_action'
-Router::connect('/posts/:id/:action', array('controller' => 'posts'));
+Router::connect('/posts/:id/:action', ['controller' => 'posts']);
 ```
 
 Generated names use the controller + action to create a name.  If a controller action has multiple routes that point to it, those routes are added to a single collection.  When reverse routing only the routes for a given plugin.controller::action are considered.  In many cases this will only match against one route.  Routes also fallback in a reliable order.  If `['controller' => 'posts', 'action' => 'index']` was matched the following keys would be attempted:
@@ -58,16 +58,16 @@ All special keys except `#` are prefixed with a `_`.  This is to prevent overlap
 // foo is unknown, and not a route element.
 // This url uses the _controller:_action default route.
 // so the extra params become a query string parameter.
-Router::url(array('controller' => 'posts', 'action' => 'index', 'foo' => 'bar'));
+Router::url(['controller' => 'posts', 'action' => 'index', 'foo' => 'bar']);
 // Creates /posts/index?foo=bar
 
 // Create a url for App\Controller\Admin\PostsController.
-Router::url(array(
+Router::url([
   'prefix' => 'admin',
   'controller' => 'posts',
   'action' => 'index',
   'lang' => 'en'
-));
+]);
 // Creates /admin/posts/en/index
 
 // Use a name for the route.
