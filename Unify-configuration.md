@@ -63,6 +63,8 @@ Cache::drop('default');
 Configure::write('Cache.default.duration', '+3 days');
 ```
 
+As an additional change all the existing `config()` methods should be removed.  Having two ways to do the same thing feels wrong and not like something that CakePHP should be doing.
+
 ### Pros
 
 * All classes can be lazy loaded.
