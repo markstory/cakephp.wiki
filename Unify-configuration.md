@@ -36,10 +36,32 @@ These example API's create a more congruent api to how Configure is used to mana
 
 # Proposal 2
 
-* Use `Configure` for all configuration.
-* Remove all existing config() methods, as configuration will be pulled out of Configure as needed.
-* Adapter based classes should all have drop() methods to drop adapters created through configuration data.
-* Configuration synchronization will not be done.  Once a class reads configuration and creates adapters/does actions, drop() or other methods should be used to remove/update configured objects.
+Having to learn all the various methods on various classes can create a bit of mental overhead for developers.  They also make storing configuration data as ini, XML or other formats more challenging.  Additionally historically CakePHP has used `Configure` for most configuration data, and encouraged its use for application configuration.
+
+Instead of various config() methods on classes like Email, Cache etc. All configuration data would be stored and pulled from Configure as required.
+
+```php
+<?php
+// In the bootstrapping process.
+Configure::write('Cache.default', [
+   'engine' => 'Apc',
+   'prefix' => 'kick_ass_app_',
+   'duration' => '+1 day'
+]);
+
+// If the default adapter has not already been created, the configuration data
+// be read from configure and the adapter will be created, and then used.
+$data = Cache::read('my_data', 'default');
+```
+
+Once a configured adapter is constructed, then configuration updates will not be propagated.  Instead when modifying configuration data that might already be concrete, you should use the relevant ``drop()`` method.
+
+```php
+<?php
+// Update the default cache config
+Cache::drop('default');
+Configure::write('Cache.default.duration', '+3 days');
+```
 
 ### Pros
 
