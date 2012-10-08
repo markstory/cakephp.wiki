@@ -56,8 +56,8 @@ foreach ($query as $post) { ... }
 // Include associations.  By default no associations are included.
 // Included associations will be joined if possible based on the association type.
 // and join information.
-$posts = Post::find('all', array('with' => array('Comment', 'User');
-$query = Post::find('all')->with('Comment', 'User');
+$posts = Post::find('all', array('contain' => array('Comment', 'User');
+$query = Post::find('all')->contain('Comment', 'User');
 
 // update all the posts
 Post::updateAll($conditions, $values);
@@ -278,7 +278,7 @@ $post = Post::find('first')->where('Post.id', 1);
 $post->title; // get the post's title.
 
 // The text of the first comment attached to the post.  
-// Since no 'with' was used, comments are lazy loaded with an extra query.
+// Since no 'contain' was used, comments are lazy loaded with an extra query.
 $post->Comment[0]->text;
 
 // If an association was defined as an eager load, it will be done as a join, and
