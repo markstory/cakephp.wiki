@@ -13,21 +13,19 @@ The new behavior could be exposed as a trait, and allow for the two existing typ
 
 * Associative merging - Where properties are normalized with `Hash::normalize()` before merging.
 * List merging - Properties are handled as normal list types and content merged.
+* Reversed merging - This is required to maintain the existing behavior around Controller::$uses.
 
 While the functionality for merging would be exposed as a trait, implementing classes can configure how
 merging properties should be done with the arguments to `_mergeVars`:
 
 	// Define the merged properties & how merging should be preformed
-	$this->_mergeVars([
-		'uses' => false,
-		'helpers' => true,
-		'components' => true,
-	]);
-
-Properties to be merged should be the keys in the parameter, while the merge style should be the values:
-
-* `true` means treat as an associative array.  Values will be normalized and then merged.
-* `false` means treat as a list value.  Values will simply be merged together.
+	$this->_mergeVars(
+		['components', 'helpers', 'uses'],
+		[
+			'associative' => ['components', 'helpers'],
+			'reverse' => ['uses']
+		]
+	);
 
 The trait's method `_mergeVars()` could be called by the implementing classes to merge the defined properties with *all* parent classes.  The following rules would also apply:
 
