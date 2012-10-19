@@ -9,7 +9,8 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 #### 3.0 ideas
 
 * [[Model api changes]]
-* [[Merge variables in 3.0]]
+* [[Using composer]]
+* [[Merge variables in 3.0]] (implemented)
 * [[Router.next]] (implemented)
 * [[Update bootstrapping]] (implemented)
 
