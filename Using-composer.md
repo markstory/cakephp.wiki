@@ -1,3 +1,7 @@
+## Problems with current process
+
+TODO
+
 ### Problems with system wide CakePHP
 
 Multiple version hell.  Having more than one version of CakePHP installed makes using `include_path` and the normal `cake` executable impossible.  You end up having to create aliases for `cake` and either hard-coding paths to CakePHP, or doing odd filesystem layouts like putting your apps inside a CakePHP clone.
@@ -8,6 +12,10 @@ Multiple version hell.  Having more than one version of CakePHP installed makes 
 * They don't work if you're not using git.
 * Not all libraries can work as submodules (PHPUnit).
 * You cannot nest submodules (last time I checked).
+
+## Composer as a solution
+
+TODO
 
 ### Benefits of composer
 
