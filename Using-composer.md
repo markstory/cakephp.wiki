@@ -73,3 +73,4 @@ The `composer.json` format is simple & should be easy for plugin authors to use.
 * How to do composer work and provide easy to install setup from git/tarball.
 * How to solve `Vendor` / `vendor` issues.
 * Solving autoloader, and plugins with special namespaces.
+* Best practices concerning deployment to hosts where the composer workflow might not work (phpfog etc.)
