@@ -1,5 +1,3 @@
-## Problems with current installation tactics
-
 Introducing composer to the CakePHP ecosystem lets us tackle two problems we currently have:
 
 * Maintaining many applications with multiple CakePHP versions.
