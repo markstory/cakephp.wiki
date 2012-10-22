@@ -1,25 +1,51 @@
 ## Problems with current installation tactics
 
-Currently CakePHP ships with a fully functioning application in the repo.  This has been a huge boon for people getting started. It doesn't require any CLI work and you can get something in a browser right away.  However, the more advanced installation options have a number of problems.
+Introducing composer to the CakePHP ecosystem lets us tackle two problems we currently have:
 
-### System wide CakePHP
+* Maintaining many applications with multiple CakePHP versions.
+* Easy to use Plugin installer.
 
-Multiple version hell.  Having more than one version of CakePHP installed makes using `include_path` and the normal `cake` executable impossible.  You end up having to create aliases for `cake` and either hard-coding paths to CakePHP, or doing odd filesystem layouts like putting your apps inside a CakePHP 
 
+## Installing CakePHP
 
-## Composer as a solution
+CakePHP is currently availiable with a fully functioning application in the repo.  This has been a huge boon for people getting started. It doesn't require any CLI work and you can get something in a browser right away.  However, the more advanced installation options have a number of problems.
+
+### Problems with system wide CakePHP
+
+Multiple version hell.  Having more than one version of CakePHP installed makes using `include_path` and the normal `cake` executable impossible.  You end up having to create aliases for `cake` and either hard-coding paths to CakePHP, or doing odd filesystem layouts like putting your apps inside a CakePHP.
+
+### Benefits of using composer to install CakePHP
 
 Composer neatly provides a solution for both installing CakePHP, plugins & vendor libraries.  As composer gains more adoption with the larger PHP community all of those libraries are easily used in CakePHP applications.  
-
-### Benefits of composer as an installer
-
-Composer presents a number of benefits compared to other installation options:
 
 * There would be one unified way to install all the dependencies of an application.  Plugins, vendor libraries, and PEAR packages can be installed via composer.
 * Nested dependencies are not an issue.
 * `composer/installers` already handles CakePHP plugins.
 * Provides easy access to the rest of the PHP community.
 * Generated auto-loader should be easy to use with CakePHP applications.
+
+### Installing CakePHP
+
+I think there are a few primary installation setups we need to consider when designing how composer and CakePHP should work:
+
+1. New CakePHP developer (could also be a new developer) - Wants to clone/download some code and get up and running really fast.  The current CakePHP repo is ideal for this use case.
+2. Installing updating CakePHP for an existing application - Wants to update CakePHP for one application, possibly many, but one at a time is the safest route.  This use case is not well handled today.
+3. System wide CakePHP -  Wants to use one version of CakePHP for a bunch of utility tools.  I think this use case could be changed into 2. with some education.
+
+CakePHP applications have always had a dependency on specific versions of CakePHP.  Having a local dependency per application resolves many of the headaches surrounding the maintenance and testing of multiple versions of CakePHP with multiple applications. Making local installation the primary 'advanced' way of setting up CakePHP seems like the ideal solution.
+
+#### Using composer to create a new application
+
+Composer provides hooks for creating new projects.  We could use this feature to provide an application skeleton that is easily setup using `composer.phar create-project cakephp/app my_new_app`.  This partially or entirely replaces `cake bake project`.
+
+#### Updating CakePHP in an existing application
+
+This should be as simple as updating your applications `composer.json` and running `composer.phar install`.
+
+### Downloading a quick start packaged app
+
+TODO
+
 
 
 
@@ -42,19 +68,6 @@ The current practices around plugin installation could benefit from composer as 
 The `composer/installers` package already provides an easy way to install CakePHP plugins.  This could be adapted to ensure that autoloaders are updated as well, should CakePHP applications use the composer `vendor/autoload.php` convention.
 
 The `composer.json` format is simple & should be easy for plugin authors to use. Furthermore, it could be included as part of baking a new plugin.  In addition the existing `composer/installers` approach has full compatibility with installing plugins outside of composer.  Lastly, the community has requested for an easy to use plugin installer for a number of years.  Building on the composer infrastructure would save a ton of work, and fulfill a need in the community.
-
-
-### Use composer for installing CakePHP in an application
-
-CakePHP applications have always had a dependency on specific versions of CakePHP.  Having a local dependency per application resolves many of the headaches surrounding the maintenance and testing of multiple versions of CakePHP with multiple applications.  The current bootstrap process in 3.x can easily be adapted to use the composer autoload/class loading system.
-
-### Creating a new application
-
-Creating a new CakePHP application could be done using one of the following:
-
-* `composer.phar create-project cakephp/app`
-* Download tarball & `composer.phar install`
-* Using another cakephp application to bake a new project?
 
 
 ## Outstanding issues
