@@ -34,7 +34,12 @@ CakePHP applications have always had a dependency on specific versions of CakePH
 
 #### Using composer to create a new application
 
-Composer provides hooks for creating new projects.  We could use this feature to provide an application skeleton that is easily setup using `composer.phar create-project cakephp/app my_new_app`.  This partially or entirely replaces `cake bake project`.
+Composer provides hooks for creating new projects.  We could use this feature to provide an application skeleton that is easily setup using 
+
+    composer.phar create-project cakephp/app my_new_app
+
+This would partially or entirely replaces `cake bake project`.
+
 
 #### Updating CakePHP in an existing application
 
@@ -42,10 +47,12 @@ This should be as simple as updating your applications `composer.json` and runni
 
 ### Downloading a quick start packaged app
 
-TODO
+In order to facilitate ease of creating separate packages for cakephp the framework and an application skeleton for use with `composer create-project` we could do one of the following:
 
+* Create new repos for `cakephp/framework` and `cakephp/app`.  Use the *existing* `cakephp/cakephp` as the master repository and use automated subtree-splits to update the framework & app repositories.
+* Create new repos for `cakephp/framework` and `cakephp/app` Use these *new* repositories as the master repositories.  We could use an automated subtree merge to maintain the existing `cakephp/cakephp` repository.
 
-
+In both situations new repositories will be required.  The existing composer infrastructure does not seem to support creating multiple packages from a single repository.
 
 ## Composer & Plugins
 
