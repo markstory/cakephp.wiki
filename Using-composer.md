@@ -52,7 +52,9 @@ In order to facilitate ease of creating separate packages for cakephp the framew
 * Create new repos for `cakephp/framework` and `cakephp/app`.  Use the *existing* `cakephp/cakephp` as the master repository and use automated subtree-splits to update the framework & app repositories.
 * Create new repos for `cakephp/framework` and `cakephp/app` Use these *new* repositories as the master repositories.  We could use an automated subtree merge to maintain the existing `cakephp/cakephp` repository.
 
-In both situations new repositories will be required.  The existing composer infrastructure does not seem to support creating multiple packages from a single repository.
+In both situations new repositories will be required.  The existing composer infrastructure does not seem to support creating multiple packages from a single repository.  
+
+Maintaining the existing cakephp/cakephp repository is required for compatibly with existing clones, search engine rankings, and familiarity with existing developers.
 
 ## Composer & Plugins
 
