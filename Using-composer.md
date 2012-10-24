@@ -56,6 +56,10 @@ In both situations new repositories will be required.  The existing composer inf
 
 Maintaining the existing cakephp/cakephp repository is required for compatibly with existing clones, search engine rankings, and familiarity with existing developers.
 
+### The vendor directory issue
+
+Currently CakePHP uses `Vendor` while composer prefers to use `vendor`.  I think renaming the CakePHP directory to `vendor` will make life easier overall as we can leverage the generated autoloader for CakePHP core, app files and plugins.
+
 ## Composer & Plugins
 
 The current practices around plugin installation could benefit from composer as well.  Generally people use one of the following approaches for installing plugins:
@@ -82,8 +86,10 @@ It should be noted that CakePHP doesn't and won't require plugins to be installe
 
 ## Recommended practices when using composer
 
-TODO
+One possibility for simplifying life with composer:
 
+* Check dependencies/plugins in to your source tree. This makes deploying not require github/packagist/other service to be up.
+* Use composer to manage dependency installation, but maintain dependencies in your code base as checked in files.  This is similar to the best practices surrounding `npm` in the nodejs community.
 
 ## Outstanding issues
 
