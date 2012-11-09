@@ -80,13 +80,11 @@ Currently CakePHP uses `Vendor` while composer prefers to use `vendor`.  I think
 
 ## Recommended practices when using composer
 
-One possibility for simplifying life with composer:
+The [composer documentation](http://getcomposer.org/doc/faqs/should-i-commit-the-dependencies-in-my-vendor-directory.md) recommends not committing your dependencies into your version control. When using dev versions, git can complicate life by using fake submodules.  With this in mind I think our recommended approach should be:
 
-* Check dependencies/plugins in to your source tree. This makes deploying not require github/packagist/other service to be up.
-* Use composer to manage dependency installation, but maintain dependencies in your code base as checked in files.  This is similar to the best practices surrounding `npm` in the nodejs community.
+* Don't check dependencies into your source tree when using `dev-` versions.
+* If your deployment situation requires you to include all dependencies in one repository, you should only used tagged releases which will not include `.git` directories. Alternatively you can remove `.git` directories with `rm -rf vendor/**/.git`
 
 ## Outstanding issues
 
-* How to do composer work and provide easy to install setup from git/tarball.
 * Solving autoloader, and plugins with special namespaces.
-* Best practices concerning deployment to hosts where the composer workflow might not work (phpfog etc.)
