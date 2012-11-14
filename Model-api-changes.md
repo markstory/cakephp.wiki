@@ -408,3 +408,7 @@ $expr = $db->expression('some sql');
 
 * Callbacks - some callbacks are table level (beforeFind, afterFind), the rest are record level.
 * Handling saving of associated objects.
+
+## Appendix
+
+* [FluentPDO](http://fluentpdo.com/documentation.html#gettingStarted) as an example of a desirable query API.
