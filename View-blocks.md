@@ -113,4 +113,6 @@ protected $callbacks = array('beforeRender', 'beforeLayout');
 
 This could help with view layer performance overall as well.  Helpers could be omitted from the callback cycle as desired. It may not be required, but benchmarking will tell.
 
+### Status
 
+The changes described here have been *implemented* in 2.1
