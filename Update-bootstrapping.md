@@ -41,9 +41,6 @@ require __DIR__ . '/logging.php';
 
 There could be more or fewer files used to bootstrap an application.  This also provides a way for developers to organize configuration and bootstrapping code.
 
-### Not done yet.
+### Status
 
-* Support for composer and its `vendor/autoload.php` system.
-* API suggestions for the various static classes currently missing config() methods like `Session` and error handling.
-* Where things like `App` settings fit.
-* View caching and dispatcher filters.
+The changes described here have been *implemented* in 3.0
