@@ -78,3 +78,8 @@ As an additional change all the existing `config()` methods should be removed.  
 * Tighter coupling.  Many classes will depend on Configure for adapters etc.
 * Dependency injection is harder as all configuration is pulled from Configure.
 * Synchronization issues are possible.
+
+
+### Status
+
+The changes described in **Proposal 2** here have been *implemented* in 3.0
