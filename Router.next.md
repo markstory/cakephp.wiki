@@ -139,3 +139,7 @@ The implementation of the above could be done using the following class skeleton
 
 * [[Request object improvements]]
 * [[prefixed actions]]
+
+### Status
+
+The changes described here have been *implemented* in 3.0
