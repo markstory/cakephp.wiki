@@ -37,3 +37,7 @@ $request = new (Cake\Network\Request())->addParams(array(...));
 ```
 
 Creating a request from globals would basically act the same as the current `new Request()` works.
+
+### Status
+
+The changes described here have been *implemented* in 3.0
