@@ -181,10 +181,6 @@ $table->delete($conditions);
 // Update a pile of records
 $table->update($fields, $conditions);
 
-// Get things, these methods do not return query objects.
-$row = $table->first($query);
-$count = $table->count($query)
-$rows = $table->all($query);
 
 // Magic methods.
 $results = $table->findAllByTitle('great');
@@ -381,6 +377,12 @@ $resultSet = $query->execute();
 
 // queries can be converted to strings and executed on the database.
 $db->execute((string) $query);
+
+
+// Get things out of a query object.
+// These methods would return results as an array.
+$row = $query->one();
+$rows = $query->all();
 ```
 
 ### Driver API
@@ -389,10 +391,20 @@ Drivers represent connections to Datasources such as Relational databases or NoS
 
 #### Methods
 
-* create()
-* update()
-* delete()
-* read()
+* connect()
+* connected()
+* disconnect()
+* enabled()
+* create($table, $attributes) - Returns an insert query builder.
+* update($table, $values, $conditions) - Returns an update query builder.
+* delete($table, $conditions) - Returns a delete query builder.
+* read($table, $conditions) - Returns a select query builder.
+* selectDatabase($db)
+* listCollections()
+* describe($table)
+* begin()
+* commit()
+* rollback()
 
 #### Expression objects
 
