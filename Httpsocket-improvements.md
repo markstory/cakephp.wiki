@@ -23,6 +23,7 @@
 Doing requests should be simple and straight forward.  Doing a get request should work like:
 
 ```php
+<?php
 use Cake\Network\Http\Client;
 
 $http = new Client();
@@ -42,6 +43,7 @@ $response = $http->get('http://example.com/search', ['q' => 'widget'], [
 Doing other types of requests should be equally simple:
 
 ```php
+<?php
 $http = new Client();
 $response = $http->post('http://example.com/posts/add', [
   'title' => 'testing',
