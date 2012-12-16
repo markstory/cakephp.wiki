@@ -228,7 +228,7 @@ $response = $http->get('http://foo.com/test.php');
 ```
 The above will replace the domain, scheme, and port.  However, this request will continue using all the other options defined when the scoped client was created.
 
-# Responses
+# Response objects
 
 Response objects have a number of methods for inspecting the response data.
 
