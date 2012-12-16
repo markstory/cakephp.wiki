@@ -23,6 +23,7 @@ The existing HttpSocket class has a number of responsibilities that can be decom
 * Cake\Network\Http\Request - Used by Client + Adapter\Stream to do requests.
 * Cake\Network\Http\Response - Created by Client for handling responses.
 * Cake\Network\Http\FormData - Creates multipart form data requests.
+* Cake\Network\Http\FormData\Part - A single part in a multipart data request.
 
 ## Doing requests
 
