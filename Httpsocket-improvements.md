@@ -70,6 +70,7 @@ $http->patch(...);
 When dealing with REST API's you often need to send request bodies that are not form encoded. Http\Client exposes this through the type option:
 
 ```php
+<?php
 // Send a JSON request body.
 $http = new Client();
 $response = $http->post(
@@ -82,6 +83,7 @@ $response = $http->post(
 The `type` key can either be a mapped mime type in Cake\Network\Response or a full mime type.  When using the `type` option, you should provide the data as a string. If you're doing a GET request that needs both querystring parameters and a request body you can do the following:
 
 ```php
+<?php
 // Send a JSON body in a GET request with query string parameters.
 $http = new Client();
 $response = $http->post(
