@@ -97,7 +97,9 @@ The general signature of each method would be:
 
 `$method($uri, $data, $options)`
 
-$options is used to provide addition request information.  The following keys could be used in $options:
+## Request options
+
+$options is used to provide addition request information.  The following keys can be used in $options:
 
 - header - Array of additional headers
 - cookie - Array of cookies to use.
