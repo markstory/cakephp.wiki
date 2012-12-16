@@ -65,6 +65,32 @@ $http->head(...);
 $http->patch(...);
 ```
 
+## Sending request bodies
+
+When dealing with REST API's you often need to send request bodies that are not form encoded. Http\Client exposes this through the type option:
+
+```php
+// Send a JSON request body.
+$http = new Client();
+$response = $http->post(
+  'http://example.com/tasks',
+  json_encode($data), 
+  ['type' => 'json']
+);
+```
+
+The `type` key can either be a mapped mime type in Cake\Network\Response or a full mime type.  When using the `type` option, you should provide the data as a string. If you're doing a GET request that needs both querystring parameters and a request body you can do the following:
+
+```php
+// Send a JSON body in a GET request with query string parameters.
+$http = new Client();
+$response = $http->post(
+  'http://example.com/tasks',
+  ['q' => 'test', '_content' => json_encode($data)], 
+  ['type' => 'json']
+);
+```
+
 The general signature of each method would be:
 
 `$method($uri, $data, $options)`
@@ -80,6 +106,7 @@ $options is used to provide addition request information.  The following keys co
 - ssl_verify_host - defaults to true. Validate the SSL certificate against the host name.
 - ssl_cafile - defaults to built in cafile. Overwrite to use custom CA bundles.
 - timeout - Duration to wait before timing out.
+- type - Send a request body in a custom content type. Requires `$data` to either be a string, or the `_content` option to be set.
 
 
 # Authentication
@@ -152,7 +179,8 @@ $http = new Client();
 $response = $http->get('http://example.com/test.php', [], [
   'proxy' => [
     'username' => 'mark',
-    'password' => 'testing'
+    'password' => 'testing',
+    'port' => 12345,
   ]
 ]);
 ```
@@ -207,6 +235,6 @@ Response objects have a number of methods for inspecting the response data.
 * isRedirect() - Check if the response was a redirect.
 * cookies() - Get the cookies from the response.
 * statusCode() - Get the status code.
+* encoding() - Get the encoding of the response.
 
 The ArrayAccess interface will also provide read access to the following methods: cookies, body, status, headers.
-
