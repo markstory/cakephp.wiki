@@ -2,18 +2,23 @@
 
 * Code is crazy
 * No multipart file uploads
+* Handcoded HTTP parser & serializer.
 
 ## Proposal
 
 * Split HttpSocket into more smaller pieces.
 * Share HTTPMessage code with the rest of the framework.
-* Better use PHP's stream API to remove need to manually parse/serialize HTTP responses/requests.
+* Use PHP's [stream API](http://ca3.php.net/manual/en/context.http.php) to remove need to manually parse/serialize HTTP responses/requests.
 
 
 ### Class descriptions
 
-* Cake\Network\Http\Client - external interface, replaces HttpSocket
-* Cake\Network\Http\Adapter\Stream - Implements sending requests down the wire, and creating responses.
+The existing HttpSocket class has a number of responsibilities that can be decomposed into smaller objects:
+
+* Cake\Network\Http\Client - End user interface, replaces HttpSocket
+* Cake\Network\Http\Adapter\Stream - Implements sending requests using php streams, and creating response objects.
+* Cake\Network\Http\Authentication\Basic - Basic authentication support.
+* Cake\Network\Http\Authentication\Digest - Digest authentication support.
 * Cake\Network\Http\Message - Base class for request/response
 * Cake\Network\Http\Request - Used by Client + Adapter\Stream to do requests.
 * Cake\Network\Http\Response - Created by Client for handling responses.
@@ -62,7 +67,7 @@ $http->patch(...);
 
 The general signature of each method would be:
 
-`get($uri, $data, $options)`
+`$method($uri, $data, $options)`
 
 $options is used to provide addition request information.  The following keys could be used in $options:
 
@@ -71,4 +76,39 @@ $options is used to provide addition request information.  The following keys co
 - proxy - Array of proxy information.
 - auth - Array of authentication data, the `type` key is used to delegate to an authentication strategy. By default Basic auth is used.
 
-TODO complete this.
+## Using basic authentication
+
+An example of basic authentication.
+
+```php
+<?php
+$http = new Client();
+$response = $http->get('http://example.com/profile/1', [], [
+  'auth' => ['username' => 'mark', 'password' => 'secret']
+]);
+```
+
+By default Http\Client will use basic authentication is there is no `'type'` key in the auth option.
+
+
+## Using digest authentication
+
+An example of basic authentication.
+
+```php
+<?php
+$http = new Client();
+$response = $http->get('http://example.com/profile/1', [], [
+  'auth' => [
+    'type' => 'digest',
+    'username' => 'mark',
+    'password' => 'secret',
+    'realm' => 'myrealm',
+    'nonce' => 'onetimevalue',
+    'qop' => 1,
+    'opaque' => 'someval'
+  ]
+]);
+```
+
+By setting the 'type' key to 'digest', you tell the authentication subsystem to use digest authentication.  Different authentication strategies can be added by developers. Auth strategies are called before the request is sent, and allow headers to be added to the request context.
