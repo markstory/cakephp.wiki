@@ -23,7 +23,7 @@ The existing HttpSocket class has a number of responsibilities that can be decom
 * Cake\Network\Http\Request - Used by Client + Adapter\Stream to do requests.
 * Cake\Network\Http\Response - Created by Client for handling responses.
 
-### Examples
+## Doing requests
 
 Doing requests should be simple and straight forward.  Doing a get request should work like:
 
@@ -75,6 +75,12 @@ $options is used to provide addition request information.  The following keys co
 - cookie - Array of cookies to use.
 - proxy - Array of proxy information.
 - auth - Array of authentication data, the `type` key is used to delegate to an authentication strategy. By default Basic auth is used.
+- ssl_verify_peer - defaults to true. Set to false to disable SSL certification verification (not advised)
+- ssl_verify_depth - defaults to 5. Depth to traverse in the CA chain.
+- ssl_verify_host - defaults to true. Validate the SSL certificate against the host name.
+- ssl_cafile - defaults to built in cafile. Overwrite to use custom CA bundles.
+- timeout - Duration to wait before timing out.
+
 
 # Authentication
 
@@ -190,4 +196,13 @@ $response = $http->get('http://foo.com/test.php');
 ```
 The above will replace the domain, scheme, and port.  However, this request will continue using all the other options defined when the scoped client was created.
 
+# Responses
+
+Response objects have a number of methods for inspecting the response data.
+
+* body($parser = null) - Get the response body. Pass in an optional parser, to decode the response body. For example. `json_decode` could be used for decoding response data.
+* header($name) - Get a header with $name. $name is case-insensitive.
+* isOk() - Check if the response was ok.
+* isRedirect() - Check if the response was a redirect.
+* cookies() - Get the cookies
 
