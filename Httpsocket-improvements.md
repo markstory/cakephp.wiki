@@ -22,6 +22,7 @@ The existing HttpSocket class has a number of responsibilities that can be decom
 * Cake\Network\Http\Message - Base class for request/response
 * Cake\Network\Http\Request - Used by Client + Adapter\Stream to do requests.
 * Cake\Network\Http\Response - Created by Client for handling responses.
+* Cake\Network\Http\FormData - Creates multipart form data requests.
 
 ## Doing requests
 
@@ -45,15 +46,18 @@ $response = $http->get('http://example.com/search', ['q' => 'widget'], [
 ]);
 ```
 
-Doing other types of requests should be equally simple:
+Doing post and put requests is equally simple:
 
 ```php
 <?php
+// Send a POST request with application/x-www-form-urlencoded encoded data
 $http = new Client();
 $response = $http->post('http://example.com/posts/add', [
   'title' => 'testing',
   'body' => 'content in the post'
 ]);
+
+// Send a PUT request with application/x-www-form-urlencoded encoded data
 $response = $http->put('http://example.com/posts/add', [
   'title' => 'testing',
   'body' => 'content in the post'
@@ -64,6 +68,20 @@ $http->delete(...);
 $http->head(...);
 $http->patch(...);
 ```
+
+## Creating multipart requests with files
+
+You can include files in request bodies by including them in the data array:
+
+```php
+<?php
+$http = new Client();
+$response = $http->post('http://example.com/api', [
+  'image' => '@/path/to/a/file',
+  'logo' => $fileHandle
+]);
+```
+By prefixing data values with `@` or including a filehandle in the data.  If a filehandle is used, the filehandle will be read until its end, it will not be rewound before being read. 
 
 ## Sending request bodies
 
