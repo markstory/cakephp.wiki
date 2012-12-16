@@ -76,6 +76,10 @@ $options is used to provide addition request information.  The following keys co
 - proxy - Array of proxy information.
 - auth - Array of authentication data, the `type` key is used to delegate to an authentication strategy. By default Basic auth is used.
 
+# Authentication
+
+Http\Client will support a few different authentication systems.
+
 ## Using basic authentication
 
 An example of basic authentication.
@@ -112,3 +116,78 @@ $response = $http->get('http://example.com/profile/1', [], [
 ```
 
 By setting the 'type' key to 'digest', you tell the authentication subsystem to use digest authentication.  Different authentication strategies can be added by developers. Auth strategies are called before the request is sent, and allow headers to be added to the request context.
+
+## Oauth 1 authentication
+
+An example of OAuth1 authentication. Many modern web-services require OAuth authentication to access their API's.  The included OAuth authentication assumes that you already have your consumer key and consumer secret:
+
+```php
+<?php
+$http = new Client();
+$response = $http->get('http://example.com/profile/1', [], [
+  'auth' => [
+    'type' => 'oauth',
+    'consumerKey' => 'bigkey',
+    'consumerSecret' => 'secret',
+    'token' => '...',
+    'tokenSecret' => '...',
+    'realm' => 'tickets',
+  ]
+]);
+```
+
+# Proxy authentication
+
+Some proxies require authentication to use them. Generally this authentication is Basic, but it can be implemented by any authentication adapter.  By default Http\Client will assume Basic authentication, unless the type key is set.
+
+```php
+<?php
+$http = new Client();
+$response = $http->get('http://example.com/test.php', [], [
+  'proxy' => [
+    'username' => 'mark',
+    'password' => 'testing'
+  ]
+]);
+```
+
+# Creating scoped clients
+
+Having to re-type the domain name, authentication and proxy settings can become tedious & error prone.  To reduce the change for mistake and relieve some of the tedium, developers can create scoped clients.
+
+```php
+<?php
+// Create a scoped client.
+$http = new Client([
+  'host' => 'api.example.com',
+  'scheme' => 'https',
+  'auth' => ['username' => 'mark', 'password' => 'testing']
+]);
+
+// Do a request to api.example.com
+$response = $http->get('/test.php');
+```
+
+The following information can be used when creating a scoped client:
+
+* host
+* scheme
+* proxy
+* auth
+* port
+* cookies
+* timeout
+* ssl_verify_peer
+* ssl_verify_depth
+* ssl_verify_host
+
+Any of these options can be overridden by specifying them when doing requests.  host, scheme, proxy, port are overridden in the request URL:
+
+```php
+<?php
+// Using the scoped client we created earlier.
+$response = $http->get('http://foo.com/test.php');
+```
+The above will replace the domain, scheme, and port.  However, this request will continue using all the other options defined when the scoped client was created.
+
+
