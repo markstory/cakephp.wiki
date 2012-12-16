@@ -202,7 +202,11 @@ Response objects have a number of methods for inspecting the response data.
 
 * body($parser = null) - Get the response body. Pass in an optional parser, to decode the response body. For example. `json_decode` could be used for decoding response data.
 * header($name) - Get a header with $name. $name is case-insensitive.
+* headers() - Get all the headers.
 * isOk() - Check if the response was ok.
 * isRedirect() - Check if the response was a redirect.
-* cookies() - Get the cookies
+* cookies() - Get the cookies from the response.
+* statusCode() - Get the status code.
+
+The ArrayAccess interface will also provide read access to the following methods: cookies, body, status, headers.
 
