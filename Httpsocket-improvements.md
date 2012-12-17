@@ -105,7 +105,7 @@ The `type` key can either be a mapped mime type in Cake\Network\Response or a fu
 <?php
 // Send a JSON body in a GET request with query string parameters.
 $http = new Client();
-$response = $http->post(
+$response = $http->get(
   'http://example.com/tasks',
   ['q' => 'test', '_content' => json_encode($data)], 
   ['type' => 'json']
