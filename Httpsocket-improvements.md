@@ -43,7 +43,7 @@ $response = $http->get('http://example.com/search', ['q' => 'widget']);
 
 // Simple get with querystring & additional headers
 $response = $http->get('http://example.com/search', ['q' => 'widget'], [
-  'header' => ['X-Requested-With' => 'XMLHttpRequest']
+  'headers' => ['X-Requested-With' => 'XMLHttpRequest']
 ]);
 ```
 
@@ -120,7 +120,7 @@ The general signature of each method would be:
 
 $options is used to provide addition request information.  The following keys can be used in $options:
 
-- header - Array of additional headers
+- headers - Array of additional headers
 - cookie - Array of cookies to use.
 - proxy - Array of proxy information.
 - auth - Array of authentication data, the `type` key is used to delegate to an authentication strategy. By default Basic auth is used.
