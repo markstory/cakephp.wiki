@@ -260,4 +260,4 @@ Response objects have a number of methods for inspecting the response data.
 * statusCode() - Get the status code.
 * encoding() - Get the encoding of the response.
 
-The ArrayAccess interface will also provide read access to the following methods: cookies, body, status, headers.
+The `__get()` interface will also provide read access to the following methods: cookies, body, status, headers.
