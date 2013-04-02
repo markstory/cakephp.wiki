@@ -4,12 +4,13 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 #### 2.1 ideas
 
-* [[View blocks]]
+* [[View blocks]] (implemented)
 
 #### 3.0 ideas
 
 * [[Model api changes]]
-* [[HttpSocket improvements]]
+* [[PaginatorHelper cleanup]]
+* [[HttpSocket improvements]] (implemented)
 * [[Using composer]] (implemented)
 * [[Merge variables in 3.0]] (implemented)
 * [[Router.next]] (implemented)
