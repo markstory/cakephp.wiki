@@ -22,9 +22,11 @@ By using the existing placeholder syntax already in use for PaginatorHelper::cou
 A template configuration file could also be provided to PaginatorHelper when included in a controller's `$helpers` array.
 
 ```
-public $helpers = [
-  'Paginator' => ['templates' => 'paginator-templates.php'
-];
+class ArticlesController extends AppController {
+  public $helpers = [
+    'Paginator' => ['templates' => 'paginator-templates.php'
+  ];
+}
 ```
 The above would load `App/Config/paginator-templates.php' and call the templates() function with the result of including the named file.
 
