@@ -32,7 +32,7 @@ class ArticlesController extends AppController {
 ```
 The above would load `App/Config/paginator-templates.php' and call the templates() function with the result of including the named file.
 
-h3. Templates in PaginatorHelper
+### Templates in PaginatorHelper
 
 The list of templates required for PaginatorHelper is:
 
