@@ -12,6 +12,7 @@ Template strings could allow developers to more simply and directly express the 
 By adding a `templates()` method that allows developers to replace some or all of the templates with customized versions.
 
 ```php
+<?php
 $this->Paginator->templates([
   'nextDisabled' => '<li><span class="next">{:text}</span></li>',
   'nextActive' => '<li><a href="{:url}" class="next">{:text}</a></li>',
@@ -21,7 +22,8 @@ By using the existing placeholder syntax already in use for PaginatorHelper::cou
 
 A template configuration file could also be provided to PaginatorHelper when included in a controller's `$helpers` array.
 
-```
+```php
+<?php
 class ArticlesController extends AppController {
   public $helpers = [
     'Paginator' => ['templates' => 'paginator-templates.php'
