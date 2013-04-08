@@ -11,6 +11,8 @@ CakeSchema is a bit of a beast handling multiple responsibilities and roles. Ide
 
 The existing schema related features would be removed from the driver/dialect classes and added to the new Schema dialects. However, the functions related to SQL generation would remain on the Driver dialects.
 
+The additional classes may seem like bloat, however they allow the driver and connection objects to stay unburdened by needing to know about the internals of each platforms table structures. This should help keep memory usage lower & run-time performance faster.
+
 ### How the schema subsystem would be used
 
 Whenever a caller needs to get either a list of tables, or a table schema the schema system would be used. Methods like Connection::describe() would be re-factored to use the schema system. Instead of returning an array a `Schema\Table` object would be returned which would allow richer interactions to be performed.
