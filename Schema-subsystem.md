@@ -118,9 +118,19 @@ $indexes = $t->indexes('foreign');
 $index = $t->index('author_id_idx')
 ```
 
-#### Table parameters
+#### Adding table options
 
-Some drivers (primarily MySQL) support & require additional table metadata. In the case of MySQL the CHARSET,COLLATE and ENGINE properties are required for maintaining a table's structure.
+Some drivers (primarily MySQL) support & require additional table metadata. In the case of MySQL the CHARSET,COLLATE and ENGINE properties are required for maintaining a table's structure. The following could be used to add table options:
+
+```php
+<?php
+$t->tableOptions([
+  'engine' => 'InnoDB',
+  'collate' => 'utf8_unicode_ci',
+]);
+```
+
+Platform dialects will need to handle only the keys/data they are interested in and ignore the rest, as not all options are support on all platforms.
 
 ### Converting a schema object into SQL
 
@@ -139,4 +149,9 @@ By using a connection's driver the schema data can be converted into platform sp
 
 ### Required changes to dialects
 
-**TODO**
+In addition to the existing methods the following methods would be needed:
+
+- `describeIndexSQL($table)` Get the SQL + params for describing indexes.
+- `convertIndexDescription($row)` Convert the platform specific results into data suitable for use with `Cake\Schema\Table`.
+- `buildColumn($column)` The corollary to `convertColumn()`. This method converts abstract schema data from a Schema\Table instance into platform specific SQL.
+- `buildIndex($table, $index) The corollary to `convertIndexDescription()`. This method converts abstract index data into platform specific SQL.
