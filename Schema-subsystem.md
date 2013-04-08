@@ -1,15 +1,23 @@
-CakeSchema is a bit of a beast handling multiple responsibilities and roles. Ideally there would be a more defined subsystem that only handled converting abstract schema data into concrete dialect specific SQL.
+CakeSchema is a bit of a beast handling multiple responsibilities and roles. Ideally there would be a more well defined subsystem that not-only handled converting abstract schema data into concrete dialect specific SQL. But also handled migrations and reflecting abstract schema from concrete platform SQL.
 
-* `Cake\Database\Schema\Table` would be responsible for holding abstract schema data and interacting with a platform driver to create schema data.
-* The Driver dialects would be responsible for generating platform specific SQL and creating/reading data structures the rest of the framework can consume/use.
+## Possible class list involved
 
-### Converting SQL into abstract schema data
+* Cake\Database\Schema\Table = The container for abstract schema definitions.
+* Cake\Database\Schema\Collection = A collection of schema objects (a set of tables in a database)
+* Cake\Database\Schema\Dialect\Mysql = MySQL related bits for schema creation/reflection.
+* Cake\Database\Schema\Dialect\Sqlite = Sqlite related bits for schema creation/reflection.
+* Cake\Database\Schema\Dialect\Postgres = Postgres related bits for schema creation/reflection.
+* Cake\Database\Schema\Dialect\Sqlserver = Sqlserver related bits for schema creation/reflection.
 
-The current Connection objects provide a `describe()` function that gives basic schema data. By adding a `describeIndex()` method we can also get additional data on the indexes.
+The existing schema related features would be removed from the driver/dialect classes and added to the new Schema dialects. However, the functions related to SQL generation would remain on the Driver dialects.
 
-### Converting schema data into SQL
+### How the schema subsystem would be used
 
-The schema subsystem will take the array data that comes out of the describe methods and allow conversion back into into `CREATE TABLE` statements and possibly provide methods for comparing two schema snapshots.
+Whenever a caller needs to get either a list of tables, or a table schema the schema system would be used. Methods like Connection::describe() would be re-factored to use the schema system. Instead of returning an array a `Schema\Table` object would be returned which would allow richer interactions to be performed.
+
+## Converting schema data into SQL
+
+The schema subsystem will take declarative array data allow conversion into into `CREATE TABLE` statements. This allows fixtures to remain declarative and provide an imperative fluent interface.
 
 ### Schema\Table objects
 
@@ -147,7 +155,18 @@ foreach ($queries as $sql) {
 
 By using a connection's driver the schema data can be converted into platform specific SQL. The return of `createSql` is the set of SQL queries required to create a table and it's require indexes. Some platforms require multiple statements to create tables with comments, or indexes.
 
-### Required changes to dialects
+
+## Schema Collections
+
+TODO
+
+## Schema Reflection
+
+TODO
+
+### Required changes to dialects & drivers
+
+**TODO** This is all wrong.
 
 In addition to the existing methods the following methods would be needed:
 
