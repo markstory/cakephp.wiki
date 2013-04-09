@@ -202,6 +202,7 @@ SchemaCollection would also support methods for building schema collections and 
 be used to create a basic migrations system.
 
 ```php
+<?php
 // Add tables one at a time.
 $collection->add($tableOne);
 $collection->add($tableTwo);
@@ -218,6 +219,7 @@ $schemaDiff = $collection->compare($otherCollection);
 Schema reflection would be offered by the SchemaCollection object. Once created it could be used to describe the tables + indexes within it.
 
 ```php
+<?php
 $collection = new SchemaCollection($db);
 
 // Get just the columns
