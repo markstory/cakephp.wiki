@@ -4,7 +4,7 @@ CakeSchema is a bit of a beast handling multiple responsibilities and roles. Ide
 
 * Cake\Database\Schema\Table = The container for abstract schema definitions.
 * Cake\Database\Schema\Collection = A collection of schema objects (a set of tables in a database)
-* Cake\Database\Schema\Comparison = A comparison between two schemas. Contains differences between two schema collections and co-ordinates the generation of SQL for migrations.
+* Cake\Database\Schema\Diff = A comparison between two schemas. Contains differences between two schema collections and co-ordinates the generation of SQL for migrations.
 * Cake\Database\Schema\Dialect\Mysql = MySQL related bits for schema creation/reflection.
 * Cake\Database\Schema\Dialect\Sqlite = Sqlite related bits for schema creation/reflection.
 * Cake\Database\Schema\Dialect\Postgres = Postgres related bits for schema creation/reflection.
@@ -16,7 +16,7 @@ The additional classes may seem like bloat, however they allow the driver and co
 
 ### How the schema subsystem would be used
 
-Whenever a caller needs to get either a list of tables, or a table schema the schema system would be used. Methods like Connection::describe() would be re-factored to use the schema system. Instead of returning an array a `Schema\Table` object would be returned which would allow richer interactions to be performed.
+Whenever a model/repo/fixture/migration/etc needs to get either a list of tables, or a table schema the schema system would be used. Methods like Connection::describe() would be re-factored to use the schema system. Instead of returning an array a `Schema\Table` object would be returned which would allow richer interactions to be performed.
 
 ## Converting schema data into SQL
 
@@ -150,6 +150,7 @@ Once you've created a Schema\Table object the `CREATE TABLE` SQL can be generate
 ```
 <?php
 $db = ConnectionManager::getDataSource('default');
+$schema = new Table('posts', $fields, $indexes);
 
 // Create a table
 $queries = $schema->createSql($db);
@@ -176,6 +177,31 @@ $updated = new Table('posts', $newSchema);
 $diff = $posts->compare($updated);
 ```
 
+SchemaDiff objects would provide ways to access the data they contain as well as execute the SQL queries that the differences represent:
+
+```php
+<?php
+$current = new SchemaCollection($db, $tables);
+$new = new SchemaCollection($db, $tables);
+
+// Get a SchemaDiff
+$diff = $current->compare($new);
+
+// Get added tables
+$add = $diff->addedTables();
+
+// Get Removed tables
+$removed = $diff->removedTables();
+
+// Changed tables
+$changed = $diff->changedTables();
+
+// Get the SQL statements
+$queries = $diff->toSql($db);
+foreach ($queries as $query) {
+  $db->execute($query['query'], $query['params']);
+}
+```
 
 ## Schema Collections
 
