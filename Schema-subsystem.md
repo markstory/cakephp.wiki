@@ -18,6 +18,14 @@ The additional classes may seem like bloat, however they allow the driver and co
 
 Whenever a model/repo/fixture/migration/etc needs to get either a list of tables, or a table schema the schema system would be used. Methods like Connection::describe() would be re-factored to use the schema system. Instead of returning an array a `Schema\Table` object would be returned which would allow richer interactions to be performed.
 
+### Order of work
+
+1. Create table reflection functionality.
+2. Create table creation functionality.
+3. Update fixtures to use new features.
+4. Create schema migration features (not complete).
+5. Create schema migration console tool (unplanned).
+
 ## Converting schema data into SQL
 
 The schema subsystem will take declarative array data allow conversion into into `CREATE TABLE` statements. This allows fixtures to remain declarative and provide an imperative fluent interface.
@@ -40,7 +48,8 @@ $t->addColumn('id', [
 ]);
 $t->addColumn('title', [
   'type' => 'string',
-  'length' => 255
+  'length' => 255,
+  'fixed' => true // Create a fixed length (char field)
 ]);
 $t->addIndex('primary', [
   'primary' => true,
@@ -240,6 +249,14 @@ $collection->remove('posts');
 $schemaDiff = $collection->compare($otherCollection);
 ```
 
+In addition to tables, views and stored procedures could be created with the schema subsystem. Reflection and portability are probably not possible, and would be omitted.
+
+```
+<?php
+$collection->addProcedure($name, $sql);
+$collection->addView($name, $sql);
+```
+
 ## Schema Reflection
 
 Schema reflection would be offered by the SchemaCollection object. Once created it could be used to describe the tables + indexes within it.
@@ -267,4 +284,6 @@ The existing Dialect methods for schema reflection would be extracted into the n
 - `convertIndexDescription($row)` Convert the platform specific results into data suitable for use with `Cake\Schema\Table`.
 - `buildColumn($column)` The corollary to `convertColumn()`. This method converts abstract schema data from a Schema\Table instance into platform specific SQL.
 - `buildIndex($table, $index) The corollary to `convertIndexDescription()`. This method converts abstract index data into platform specific SQL.
-- `createTableSQL($name, $fields, $indexes)` Build the final SQL for creating table.
+- `createTableSQL($name, $fields, $indexes)` Build the final SQL for creating a table.
+- `createViewSQL($name, $sql)` Build the final SQL for creating a view.
+- `createProcedureSQL($name, $sql)` Build the final SQL for creating a stored procedure.
