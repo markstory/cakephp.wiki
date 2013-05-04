@@ -5,10 +5,10 @@ CakeSchema is a bit of a beast handling multiple responsibilities and roles. Ide
 * Cake\Database\Schema\Table = The container for abstract schema definitions.
 * Cake\Database\Schema\Collection = A collection of schema objects (a set of tables in a database)
 * Cake\Database\Schema\Diff = A comparison between two schemas. Contains differences between two schema collections and co-ordinates the generation of SQL for migrations.
-* Cake\Database\Schema\Dialect\Mysql = MySQL related bits for schema creation/reflection.
-* Cake\Database\Schema\Dialect\Sqlite = Sqlite related bits for schema creation/reflection.
-* Cake\Database\Schema\Dialect\Postgres = Postgres related bits for schema creation/reflection.
-* Cake\Database\Schema\Dialect\Sqlserver = Sqlserver related bits for schema creation/reflection.
+* Cake\Database\Schema\MysqlSchema = MySQL related bits for schema creation/reflection.
+* Cake\Database\Schema\SqliteSchema = Sqlite related bits for schema creation/reflection.
+* Cake\Database\Schema\PostgresSchema = Postgres related bits for schema creation/reflection.
+* Cake\Database\Schema\SqlserverSchema = Sqlserver related bits for schema creation/reflection.
 
 The existing schema related features would be removed from the driver/dialect classes and added to the new Schema dialects. However, the functions related to SQL generation would remain on the Driver dialects.
 
