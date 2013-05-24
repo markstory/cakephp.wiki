@@ -13,6 +13,7 @@ Static fixtures define both the schema and records in the Fixture class. This ki
 An example fixture would look like:
 
 ```php
+<?php
 namespace App\TestSuite\Fixture;
 
 class ArticleFixture extends Fixture {
@@ -50,7 +51,7 @@ The `constraints` and `indexes` keys are special in that they allow the definiti
 Import fixtures allow you to keep your code DRY'er by not repeating the schema for your application. They allow you to reflect and recreate the schema into the test database using CakePHP's schema system. Imported schemas can be lossy if you are using platform specific features. If our `ArticleFixture` was defined as an import fixture it would look like:
 
 ```php
-```php
+<?php
 namespace App\TestSuite\Fixture;
 
 class ArticleFixture extends Fixture {
