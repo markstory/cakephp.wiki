@@ -73,4 +73,4 @@ class ArticleFixture extends Fixture {
 }
 ```
 
-Import fixtures are often shorter and more useful for general application development as they are always in sync with your application schema.
+Import fixtures are often shorter and more useful for general application development as they are always in sync with your application schema. You can also set import to `false` and leave `$fields` undefined to make the fixture assume that the tables will already be set in the test database connections.
