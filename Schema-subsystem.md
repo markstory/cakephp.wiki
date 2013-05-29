@@ -51,13 +51,13 @@ $t->addColumn('title', [
   'length' => 255,
   'fixed' => true // Create a fixed length (char field)
 ]);
-$t->addIndex('primary', [
-  'primary' => true,
+$t->addConstraint('primary', [
+  'type' => 'primary',
   'columns' => ['id']
 ]);
 
 // Schema\Table classes could also be created with array data
-$t = new Table('posts', $columns, $indexes);
+$t = new Table('posts', $columns);
 ```
 
 Schema\Table objects allow you build up a table's schema information in a containing object, that normalizes the various levels of detail CakePHP allows in schema definitions. For example
@@ -105,12 +105,12 @@ $t->addColumn('id', 'integer')
   ->addColumn('slug', 'string');
 
 // Add a primary key.
-$t->addIndex('primary', [
+$t->addConstraint('primary', [
   'type' => 'primary',
   'columns' => ['id']
 ]);
 // Add a unique key
-$t->addIndex('slug_idx', [
+$t->addConstraint('slug_idx', [
   'columns' => ['slug'],
   'type' => 'unique',
 ]);
@@ -120,7 +120,7 @@ $t->addIndex('slug_title', [
   'type' => 'index'
 ]);
 // Add a foreign key
-$t->addIndex('author_id_idx', [
+$t->addConstraint('author_id_idx', [
   'columns' => ['author_id'],
   'type' => 'foreign',
   'references' => ['authors', 'id'],
@@ -129,13 +129,13 @@ $t->addIndex('author_id_idx', [
 ]);
 
 // Get indexes, will return the various indexes that have been added.
-$indexes = $t->indexes()
+$indexes = $t->constraints()
 
-// Get indexes with a matching type
-$indexes = $t->indexes('foreign');
+// Get constraints with a matching name
+$indexes = $t->constraints('foreign');
 
-// Get a single index.
-$index = $t->index('author_id_idx')
+// Get a single constraint.
+$index = $t->constraint('author_id_idx')
 ```
 
 #### Adding table options
@@ -144,7 +144,7 @@ Some drivers (primarily MySQL) support & require additional table metadata. In t
 
 ```php
 <?php
-$t->tableOptions([
+$t->options([
   'engine' => 'InnoDB',
   'collate' => 'utf8_unicode_ci',
 ]);
