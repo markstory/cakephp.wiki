@@ -226,7 +226,7 @@ Adding associations on the fly would be done on the table objects:
 ```php
 <?php
 Post::table()->addAssociation(new Cake\Model\Association\HasMany($options));
-Post::table()->addAssociation('hasMany', array(...));
+Post::table()->hasMany('Author', [...]);
 ```
 
 Removing associations would also be done on the table level:
