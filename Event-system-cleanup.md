@@ -15,4 +15,22 @@ There are a few changes that will need to happen to solve the biggest problems. 
 2. Convert ObjectCollection subclasses to use factories.
 3. Remove enabled/disabled features from collections. These features are rarely if ever used and are probably not useful in the long term. They can be replaced with simpler to use unsubscribe methods on the EventManager.
 4. Make helpers and components bind their events directly to the EventManager using `implementedEvents()` the base classes could use reflection to determine which callbacks need to be registered. Event registration would be done in the factory object.
-5. Remove object collections entirely. View and Controller will fire events using their eventmanagers
+5. Remove object collections entirely. View and Controller will fire events using their eventmanagers.
+
+### New factories
+
+New factory classes for components, helpers and tasks will be needed. Behaviors are not required right not as they don't exist in 3.x yet. Each factory would be responsible for creating an object type and binding its events.
+
+```php
+<?php
+class HelperFactory {
+  public function create($name, $options = []) {
+  }
+  public function __isset($name) {
+  }
+  public function __get($name) {
+  }
+}
+```
+
+Is an example interface for the new factories. 
