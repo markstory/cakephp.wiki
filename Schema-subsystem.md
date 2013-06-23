@@ -4,7 +4,6 @@ CakeSchema is a bit of a beast handling multiple responsibilities and roles. Ide
 
 * Cake\Database\Schema\Table = The container for abstract schema definitions.
 * Cake\Database\Schema\Collection = A collection of schema objects (a set of tables in a database)
-* Cake\Database\Schema\Diff = A comparison between two schemas. Contains differences between two schema collections and co-ordinates the generation of SQL for migrations.
 * Cake\Database\Schema\MysqlSchema = MySQL related bits for schema creation/reflection.
 * Cake\Database\Schema\SqliteSchema = Sqlite related bits for schema creation/reflection.
 * Cake\Database\Schema\PostgresSchema = Postgres related bits for schema creation/reflection.
@@ -174,6 +173,78 @@ $db->execute($sql);
 
 By using a connection's driver the schema data can be converted into platform specific SQL. The return of `createSql` is the set of SQL queries required to create a table and the required indexes. Some platforms may multiple statements to create tables with comments, or indexes, so an array of queries is always returned. This will also make the API usage the same as altering tables.
 
+
+
+## Schema Collections
+
+SchemaCollections represent multiple tables or an entire application database schema. It provides methods for creating and dropping all tables, as well as comparing the tables from one SchemaCollection with another. SchemaCollections support a number of basic operations:
+
+```php
+<?php
+// Create a schema collection.
+$collection = new SchemaCollection($db);
+
+// Get the table names
+$tables = $collection->listTables();
+
+// Get a single table (instance of Schema\Table)
+$table = $collection->describe('posts')
+```
+
+
+## Schema Reflection
+
+Schema reflection would be offered by the SchemaCollection object. Once created it could be used to describe the tables + indexes within it.
+
+```php
+<?php
+$collection = new SchemaCollection($db);
+
+// Get column, index constraint data
+$table = $collection->describe('posts');
+
+```
+
+Described tables are stored in the collection and not-redescribed. SchemaCollections would implement the require ``__sleep`` and ``__wakeup`` methods to support serialization which will be required for production environments where describing tables is not performant.
+
+
+## Schema management & migration related features
+
+* Cake\Database\Schema\Diff = A comparison between two schemas. Contains differences between two schema collections and co-ordinates the generation of SQL for migrations.
+
+### Schema\Collection features to be added
+
+```
+// Create tables
+$collection->createTables();
+
+// Drop tables
+$collection->dropTables();
+```
+SchemaCollection would also support methods for building schema collections and comparing them. This could
+be used to create a basic migrations system.
+
+```php
+<?php
+// Add tables one at a time.
+$collection->add($tableOne);
+$collection->add($tableTwo);
+
+// Remove a table
+$collection->remove('posts');
+
+// Compare with another schema collection.
+$schemaDiff = $collection->compare($otherCollection);
+```
+
+In addition to tables, views and stored procedures could be created with the schema subsystem. Reflection and portability are probably not possible, and would be omitted.
+
+```
+<?php
+$collection->addProcedure($name, $sql);
+$collection->addView($name, $sql);
+```
+
 ### Comparing schemas
 
 If you have two schema objects of the same tables you can create a diff between the two using the compare method:
@@ -211,79 +282,3 @@ foreach ($queries as $query) {
   $db->execute($query['query'], $query['params']);
 }
 ```
-
-## Schema Collections
-
-SchemaCollections represent multiple tables or an entire application database schema. It provides methods for creating and dropping all tables, as well as comparing the tables from one SchemaCollection with another. SchemaCollections support a number of basic operations:
-
-```php
-<?php
-// Create a schema collection.
-$collection = new SchemaCollection($db);
-
-// Get the table names
-$tables = $collection->listTables();
-
-// Get a single table (instance of Schema\Table)
-$table = $collection->describe('posts')
-
-// Create tables
-$collection->createTables();
-
-// Drop tables
-$collection->dropTables();
-```
-SchemaCollection would also support methods for building schema collections and comparing them. This could
-be used to create a basic migrations system.
-
-```php
-<?php
-// Add tables one at a time.
-$collection->add($tableOne);
-$collection->add($tableTwo);
-
-// Remove a table
-$collection->remove('posts');
-
-// Compare with another schema collection.
-$schemaDiff = $collection->compare($otherCollection);
-```
-
-In addition to tables, views and stored procedures could be created with the schema subsystem. Reflection and portability are probably not possible, and would be omitted.
-
-```
-<?php
-$collection->addProcedure($name, $sql);
-$collection->addView($name, $sql);
-```
-
-## Schema Reflection
-
-Schema reflection would be offered by the SchemaCollection object. Once created it could be used to describe the tables + indexes within it.
-
-```php
-<?php
-$collection = new SchemaCollection($db);
-
-// Get just the columns
-$table = $collection->describe('posts');
-
-// Get all data including indexes
-$table = $collection->fullDescribe('posts');
-```
-
-Described tables are stored in the collection and not-redescribed. SchemaCollections would implement the require ``__sleep`` and ``__wakeup`` methods to support serialization which will be required for production environments where describing tables is not performant.
-
-### Required changes to dialects & drivers
-
-The existing Dialect methods for schema reflection would be extracted into the new SchemaDialect classes. Each dialect will instead implement a `schemaConverter()` method that returns the correct schema dialect/converter. Some of the methods SchemaDialects would implement are:
-
-- `convertColumn($column)` Convert platform column names to abstract ones.
-- `convertFieldDescription($row)` Convert a table description to the abstract data.
-- `describeIndexSQL($table)` Get the SQL + params for describing indexes.
-- `convertIndexDescription($row)` Convert the platform specific results into data suitable for use with `Cake\Schema\Table`.
-- `buildColumn($column)` The corollary to `convertColumn()`. This method converts abstract schema data from a Schema\Table instance into platform specific SQL.
-- `buildIndex($table, $index) The corollary to `convertIndexDescription()`. This method converts abstract index data into platform specific SQL.
-- `createTableSQL($name, $fields, $indexes)` Build the final SQL for creating a table.
-- `createViewSQL($name, $sql)` Build the final SQL for creating a view.
-- `createProcedureSQL($name, $sql)` Build the final SQL for creating a stored procedure.
