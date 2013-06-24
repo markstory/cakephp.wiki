@@ -83,3 +83,24 @@ $this->eventManager()->dispatch($event);
 $event = new Event('View.beforeLayout', $this, $layoutFile);
 $this->eventManager()->dispatch($event);
 ```
+
+Some pseudo-code that could possibly work in Helper might be:
+
+```php
+<?php
+public $eventToMethodMap = [
+   'View.beforeRender' => 'beforeRender',
+   'View.afterRender' => 'afterRender',
+   // More.
+];
+
+public function implementedEvents() {
+  $bind = [];
+  foreach ($this->eventToMethodMap as $event => $method) {
+    if (method_exists($this, $method) {
+      $bind[$event] = $method;
+    }
+  }
+  return $bind;
+}
+```
