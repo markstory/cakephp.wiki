@@ -65,11 +65,11 @@ The following features would be removed from the event system:
 * omitSubject
 * passParams
 
-By default all events would use the `passParams` feature that is optional today. Events could be stopped either by using `$event->stopPropagaion()` or `return false` just like today.
+By default all events would use the `passParams` feature that is optional today. Events could be stopped either by using `$event->stopPropagation()` or `return false` just like today.
 
-### More efficent event binding
+### More efficient event binding
 
-Currently all events are fired on all objects even if the handling methods are noops. Ideally only implemented handlers would be fired. Since helpers + components would be directly bound to the EventManager, they should use `implementedEvents()`. Helpers/Components could use some simple reflection and a list of events -> methods to generate the final event bindings.
+Currently all events are fired on all objects even if the handling methods are no-ops. Ideally only implemented handlers would be fired. Since helpers + components would be directly bound to the EventManager, they should use `implementedEvents()`. Helpers/Components could use some simple reflection and a list of events -> methods to generate the final event bindings.
 
 Once helpers/components are directly bound to the EventManager events would be fired against it. Example controller/view code would look like:
 
