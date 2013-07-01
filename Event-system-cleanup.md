@@ -12,14 +12,16 @@ The events system [has a number of problems](https://groups.google.com/forum/#!t
 There are a few changes that will need to happen to solve the biggest problems. The solution could be broken down into several steps:
 
 1. Update collection objects to reflect new factory class design. Each factory will take an Event\EventManager as a constructor argument. This will be used to bind constructed objects into the event system.
-2. Convert ObjectCollection subclasses to use factories.
+2. Retrofit ObjectCollection subclasses to use new factory classes.
 3. Remove enabled/disabled features from collections. These features are rarely if ever used and are probably not useful in the long term. They can be replaced with simpler to use unsubscribe methods on the EventManager.
 4. Make helpers and components bind their events directly to the EventManager using `implementedEvents()` the base classes could use reflection to determine which callbacks need to be registered. Event registration would be done in the factory object.
-5. Remove object collections entirely. View and Controller will fire events using their eventmanagers.
+5. Remove object collections entirely. View and Controller will fire events using their eventmanagers. View and Controller will replace $this->Helpers & $this->Components with factory instances.
+6. Update TaskCollection to be a simple factory.
+7. Update LogEngineCollection to be a simpler Collection class, with a factory method. LogEngineCollection does not use the event/trigger feature at all and doesn't need them in the future. Ideally it would implement the iterator interface to allow for more concise internals.
 
 ### Updated collection objects
 
-Updated factory classes for components, helpers and tasks will be needed. Behaviors are not required right not as they don't exist in 3.x yet. Each factory would be responsible for creating an object type and binding its events.
+Updated factory classes for components, helpers and tasks will be needed. Behaviors are not required right not as they don't exist in 3.x yet. Each factory would be responsible for creating an object type and binding its events. Tasks don't have events so there is no need to handle events there.
 
 ```php
 <?php
@@ -30,6 +32,7 @@ class HelperFactory {
   }
 
   // Create a new helper instance.
+  // Bind event helper to the eventManager.
   public function create($name, $options = []) {
   }
 
@@ -65,11 +68,11 @@ The following features would be removed from the event system:
 * omitSubject
 * passParams
 
-By default all events would use the `passParams` feature that is optional today. Events could be stopped either by using `$event->stopPropagation()` or `return false` just like today.
+By default all events would use the `passParams` feature that is optional today. Events could be stopped either by using `$event->stopPropagaion()` or `return false` just like today.
 
-### More efficient event binding
+### More efficent event binding
 
-Currently all events are fired on all objects even if the handling methods are no-ops. Ideally only implemented handlers would be fired. Since helpers + components would be directly bound to the EventManager, they should use `implementedEvents()`. Helpers/Components could use some simple reflection and a list of events -> methods to generate the final event bindings.
+Currently all events are fired on all objects even if the handling methods are noops. Ideally only implemented handlers would be fired. Since helpers + components would be directly bound to the EventManager, they should use `implementedEvents()`. Helpers/Components could use some simple reflection and a list of events -> methods to generate the final event bindings.
 
 Once helpers/components are directly bound to the EventManager events would be fired against it. Example controller/view code would look like:
 
@@ -104,3 +107,8 @@ public function implementedEvents() {
   return $bind;
 }
 ```
+
+### Clearing events on destruct
+
+When a View or Controller is destructed it should always loop over the loaded helpers/components and remove any bound events. This will help prevent memory leaks.
+
