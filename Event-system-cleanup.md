@@ -68,7 +68,7 @@ The following features would be removed from the event system:
 * omitSubject
 * passParams
 
-By default all events would use the `passParams` feature that is optional today. Events could be stopped either by using `$event->stopPropagaion()` or `return false` just like today.
+By default all events would use the `passParams` feature that is optional today. Events could be stopped either by using `$event->stopPropagation()` or `return false` just like today.
 
 ### More efficent event binding
 
