@@ -112,3 +112,10 @@ public function implementedEvents() {
 
 When a View or Controller is destructed it should always loop over the loaded helpers/components and remove any bound events. This will help prevent memory leaks.
 
+
+### Relevant changelog items
+
+* No more enabled/disabled get/set methods on Collection/Factory objects.
+* Many options removed from Event subsystem.
+* passParams is always on now, and there is no way to disable it.
+* Helpers now directly bind to event managers.
