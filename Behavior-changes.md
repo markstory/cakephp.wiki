@@ -12,6 +12,7 @@
 Behaviors are included and used on the `Cake\ORM\Table` classes in 3.0. Most of the old behavior features map onto the new `Table` class. Behaviors are included/configured using the `$actsAs` property as in previous versions of CakePHP:
 
 ```php
+<?php
 namespace App\Model;
 
 class User extends Table {
@@ -24,6 +25,7 @@ class User extends Table {
 You can also pass settings into Behaviors using `$actsAs`:
 
 ```php
+<?php
 namespace App\Model;
 
 class User extends Table {
