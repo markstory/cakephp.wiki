@@ -2,10 +2,10 @@
 
 ### Problems with current Behaviors
 
-* BehaviorCollection class needs to be updated. It uses deprecated features and relies on behavior that does not exist anymore.
-* Behaviors provide two sets of features and straddle the frankenstein API. By providing both instance (validation, delete, save callbacks) and table level callbacks (find) the responsibilities get confusing and mixed up.
-* Behaviors are shared across all models. This forces developers to namespace settings and properties.
-* TODO - add more.
+* BehaviorCollection class needs to be updated. It uses deprecated features and relies on behavior that do not exist anymore.
+* Behaviors provide two sets of features and straddle the frankenstein API. By providing both instance (validation) and table level callbacks (find, delete, save) the responsibilities get confusing and mixed up.
+* Behaviors are shared across all models through ClassRegistry. This forces developers to namespace settings and properties.
+* There are rarely used features like pattern based method matching/mapping.
 
 ### Configuring & using behaviors
 
@@ -40,16 +40,44 @@ All settings will be passed into a Behavior's constructor method. Each Table obj
 
 ### Callback methods
 
-Using a similar system as Helpers and Components. Behaviors should directly bind to a Table's EventManager. In addition they should use the native event subsystem like all other parts of the framework.  Callback signatures could look like:
+Using a similar system as Helpers and Components. Behaviors will directly bind to a Table's EventManager. In addition they will use the native event subsystem like all other parts of the framework.  Callback signatures could look like:
 
-* beforeFind()
-* beforeDelete()
-* afterDelete()
+* beforeFind(Event $event, Query $query)
+* beforeDelete(Event $event, Entity $entity)
+* beforeSave(Event $event, Entity $entity)
+* afterSave(Event $event, Entity $entity)
+* afterDelete(Event $event, Entity $entity)
+
+Each callback receiving an Entity would be getting the record/entity being operated on. Stopping any before event will cancel the originating operation. For example `return false` from a beforeSave() listener would result in the Entity not being persisted.
+
+The former `setup` and `cleanup` events will be replaced with constructor and destructor logic. With Behaviors not being shared, this is much simpler than before. The constructor for `Cake\ORM\Behavior` would be:
+
+```php
+public function __construct(Entity $entity, array $settings)
+```
+
+The destructor would be a standard object destructor.
+
+#### Validation callbacks
 
 Validation callbacks are a tricky bit and straddle instance and table features. I'm not sure what to do with them yet.
 
+**TODO** Figure out what to do with the validation callback.
+
 ### Mixin methods on Table objects
 
-#### Pattern matched method names
+Pattern based mixin methods are rarely used and are not worth bringing forward as they create a clunky API with unused features. As in previous versions of CakePHP Behaviors can provide mixin methods via `Table::__call()`. An example mixin method would look like:
+
+```php
+public function slugify(Table $table, $param1, $param2)
+```
+
+The table instance is provided as the first argument allowing Behavior to use the connected table in instance methods.
+
+### Scoped finders
+
+A feature gap in previous versions of CakePHP was that behaviors were not able to easily add custom finder types. In CakePHP 3.0 this will be easy to do.
+
+**TODO** Figure out how scoped finders will work and make behaviors able to do them too.
 
 ### Entity method traits
