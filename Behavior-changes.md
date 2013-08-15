@@ -81,3 +81,5 @@ A feature gap in previous versions of CakePHP was that behaviors were not able t
 **TODO** Figure out how scoped finders will work and make behaviors able to do them too.
 
 ### Entity method traits
+
+In old versions of CakePHP entities did not exist. Because of this some behaviors implemented entity level logic using the Frankenstein API. In 3.0 there will be separate Table/Entity objects. As such horizontally re-usable logic in Entities can be accomplished using native traits.
