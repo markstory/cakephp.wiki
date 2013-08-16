@@ -43,6 +43,11 @@ Some samples using `Cache` as an example class:
 
 ```php
 <?php
+// Toggle caching (Replaces Cache.disable in Configure).
+Cache::disable();
+Cache::enable();
+Cache::enabled();
+
 // Configure an adapter using data only.
 Cache::config('short', [
   'className' => 'File', // Could also be 'engine' for BC reasons?
@@ -74,11 +79,55 @@ Once a name has been configured, attempting to reconfigure it will raise an exce
 * Log
 * Email - Transports and email profiles should be handled separately with separate methods. Perhaps `config()` and `configTransport()`.
 * ConnectionManager
-* Error and Exception handling.
+* Error and Exception handling (kind of). These static classes can easily be replaced with instances.
 
 ### Additional Examples
 
 ```php
 <?php
-// Configuring email
+// Configuring email (App/Config/email.php)
 use Cake\Network\Email\Email;
+
+// Add a transport, it would not be loaded/constructed until used.
+Email::configTransport('gmail', [
+  'className' => 'Smtp',
+  'username' => 'user',
+  'password' => 'secret',
+  'host' => 'mail.google.com',
+]);
+
+Email::config('gmail', [
+  'from' => 'noreply@example.com',
+  'transport' => 'gmail',  // Points to the transport config name.
+]);
+
+// Configure error handler. (App/Config/error.php)
+use Cake\Error\ErrorHandler;
+use Cake\Error\ConsoleErrorHandler;
+use Cake\Error\ExceptionHandler;
+use Cake\Error\ConsoleExceptionHandler;
+
+$options = [
+  'log' => true,
+  'level' => E_ALL & ~E_DEPRECATED
+];
+// Static class is no more.
+if (php_sapi() == 'cli') {
+  $errorHandler = new ConsoleErrorHandler($options);
+} else {
+  $errorHandler = new ErrorHandler($options);
+}
+$errorHandler->register();
+
+$options = [
+  'log' => true,
+  'skipLog' => [],
+  'renderer' => 'Cake\Error\ExceptionRenderer',
+];
+if (php_sapi() == 'cli') {
+  $exceptionHandler = new ConsoleExceptionHandler($options);
+} else {
+  $exceptionHandler = new ExceptionHandler($options);
+}
+$exceptionHandler->register();
+```
