@@ -68,9 +68,17 @@ Cache::config('short');
 
 Once a name has been configured, attempting to reconfigure it will raise an exception. If you need to reconfigure an adapter, it must first be dropped and then reconfigured.
 
-### Classes that could benefit from this interface
+### Classes that could use this interface
 
 * Cache
 * Log
 * Email - Transports and email profiles should be handled separately with separate methods. Perhaps `config()` and `configTransport()`.
 * ConnectionManager
+* Error and Exception handling.
+
+### Additional Examples
+
+```php
+<?php
+// Configuring email
+use Cake\Network\Email\Email;
