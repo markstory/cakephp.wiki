@@ -83,6 +83,8 @@ Once a name has been configured, attempting to reconfigure it will raise an exce
 
 ### Additional Examples
 
+Email configuration would separate transports and delivery profiles. This would allow configuration to stay DRY and profiles could re-use defined transports:
+
 ```php
 <?php
 // Configuring email (App/Config/email.php)
@@ -100,7 +102,12 @@ Email::config('gmail', [
   'from' => 'noreply@example.com',
   'transport' => 'gmail',  // Points to the transport config name.
 ]);
+```
 
+Error and exception handling currently use Configure but really don't need to. Instead they could be replaced with instances and instance methods. This would both simplify testing and the clarity/simplicity in error handling. Error handling could instead look like:
+
+```php
+<?php
 // Configure error handler. (App/Config/error.php)
 use Cake\Error\ErrorHandler;
 use Cake\Error\ConsoleErrorHandler;
