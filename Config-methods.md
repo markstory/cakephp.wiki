@@ -34,6 +34,7 @@ The role of the new config methods should follow a few guidelines to keep featur
 These guidelines give an interface that looks like:
 
 ```php
+<?php
 config($name, $settings = null)
 drop($name)
 ```
@@ -41,6 +42,7 @@ drop($name)
 Some samples using `Cache` as an example class:
 
 ```php
+<?php
 // Configure an adapter using data only.
 Cache::config('short', [
   'className' => 'File', // Could also be 'engine' for BC reasons?
