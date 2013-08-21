@@ -2,7 +2,7 @@ CakePHP's bootstrapping currently offers some degree of control and flexibility 
 
 ### Normalise configuration
 
-See [[Unify Configuration]] for more information.
+See [[Unify Configuration]] and more importantly [[Config methods]] for more information.
 
 ### Remove the magic and still use conventions
 
