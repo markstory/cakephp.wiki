@@ -82,4 +82,4 @@ As an additional change all the existing `config()` methods should be removed.  
 
 ### Status
 
-The changes described in **Proposal 2** here have been *implemented* in 3.0
+The changes described in **Proposal 1** and [[Config methods]] here have been *implemented* in 3.0
