@@ -78,7 +78,7 @@ The table instance is provided as the first argument allowing Behavior to use th
 
 A feature gap in previous versions of CakePHP was that behaviors were not able to easily add custom finder types. In CakePHP 3.0 this will be easy to do.
 
-**TODO** Figure out how scoped finders will work and make behaviors able to do them too.
+By implementing `findXXX` methods behaviors can effortlessly add new scoped finders to a Table object. Table will automatically delegate methods that match to the appropriate behaviors. In the case where two behaviors provide the same method an exception will be thrown when the second behavior is attached.
 
 ### Entity method traits
 
