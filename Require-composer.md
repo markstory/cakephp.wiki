@@ -1,5 +1,3 @@
-# This page is incomplete
-
 As an expansion to [[Using composer]] it would be beneficial to CakePHP to require composer in 3.x. Doing so has a few benefits:
 
 * All setups/installations are consistent.
@@ -17,7 +15,15 @@ As an expansion to [[Using composer]] it would be beneficial to CakePHP to requi
 
 ## Separate repositories for framework & app skeleton
 
-In order to facilitate the use of composer the app and framework packages would be split. One new repository would be required. The `cakephp/cakephp-app` repository would hold the application skeleton. There would be no `skel` directory in cakephp anymore. The `cakephp/cakephp` repository would no longer include the App/ dir. Its root directory would be the current `lib/` directory.
+In order to facilitate the use of composer the app and framework packages would be split. One new repository would be required.
+
+### App skeleton
+
+The app skeleton would contain the the `App/` dir from the current combined repository. This new repository would come with the current homepage, and half complete configuration it does today. This repository would be available at `cakephp/cakephp-app`.
+
+### Framework repo
+
+The present `cakephp/cakephp` repository would be modified to only contain the contents of `lib/`. Other current top-level files like build.xml, README, CONTRIBUTING etc. would be moved into the new root directory. The `index.php` file would be removed. Retaining the existing repository name is important for github rankings and developer awareness. Documentation and the current composer.json file would need modifications for naming and guidance on how to start a new CakePHP application.
 
 ## Starting a new project
 
