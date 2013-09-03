@@ -14,8 +14,8 @@ By adding a `templates()` method that allows developers to replace some or all o
 ```php
 <?php
 $this->Paginator->templates([
-  'nextDisabled' => '<li><span class="next">{:text}</span></li>',
-  'nextActive' => '<li><a href="{:url}" class="next">{:text}</a></li>',
+  'nextDisabled' => '<li><span class="next">{text}</span></li>',
+  'nextActive' => '<li><a href="{url}" class="next">{text}</a></li>',
 ]);
 ```
 By using the existing placeholder syntax already in use for PaginatorHelper::counter() we reduce the number of simple template formats a developer needs to learn, and keep substitution simple.
