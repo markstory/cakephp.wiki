@@ -30,7 +30,7 @@ class ArticlesController extends AppController {
   ];
 }
 ```
-The above would load `App/Config/paginator-templates.php' and call the templates() function with the result of including the named file.
+The above would load `App/Config/paginator-templates.php' and call the templates() function with the result of including the named file. Template strings are always merged with the existing loaded templates. This allows developers to only override the templates they need. It also allows specializations, or themes to define only what is different.
 
 ### Templates in PaginatorHelper
 
@@ -47,6 +47,8 @@ The list of templates required for PaginatorHelper is:
 * pagingDisabled - Disabled links in page numbers.
 * firstActive - First links HTML
 * lastActive - Last links HTML
+* ellipsis - The content to use between large ranges.
+* separator - The content to put between link sets.
 
 ### Changes to methods
 
@@ -66,6 +68,7 @@ With the simplified templates many methods can drop arguments and options. Some 
 Methods such as `prev()`, `next()` currently take both enabled + disabled options. Instead of separate parameters, most of these options can be replace with a single options parameter that uses a disabled key to provide overrides. The new signature for these methods will look like:
 
 ```php
+<?php
 echo $this->Paginator->next('Next', [
   'disabledTitle' => 'No Next',
   'template' => '<li class="next paging"><a href="{url}">{text}</a></li>',
@@ -74,3 +77,5 @@ echo $this->Paginator->next('Next', [
   'model' => 'Article',
 ]);
 ```
+
+Methods like `first()` and `last()` and `numbers()` will drop their tag and class options. Instead templates should be used. The formatting of pagination elements is generally consistent across an application, which makes using templates a simple and efficient way to handle this kind of content. Applications with multiple styles of pagination could load different template sets.
