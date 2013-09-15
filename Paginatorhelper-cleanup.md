@@ -47,3 +47,30 @@ The list of templates required for PaginatorHelper is:
 * pagingDisabled - Disabled links in page numbers.
 * firstActive - First links HTML
 * lastActive - Last links HTML
+
+### Changes to methods
+
+With the simplified templates many methods can drop arguments and options. Some changes will require changes in PaginatorComponent as well:
+
+#### Changes that effect both PaginatorComponent & PaginatorHelper
+
+* Collapse the options key into the paging key. The options key doesn't provide any clarity, and only contributes to a more deeply nested structure.
+* Remove the 'defaults' option, the helper should only receive the merged option set.
+* Remove the `order` option. This option duplicates the `sort` and `direction` options.
+
+
+#### Changes only in PaginatorHelper
+
+* Reduce number of arguments in sortDir, sortKey methods.
+
+Methods such as `prev()`, `next()` currently take both enabled + disabled options. Instead of separate parameters, most of these options can be replace with a single options parameter that uses a disabled key to provide overrides. The new signature for these methods will look like:
+
+```php
+echo $this->Paginator->next('Next', [
+  'disabledTitle' => 'No Next',
+  'template' => '<li class="next paging"><a href="{url}">{text}</a></li>',
+  'disabledTemplate' => '<li class="next paging disabled"><span>{text}</span></li>',
+  'escape' => true,
+  'model' => 'Article',
+]);
+```
