@@ -50,16 +50,23 @@ The list of templates required for PaginatorHelper is:
 * ellipsis - The content to use between large ranges.
 * separator - The content to put between link sets.
 
-### Changes to methods
+#### Template implementation
+
+String templates would be handled by a separate object that could be re-used across many different helpers. It would have the following responsibilities.
+
+* Register templates.
+* Load templates from files. Either in the app or in a plugin.
+* Do templating. Insert arrays of data into template strings.
+
+The `templates()` method on Helpers would simply proxy to this method. The new HelperTemplate object could be used by to replace the internals of HtmlHelper::useTag() and make the tags file consistent between HtmlHelper & PaginatorHelper.
+
+#### Default templates
+
+Default templates would be defined in an array inside the helper. This avoids loading a separate file with the default templates.
+
+### API changes
 
 With the simplified templates many methods can drop arguments and options. Some changes will require changes in PaginatorComponent as well:
-
-#### Changes that effect both PaginatorComponent & PaginatorHelper
-
-* Collapse the options key into the paging key. The options key doesn't provide any clarity, and only contributes to a more deeply nested structure.
-* Remove the 'defaults' option, the helper should only receive the merged option set.
-* Remove the `order` option. This option duplicates the `sort` and `direction` options.
-
 
 #### Changes only in PaginatorHelper
 
@@ -79,3 +86,12 @@ echo $this->Paginator->next('Next', [
 ```
 
 Methods like `first()` and `last()` and `numbers()` will drop their tag and class options. Instead templates should be used. The formatting of pagination elements is generally consistent across an application, which makes using templates a simple and efficient way to handle this kind of content. Applications with multiple styles of pagination could load different template sets.
+
+
+### Simplify the params['paging'] structure
+
+* Collapse the options key into the paging key. The options key doesn't provide any clarity, and only contributes to a more deeply nested structure.
+* Remove the 'defaults' option, the helper should only receive the merged option set.
+* Remove the `order` option. This option duplicates the `sort` and `direction` options.
+
+
