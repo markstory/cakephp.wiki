@@ -10,8 +10,9 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 * [[Model api changes]] (half done)
 * [[Behavior changes]]
-* [[PaginatorHelper cleanup]]
+* [[FormHelper cleanup]]
 * [[Schema subsystem]] (half done. Migration features not started)
+* [[PaginatorHelper cleanup]] (implemented)
 * [[Require composer]] (implemented)
 * [[Event system cleanup]] (implemented)
 * [[Fixture improvements]] (implemented)
