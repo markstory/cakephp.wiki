@@ -30,7 +30,40 @@ TODO
 
 FormHelper could solve many of its god class problems by being decomposed into a set of classes that can handle the logic for each of the complex input types. Simple types like text, textarea, hidden, file and many HTML5 inputs could share a simple type. More complex input types likes datetime pickers, multiple checkboxes, radios, checkbox sets would be provided by separate objects. These objects would not be directly exposed to the end developer.  They would be used by FormHelper to help simplify the internal implementation, allow user-land extensions, or allow developer to augment/replace existing complex types.
 
-**TODO**
+### Simple types
+
+A single simple type class would handle the simple types that are just a single HTML element. For example, the following types are easily handled by the same block of code.
+
+- text
+- hidden
+- date
+- tel
+- url
+- number
+- email
+
+The simple type would also act as a catch basin for any unknown types.
+
+### Complex types
+
+Complex types would use one class per complex input type a list of existing complex types are:
+
+- datetime
+- date
+- time
+- checkbox
+- multi-checkbox
+- radio
+- select
+- button
+- file (only because of the custom logic required for token management.
+
+These classes would have a common interface that allows FormHelper to use them. Each complex type would have the following methods:
+
+- `__construct(StringTemplate $templates, FieldContext $context)` - Constructor takes the template set and context which allows access to the field metadata and fields participating in form tampering prevention.
+- `render()` string - Get the HTML/rendered content for the type.
+- `set(array)` - Set the data/options for the type. Each type would implement the validation/logic required for the options they need. For example radio would support the 'options' and 'value' keys.
+
 
 ## Tightly coupled to Model/Entity
 
