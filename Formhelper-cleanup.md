@@ -1,4 +1,4 @@
-### This page is incomplete.
+### Note: this page is incomplete.
 
 FormHelper suffers from many of the same problems that PaginatorHelper does:
 
@@ -67,6 +67,23 @@ These classes would have a common interface that allows FormHelper to use them. 
 
 ## Tightly coupled to Model/Entity
 
+Presently FormHelper uses ClassRegistry to access Model objects and then digs through the object properties looking for things it is interested in. Ideally FormHelper would be able to accept either `Entity` classes, or an array of metadata to allow use independent of the internal Entity class. While Entity will be an integral part of CakePHP supporting array metadata allows simpler testing.
+
+```php
+<?php
+$this->Form->create($article);
+$this->Form->create($metadata);
+```
+
+When an Entity or object with matching methods is provided, the following pseudo code would run:
+
+```php
+<?php
+if ($entity instanceof Entity) {
+  $metadata = [];
+  $me
+}
+```
 * FormHelper::create() should accept an Entity, or an array of data, required fields and existing validation errors.
 * Converting entities into an array structure allows independent operation with other ORM providers.
 
