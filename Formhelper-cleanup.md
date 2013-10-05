@@ -22,10 +22,6 @@ Some options would continue to be necessary. Options like:
 
 Options for generating divs, their classes would no longer be available.
 
-## Complex intermixed concerns
-
-TODO
-
 ## God class
 
 FormHelper could solve many of its god class problems by being decomposed into a set of classes that can handle the logic for each of the complex input types. Simple types like text, textarea, hidden, file and many HTML5 inputs could share a simple type. More complex input types likes datetime pickers, multiple checkboxes, radios, checkbox sets would be provided by separate objects. These objects would not be directly exposed to the end developer.  They would be used by FormHelper to help simplify the internal implementation, allow user-land extensions, or allow developer to augment/replace existing complex types.
