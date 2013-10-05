@@ -60,7 +60,6 @@ These classes would have a common interface that allows FormHelper to use them. 
 - `render()` string - Get the HTML/rendered content for the type.
 - `set(array)` - Set the data/options for the type. Each type would implement the validation/logic required for the options they need. For example radio would support the 'options' and 'value' keys.
 
-
 ## Tightly coupled to Model/Entity
 
 Presently FormHelper uses ClassRegistry to access Model objects and then digs through the object properties looking for things it is interested in. Ideally FormHelper would be able to accept either `Entity` classes, or an array of metadata to allow use independent of the internal Entity class. While Entity will be an integral part of CakePHP supporting array metadata allows simpler testing.
