@@ -80,10 +80,11 @@ When an Entity or object with matching methods is provided, the following pseudo
 ```php
 <?php
 if ($entity instanceof Entity) {
-  $metadata = [];
-  $me
+  $metadata = [
+    'schema' => $entity->table()->schema(),
+    'required' => $entity->validator()->requiredFields();
+    'values' => array_merge($entity->attributes(), $this->request->data()),
+  ];
 }
 ```
-* FormHelper::create() should accept an Entity, or an array of data, required fields and existing validation errors.
-* Converting entities into an array structure allows independent operation with other ORM providers.
 
