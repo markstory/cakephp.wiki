@@ -52,7 +52,7 @@ Complex types would use one class per complex input type a list of existing comp
 - radio
 - select
 - button
-- file (only because of the custom logic required for token management.
+- file (Only because of the custom logic required for token management.)
 
 These classes would have a common interface that allows FormHelper to use them. Each complex type would have the following methods:
 
