@@ -78,7 +78,7 @@ if ($entity instanceof Entity) {
 }
 ```
 
-### FormHelper as a facade to the form types
+## FormHelper usage
 
 FormHelper would continue to provide the same easy to use interface as it always had with a few small adjustments. An example simple form would look like:
 
@@ -98,6 +98,12 @@ echo $this->Form->date('created');
 // Or full input forms.
 echo $this->Form->widget('custom', 'title');
 echo $this->Form->input('title', ['type' => 'custom']);
+
+// Examples of multi record forms, or associated forms
+TODO
+
+// Examples of things that no longer work.
+TODO
 ```
 
 
