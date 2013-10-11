@@ -11,16 +11,11 @@ FormHelper suffers from many of the same problems that PaginatorHelper does:
 
 Options should be reduced to the minimal set of options. Options that provide class and arbitrary attribute control would be removed and replaced with string templates, much like it was in PaginatorHelper.
 
-Some options would continue to be necessary. Options like:
+Options applied the the form control elements would continue to be required. The `$attributes` option of each input type would allow arbitrary HTML attributes which would be composed together as they are today. This allows string templates to be used for larger markup sections without impacting flexibility required for individual inputs. Other special options would also be supported.
 
-- disabled
-- required
-- value
-- id
-- name
-- secure (for integration with SecurityComponent)
+- `_secure` (for integration with SecurityComponent)
 
-Options for generating divs, their classes would no longer be available.
+Options for generating divs, their classes would no longer be available. Any formatting HTML would need to be handled through string templates.
 
 ## God class
 
@@ -52,7 +47,7 @@ Complex types would use one class per complex input type a list of existing comp
 - radio
 - select
 - button
-- file (Only because of the custom logic required for token management.)
+- file (Only because of the custom logic required for secured form handling.)
 
 These classes would have a common interface that allows FormHelper to use them. Each complex type would have the following methods:
 
@@ -82,4 +77,28 @@ if ($entity instanceof Entity) {
   ];
 }
 ```
+
+### FormHelper as a facade to the form types
+
+FormHelper would continue to provide the same easy to use interface as it always had with a few small adjustments. An example simple form would look like:
+
+```php
+<?php
+// $article is an Entity and its related associations.
+echo $this->Form->create($article);
+
+// Still creates the div, label, input, and validation errors.
+// All the HTML comes from templates and the type classes now.
+echo $this->Form->input('title');
+
+// Common complex types would have built-in methods.
+echo $this->Form->date('created');
+
+// Custom types could be invoked in just the widget,
+// Or full input forms.
+echo $this->Form->widget('custom', 'title');
+echo $this->Form->input('title', ['type' => 'custom']);
+```
+
+
 
