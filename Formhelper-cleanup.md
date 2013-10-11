@@ -60,6 +60,7 @@ These classes would have a common interface that allows FormHelper to use them. 
 By extracting the core widgets into separate classes we can easily allow FormHelper to be extensible to custom userland widgets and allow the core widgets to be replaced as needed.
 
 ```php
+<?php
 // Add widgets at runtime. Either a classname or closure factory.
 $this->Form->addWidget('myinput', 'App\View\Helper\Form\MyInput');
 $this->Form->addWidget('myinput', function ($templates, $context) {
@@ -70,6 +71,7 @@ $this->Form->addWidget('myinput', function ($templates, $context) {
 Custom widgets could also be injected into the FormHelper at construction (allowing definition in $helpers)
 
 ```php
+<?php
 $helpers = ['Form' => [
   'widgets' => ['myinput' => 'App\View\Helper\Form\MyInput']
 ]];
