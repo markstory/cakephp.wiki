@@ -35,9 +35,9 @@ A single simple type class would handle the simple types that are just a single 
 
 The simple type would also act as a catch basin for any unknown types.
 
-### Complex types
+### Complex widgets
 
-Complex types would use one class per complex input type a list of existing complex types are:
+Complex widget would use one class per complex input a list of existing complex widgets are:
 
 - datetime
 - date
@@ -49,11 +49,33 @@ Complex types would use one class per complex input type a list of existing comp
 - button
 - file (Only because of the custom logic required for secured form handling.)
 
-These classes would have a common interface that allows FormHelper to use them. Each complex type would have the following methods:
+These classes would have a common interface that allows FormHelper to use them. Each complex widget would have the following methods:
 
 - `__construct(StringTemplate $templates, FieldContext $context)` - Constructor takes the template set and context which allows access to the field metadata and fields participating in form tampering prevention.
 - `render()` string - Get the HTML/rendered content for the type.
-- `set(array)` - Set the data/options for the type. Each type would implement the validation/logic required for the options they need. For example radio would support the 'options' and 'value' keys.
+- `set(array)` - Set the data/options for the type. Each widget would implement the validation/logic required for the options they need. For example radio would support the 'options' and 'value' keys.
+
+### Extensible widgets
+
+By extracting the core widgets into separate classes we can easily allow FormHelper to be extensible to custom userland widgets and allow the core widgets to be replaced as needed.
+
+```php
+// Add widgets at runtime. Either a classname or closure factory.
+$this->Form->addWidget('myinput', 'App\View\Helper\Form\MyInput');
+$this->Form->addWidget('myinput', function ($templates, $context) {
+  return new App\View\Helper\Form\MyInput($templates, $context);
+});
+```
+
+Custom widgets could also be injected into the FormHelper at construction (allowing definition in $helpers)
+
+```php
+$helpers = ['Form' => [
+  'widgets' => ['myinput' => 'App\View\Helper\Form\MyInput']
+]];
+```
+
+The settings option would also accept closure factories.
 
 ## Tightly coupled to Model/Entity
 
@@ -105,6 +127,5 @@ TODO
 // Examples of things that no longer work.
 TODO
 ```
-
 
 
