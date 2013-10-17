@@ -53,7 +53,7 @@ Each callback receiving an Entity would be getting the record/entity being opera
 The former `setup` and `cleanup` events will be replaced with constructor and destructor logic. With Behaviors not being shared, this is much simpler than before. The constructor for `Cake\ORM\Behavior` would be:
 
 ```php
-public function __construct(Entity $entity, array $settings)
+public function __construct(Table $entity, array $settings)
 ```
 
 The destructor would be a standard object destructor.
@@ -66,7 +66,7 @@ Validation callbacks are a tricky bit and straddle instance and table features. 
 
 ### Mixin methods on Table objects
 
-Pattern based mixin methods are rarely used and are not worth bringing forward as they create a clunky API with unused features. As in previous versions of CakePHP Behaviors can provide mixin methods via `Table::__call()`. An example mixin method would look like:
+Regexp based mixin methods are rarely used and are not worth bringing forward as they create a clunky API with unused features. As in previous versions of CakePHP Behaviors can provide mixin methods via `Table::__call()`. An example mixin method would look like:
 
 ```php
 public function slugify(Table $table, $param1, $param2)
@@ -79,6 +79,40 @@ The table instance is provided as the first argument allowing Behavior to use th
 A feature gap in previous versions of CakePHP was that behaviors were not able to easily add custom finder types. In CakePHP 3.0 this will be easy to do.
 
 By implementing `findXXX` methods behaviors can effortlessly add new scoped finders to a Table object. Table will automatically delegate methods that match to the appropriate behaviors. In the case where two behaviors provide the same method an exception will be thrown when the second behavior is attached.
+
+Behavior mixins and scoped finders would be supported by modifications `__call` and `callFinder`. A sample implementation could be:
+
+```php
+<?php
+	public function __call($method, $args) {
+		$query = null;
+		if (isset($args[0]) && $args[0] instanceof Query) {
+			$query = array_shift($args);
+		}
+		$options = array_shift($args) ?: [];
+		if ($this->Behaviors->hasMethod($method)) {
+			return $this->Behaviors->call($method, $args);
+		}
+		return $this->callFinder($method, $query, $options);
+	}
+
+	public function callFinder($type, Query $query = null, $options = []) {
+		$finder = 'find' . ucfirst($type);
+		if ($this->Behaviors->hasMethod($finder)) {
+			return $this->Behaviors->call($method, $query, $options);
+		}
+		if (!method_exists($this, $finder)) {
+			throw new \BadMethodCallException(
+				__d('cake_dev', 'Unknown table method %s', $type)
+			);
+		}
+		if ($query === null) {
+			return $this->find($type, $options);
+		}
+		return $this->{'find' . ucfirst($type)}($query, $options);
+	}
+```
+
 
 ### Entity method traits
 
