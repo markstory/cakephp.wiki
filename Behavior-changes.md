@@ -78,7 +78,18 @@ The table instance is provided as the first argument allowing Behavior to use th
 
 A feature gap in previous versions of CakePHP was that behaviors were not able to easily add custom finder types. In CakePHP 3.0 this will be easy to do.
 
-By implementing `findXXX` methods behaviors can effortlessly add new scoped finders to a Table object. Table will automatically delegate methods that match to the appropriate behaviors. In the case where two behaviors provide the same method an exception will be thrown when the second behavior is attached.
+By implementing `findXXX` methods behaviors can effortlessly add new scoped finders to a Table object. Table will automatically delegate methods that match to the appropriate behaviors.
+
+In the case where two behaviors provide the same method or finder an exception will be thrown when the second behavior is attached.
+
+## Behavior registry
+
+Behaviors would be loaded, and accessed through a registry, much like other features in CakePHP. Using a registry allows a uniform API with helpers, components, and tasks. In addition to the standard registry features, BehaviorRegistry would provide the following methods:
+
+- `hasMethod($method)` Check to see if any Behavior in the registry can handle the named method.
+- `call($method, $...args)` Invoke a behavior method.
+
+## Implementation ideas
 
 Behavior mixins and scoped finders would be supported by modifications `__call` and `callFinder`. A sample implementation could be:
 
