@@ -115,19 +115,43 @@ echo $this->Form->create($article);
 // All the HTML comes from templates and the type classes now.
 echo $this->Form->input('title');
 
-// Common complex types would have built-in methods.
+// Core complex types would have built-in methods.
 echo $this->Form->date('created');
+
+// Select/Multiple select - now requires options parameter
+echo $this->Form->input('Tag', ['options' => $tags]);
 
 // Custom types could be invoked in just the widget,
 // Or full input forms.
 echo $this->Form->widget('custom', 'title');
 echo $this->Form->input('title', ['type' => 'custom']);
 
-// Examples of multi record forms, or associated forms
-TODO
+// Example of multi record forms
+echo $this->Form->create($articles);
+echo $this->Form->input('0.title');
+echo $this->Form->input('1.title');
 
-// Examples of things that no longer work.
-TODO
+// Example of associated forms
+echo $this->Form->create($article);
+echo $this->Form->input('title');
+echo $this->Form->input('Comment.0.body');
+echo $this->Form->input('Comment.0.published');
 ```
 
+While many form inputs will be created the same as before, some types will differ:
 
+```php
+<?php
+// Select/multi checkbox/radio - now require options parameter
+echo $this->Form->input('Tag', ['options' => $tags]);
+
+// Multiple checkboxes now have a specific type
+$this->Form->input('Tag', [
+  'type' => 'multiplecheckbox'
+  'options' => $tags
+]);
+
+// No longer generates a button
+// Use button() or submit() to make buttons.
+$this->Form->end();
+```
