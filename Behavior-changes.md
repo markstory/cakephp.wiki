@@ -9,16 +9,17 @@
 
 ### Configuring & using behaviors
 
-Behaviors are included and used on the `Cake\ORM\Table` classes in 3.0. Most of the old behavior features map onto the new `Table` class. Behaviors are included/configured using the `$actsAs` property as in previous versions of CakePHP:
+Behaviors are included and used on the `Cake\ORM\Table` classes in 3.0. Most of the old behavior features map onto the new `Table` class. Behaviors are included/configured using addBehavior() method. 
 
 ```php
 <?php
 namespace App\Model;
 
 class User extends Table {
-  public $actsAs = [
-    'Tree', 'Slug'
-  ];
+  public function initialize() {
+     $this->addBehavior('Tree');
+     $this->addBehavior('Sluggable');
+  }
 }
 ```
 
@@ -29,14 +30,20 @@ You can also pass settings into Behaviors using `$actsAs`:
 namespace App\Model;
 
 class User extends Table {
-  public $actsAs = [
-    'Tree',
-    'Slug' => ['replacement' => '-']
-  ];
+  public function initialize() {
+     $this->addBehavior('Tree');
+     $this->addBehavior('Sluggable', ['replacement' => '-']);
+  }  
 }
 ```
 
-All settings will be passed into a Behavior's constructor method. Each Table object holds an EventManager that callbacks are bound to.
+All settings will be passed into a Behavior's constructor method. Each Table object has an EventManager that behaviors directly bind callbacks to.
+
+The `$actsAs` property will not be supported. Using methods solves a few problems:
+
+* PHP is not a good language for declarative interfaces as the parser limits what can be done.
+* Functions are always required to allow runtime modifications, creating duplication between the declarative and function based interfaces.
+
 
 ### Callback methods
 
@@ -88,6 +95,10 @@ Behaviors would be loaded, and accessed through a registry, much like other feat
 
 - `hasMethod($method)` Check to see if any Behavior in the registry can handle the named method.
 - `call($method, $...args)` Invoke a behavior method.
+
+## New behaviors
+
+The current timestampping and countercache features of models should be extracted into behaviors. This allows these features to be opt-in and replaceable by userland implementations.
 
 ## Implementation ideas
 
