@@ -98,7 +98,7 @@ Behaviors would be loaded, and accessed through a registry, much like other feat
 
 ## New behaviors
 
-The current timestampping and countercache features of models should be extracted into behaviors. This allows these features to be opt-in and replaceable by userland implementations.
+The current timestamping and countercache features of models should be extracted into behaviors. This allows these features to be opt-in and replaceable by userland implementations.
 
 ## Implementation ideas
 
