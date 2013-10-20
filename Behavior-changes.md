@@ -23,7 +23,7 @@ class User extends Table {
 }
 ```
 
-You can also pass settings into Behaviors using `$actsAs`:
+You can also pass settings into Behaviors:
 
 ```php
 <?php
