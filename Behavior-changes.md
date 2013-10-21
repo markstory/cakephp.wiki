@@ -88,8 +88,16 @@ A feature gap in previous versions of CakePHP was that behaviors were not able t
 
 By implementing `findXXX` methods behaviors can effortlessly add new scoped finders to a Table object. Table will automatically delegate methods that match to the appropriate behaviors.
 
-In the case where two behaviors provide the same method or finder an exception will be thrown when the second behavior is attached.
+In the case where two behaviors provide the same method or finder an exception will be thrown when the second behavior is attached. For example a SoftDelete behavior could provide `find('deleted')` in the following way:
 
+```php
+<?php
+class SoftDeleteBehavior extends Behavior {
+  public function findDeleted(Query $query, $options = []) {
+    // add conditions.
+  }
+}
+```
 
 ## Behavior registry
 
