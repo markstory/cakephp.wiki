@@ -76,10 +76,11 @@ Validation callbacks are a tricky bit and straddle instance and table features. 
 Regexp based mixin methods are rarely used and are not worth bringing forward as they create a clunky API with unused features. As in previous versions of CakePHP Behaviors can provide mixin methods via `Table::__call()`. An example mixin method would look like:
 
 ```php
-public function slugify(Table $table, $param1, $param2)
+public function slugify($param1, $param2)
 ```
 
-The table instance is provided as the first argument allowing Behavior to use the connected table in instance methods.
+Behaviors that need access to the table instance, should retain a reference in their constructor.
+
 
 ### Scoped finders
 
@@ -88,6 +89,7 @@ A feature gap in previous versions of CakePHP was that behaviors were not able t
 By implementing `findXXX` methods behaviors can effortlessly add new scoped finders to a Table object. Table will automatically delegate methods that match to the appropriate behaviors.
 
 In the case where two behaviors provide the same method or finder an exception will be thrown when the second behavior is attached.
+
 
 ## Behavior registry
 
@@ -139,3 +141,5 @@ Behavior mixins and scoped finders would be supported by modifications `__call` 
 ### Entity method traits
 
 In old versions of CakePHP entities did not exist. Because of this some behaviors implemented entity level logic using the Frankenstein API. In 3.0 there will be separate Table/Entity objects. As such horizontally re-usable logic in Entities can be accomplished using native traits.
+
+Traits easily enable custom setter and getter functions for behavior specific properties or added columns. 
