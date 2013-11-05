@@ -8,7 +8,7 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 #### 3.0 ideas
 
-* Separate CSRF tokens out of Security Component?
+* [[Separate CSRF Component]]
 * [[Model api changes]] (half done)
 * [[Behavior changes]]
 * [[FormHelper cleanup]]
