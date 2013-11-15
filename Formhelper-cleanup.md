@@ -123,10 +123,12 @@ echo $this->Form->input('Tag', ['options' => $tags]);
 
 // Custom types could be invoked in just the widget,
 // Or full input forms.
+// Field names without dots would have the current model scope appended.
 echo $this->Form->widget('custom', 'title');
 echo $this->Form->input('title', ['type' => 'custom']);
 
 // Example of multi record forms
+// Any field names with '.' in them would be output as provided.
 echo $this->Form->create($articles);
 echo $this->Form->input('0.title');
 echo $this->Form->input('1.title');
