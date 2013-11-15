@@ -8,11 +8,12 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 #### 3.0 ideas
 
-* [[Separate CSRF Component]]
-* [[Model api changes]] (half done)
-* [[Behavior changes]]
 * [[FormHelper cleanup]]
+* [[Improve Middleware]]
+* [[Model api changes]] (half done)
 * [[Schema subsystem]] (half done. Migration features not started)
+* [[Separate CSRF Component]] (implemented)
+* [[Behavior changes]] (implemented)
 * [[PaginatorHelper cleanup]] (implemented)
 * [[Require composer]] (implemented)
 * [[Event system cleanup]] (implemented)
