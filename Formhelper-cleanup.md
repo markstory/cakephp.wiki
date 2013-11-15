@@ -157,3 +157,18 @@ $this->Form->input('Tag', [
 // Use button() or submit() to make buttons.
 $this->Form->end();
 ```
+
+#### Field entity handling
+
+In previous versions of CakePHP handling field names was a reasonably complex operation that involved maintaining multiple pieces of state and then inferring what the developer wanted based on what they asked for. This has historically been complicated and bug prone code. For 3.0, I would like to greatly simplify this process with two main goals:
+
+1. Simpler for the end developer. Simpler logic will mean less confusing scenarios for developers.
+2. More efficient code that is easier to maintain. Fewer complex rules means the code is easier to maintain and less likely to harbour future issues.
+
+Field paths should be simplified to the following rules:
+
+* Using the create() method starts a model scope.
+* Fields created that **do not** contain a `.` will have the model scope appended. For example `input('title')` will result in `name="Article[title]"` in the resulting HTML.
+* Fields containing **a dot** will not be modified. This means that creating fields like `input('User.name')` will result in `name="User[name]"`.
+
+Datetime fields have historically required special casing. These special cases will be handled inside the datetime widget.
