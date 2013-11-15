@@ -97,7 +97,7 @@ if ($entity instanceof Entity) {
   $metadata = [
     'schema' => $entity->table()->schema(),
     'required' => $entity->validator()->requiredFields();
-    'validationErrors' => $entity->validationErrors(),
+    'validationErrors' => $entity->validator()->errors(),
     'values' => array_merge($entity->attributes(), $this->request->data()),
   ];
 }
