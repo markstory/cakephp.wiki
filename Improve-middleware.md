@@ -13,6 +13,7 @@ The existing dispatcher filters(middleware) have a few problems that I think sho
 To facilitate dependency injection for the requests an application will handle a factory/registry could be used. Because a single client request could result in many internal requests a registry/singleton could be used. This removes the need to attach the dispatcher to the request object so an internal request can be dispatched.
 
 ```php
+<?php
 // Using a factory.
 DispatcherFactory::add(new AssetMiddleware());
 DispatcherFactory::add(new RoutingMiddleware());
@@ -41,6 +42,7 @@ function handle(Request $request, callable $next)
 The `$next` callable would allow a middleware object to yield execution to the next object in the chain. By adding logic before & after the call to `$next` middleware can wrap. As an example:
 
 ```php
+<?php
 class AssetMiddleware implements Middleware {
 
 	public handle(Request $request, callable $next) {
