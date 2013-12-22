@@ -70,12 +70,12 @@ class AssetMiddleware implements Middleware {
 }
 ```
 
-## Stopping the middleware stack
+### Stopping the middleware stack
 
 Any middleware object can halt the request by returning a response object. By returning the response, a middleware class can indicate that it has handled the request and further execution can be skipped. Returning a response allows middleware to return specialized response objects like a 'RedirectResponse' for example.
 
 
-### Required changes
+## Required changes
 
 * Routing would become a middleware that modifies the request.
 * The AssetDispatcher and CacheDispatcher would become middleware.
