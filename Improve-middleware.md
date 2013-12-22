@@ -26,7 +26,7 @@ $dispatcher->handle(Request::createFromGlobals());
 // Using a singleton
 $dispatcher = Dispatcher::singleton();
 $dispatcher->add(new AssetMiddleware());
-$dispatcher->handle(Request::createFromGlobals());
+$dispatcher->handle(Request::createFromGlobals(), new Response());
 ```
 
 Having a way to generate multiple copies, or re-use the same dispatcher across multiple requests is important for requestAction, or simulated ESI solutions.
@@ -36,7 +36,7 @@ Having a way to generate multiple copies, or re-use the same dispatcher across m
 Middleware added to a dispatcher forms a stack of middleware objects. Each object is responsible for applying its logic and calling the next handler in the chain. Each middleware would need to implement the following interface:
 
 ```php
-function handle(Request $request, callable $next)
+function handle(Request $request, Response $response, callable $next)
 ```
 
 The `$next` callable would allow a middleware object to yield execution to the next object in the chain. By adding logic before & after the call to `$next` middleware can wrap. As an example:
@@ -45,7 +45,7 @@ The `$next` callable would allow a middleware object to yield execution to the n
 <?php
 class AssetMiddleware implements Middleware {
 
-	public handle(Request $request, callable $next) {
+	public handle(Request $request, Response $response, callable $next) {
 		$url = urldecode($request->url);
 		if (strpos($url, '..') !== false || strpos($url, '.') === false) {
 			$next();
@@ -57,7 +57,6 @@ class AssetMiddleware implements Middleware {
 			$next();
 		}
 
-		$response = new Response();
 		$response->modified(filemtime($assetFile));
 		if ($response->checkNotModified($request)) {
 			return $response;
@@ -71,17 +70,13 @@ class AssetMiddleware implements Middleware {
 }
 ```
 
-## Request -> Response conversion
+## Stopping the middleware stack
 
-Currently the Response object is created *before* the request is dispatched. A more logical approach would be to allow the dispatcher *create* a response based on the request & middleware. Each middleware could halt the request cycle by returning a response object.
+Any middleware object can halt the request by returning a response object. By returning the response, a middleware class can indicate that it has handled the request and further execution can be skipped. Returning a response allows middleware to return specialized response objects like a 'RedirectResponse' for example.
 
-Alternatively we could continue creating the Response before the request is dispatched but once the response has been sent, the request cycle would be halted. This would modify the proposed handle method to look like:
-
-`handle(Request $request, Response $response, callable $next)`
 
 ### Required changes
 
 * Routing would become a middleware that modifies the request.
-* The AssetDispatcher and CacheDispatcher would become middleware
+* The AssetDispatcher and CacheDispatcher would become middleware.
 * A ControllerMiddleware would be added to handle creating and calling controller methods.
-  This middleware could create the response object that the Controllers currently depend on.
