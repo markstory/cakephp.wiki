@@ -54,7 +54,7 @@ class AssetMiddleware implements Middleware {
 
 		$assetFile = $this->_getAssetFile($url);
 		if ($assetFile === null || !file_exists($assetFile)) {
-			$next();
+			return $next();
 		}
 
 		$response->modified(filemtime($assetFile));
