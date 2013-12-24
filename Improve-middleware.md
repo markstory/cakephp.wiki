@@ -48,8 +48,7 @@ class AssetMiddleware implements Middleware {
 	public handle(Request $request, Response $response, callable $next) {
 		$url = urldecode($request->url);
 		if (strpos($url, '..') !== false || strpos($url, '.') === false) {
-			$next();
-			return;
+			return $next();
 		}
 
 		$assetFile = $this->_getAssetFile($url);
