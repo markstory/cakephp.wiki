@@ -70,7 +70,7 @@ session data. The methods offered by the session object could be:
 In the past CakePHP has only supported a single flash message. For 3.0 we should add multiple 'types' of
 flash messages. Most applications have different kinds of flash messages for errors, warning, or success messages:
 
-``php
+```php
 <?php
 // On the request
 $request->session()->flash('error', 'You did it wrong', $options);
