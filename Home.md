@@ -10,6 +10,7 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 * [[FormHelper cleanup]]
 * [[Improve Middleware]]
+* [[Non static sessions]]
 * [[Model api changes]] (half done)
 * [[Schema subsystem]] (half done. Migration features not started)
 * [[Separate CSRF Component]] (implemented)
