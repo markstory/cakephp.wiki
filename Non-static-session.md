@@ -1,3 +1,4 @@
+**This is a work in progress**
 
 ## Problems with static sessions
 
@@ -14,6 +15,7 @@ make that connection explict and make session data available through the
 request object. This would enable usage like:
 
 ```php
+<?php
 $id = $this->request->session()->get('User.id');
 ```
 
@@ -21,21 +23,23 @@ The session could be injected into a request when it is constructed as part of t
 for `Request::__construct()`:
 
 ```php
+<?php
 $storage = new DatabaseSession(Configure::read('Session'));
 $session = new Session($storage);
 $request = new Request(['session' => $session]);
 ```
 
 The `Request::createFromGlobals()` method will use the configuration data to
-create the correct session storage object and autoconfigure the session. If
-a request is created without the 'session' parameter, a Session object with the
-basic NativeSessionStorage adapter that just uses the `php.ini` values will be
-used.
+create the correct session storage object and autoconfigure the session using
+configuration data in `Configure`. If a request is created without the
+'session' parameter, a Session object with the basic NativeSessionStorage
+adapter that just uses the `php.ini` values will be used.
 
 ## Configuration
 
-Configuration works basically the same as it has in the past. The same keys are used, and default
-configuration sets would be contained in the storage engines.
+Configuration works basically the same as it has in the past. The same keys are
+used. The main difference would be that default configuration data would be
+contained in the storage engines.
 
 ## Testing
 
@@ -48,20 +52,50 @@ and keep code performant as database/file writes are avoided.
 The session object would offer a similar interface to what it has today. Using `Hash` to provide dot path access
 session data. The methods offered by the session object could be:
 
-- read($value, $default = null) - Read session data with a default value if the key/path returns null.
-- write($key, $value) - Write data to the session. $key can be a path.
-- delete($key) - Remove a path from the session.
-- check($key) - See if a path exists.
-- started() - See if the session has been started.
-- start() - Start the session. This will happen implicitly on the first IO operation.
-- close() - Close the session and write to the storage.
-- id() - Get/Set the session id.
-- name() - Get the session cookie name.
-- valid() - See if the session is valid. Sessions are invalid when they are timed out.
-- clear() - Remove all data in the session.
-- regenerate() - Regenerate the session id & migrate the session data.
+- `read($value, $default = null)` - Read session data with a default value if the key/path returns null.
+- `write($key, $value)` - Write data to the session. $key can be a path.
+- `delete($key)` - Remove a path from the session.
+- `check($key)` - See if a path exists.
+- `started()` - See if the session has been started.
+- `start()` - Start the session. This will happen implicitly on the first IO operation.
+- `close()` - Close the session and write to the storage.
+- `id()` - Get/set the session id.
+- `name()` - Get/set the session cookie name.
+- `valid()` - See if the session is valid. Sessions are invalid when they are timed out.
+- `clear()` - Remove all data in the session.
+- `regenerate()` - Regenerate the session id & migrate the session data.
 
-### Session flash messages
+## Session flash messages
+
+In the past CakePHP has only supported a single flash message. For 3.0 we should add multiple 'types' of
+flash messages. Most applications have different kinds of flash messages for errors, warning, or success messages:
+
+``php
+<?php
+// On the request
+$request->session()->flash('error', 'You did it wrong', $options);
+
+// On the SessionComponent.
+$this->Session->flash('error', 'You did it wrong', $options);
+```
+
+The `$options` array allows you to pass additional context or data to the flash message. Flash messages will
+persist in the session until they are removed. Most frequently flash messages will be displayed with the SessionHelper.
+
+### Showing flash messages
+
+To show a flash message, you would use the SessionHelper just like before:
+
+```php
+<?php
+// Use the default element
+echo $session->flash('warning');
+
+// Use a custom element
+echo $session->flash('warning', ['element' => 'flash/warning']);
+```
+
+Once displayed the flash message will be removed from the session.
 
 ## Other changes to CakePHP
 
@@ -87,5 +121,6 @@ continue to be true. The flash message features will be enhanced to allow
 displaying multiple kinds of flash messages.
 
 ```php
+<?php
 echo $session->flash('warning', $options);
 ```
