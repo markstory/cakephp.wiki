@@ -11,7 +11,7 @@ FormHelper suffers from many of the same problems that PaginatorHelper does:
 
 Options should be reduced to the minimal set of options. Options that provide class and arbitrary attribute control would be removed and replaced with string templates, much like it was in PaginatorHelper.
 
-Options applied the the form control elements would continue to be required. The `$attributes` option of each input type would allow arbitrary HTML attributes which would be composed together as they are today. This allows string templates to be used for larger markup sections without impacting flexibility required for individual inputs. Other special options would also be supported.
+Options applied to the form control elements would continue to be required. The `$attributes` option of each input type would allow arbitrary HTML attributes which would be composed together as they are today. This allows string templates to be used for larger markup sections without impacting flexibility required for individual inputs. Other special options would also be supported.
 
 - `_secure` (for integration with SecurityComponent)
 
