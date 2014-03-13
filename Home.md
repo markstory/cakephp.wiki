@@ -8,11 +8,12 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 #### 3.0 ideas
 
-* [[FormHelper cleanup]]
+* [[Bake cleanup]]
 * [[Improve Middleware]]
 * [[Non static session]]
 * [[Model api changes]] (half done)
 * [[Schema subsystem]] (half done. Migration features not started)
+* [[FormHelper cleanup]] (implemented)
 * [[Separate CSRF Component]] (implemented)
 * [[Behavior changes]] (implemented)
 * [[PaginatorHelper cleanup]] (implemented)
