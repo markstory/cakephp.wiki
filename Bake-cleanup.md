@@ -92,3 +92,14 @@ Fixture bake has an interactive mode that can be replaced with additional option
 * `--import-records` Import records.
 * `--count` When using generated data, the number of records to include in the fixture(s).
 * `--import-schema` Generate an importing fixture
+
+
+## Implementation plan
+
+* Update the tasks individually.
+  * Remove interactive modes
+  * Update templates to have new content.
+  * Add new options.
+  * Update tests.
+* Update TemplateTask to use new syntax.
+* Update all current templates.
