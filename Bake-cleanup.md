@@ -30,6 +30,7 @@ Model bake needs to generate both entities and table classes. By default with no
 * `--plugin` Generate into a specific plugin.
 * `--connection` The connection data to generate against.
 * `--no-fields` Don't generate whitelisted fields in the entity.
+* `--fields` Comma separated list of fields to whitelist.
 
 ```
 $ Console/cake bake model all
