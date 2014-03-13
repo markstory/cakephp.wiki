@@ -31,8 +31,11 @@ Model bake needs to generate both entities and table classes. By default with no
 * `--connection` The connection data to generate against.
 * `--no-fields` Don't generate whitelisted fields in the entity.
 
-	$ Console/cake bake model all
-	$ Console/cake bake model [name]
+```
+$ Console/cake bake model all
+$ Console/cake bake model [name]
+```
+If the name argument is omitted all valid model names would be printed.
 
 ### Controller bake
 
@@ -47,8 +50,12 @@ Controller bake primarily needs to be updated to reflect changes in the 3.0 ORM.
 
 The arguments for the controller task would be:
 
-	$ Console/cake bake controller all
-	$ Console/cake bake controller [name]
+```
+$ Console/cake bake controller all
+$ Console/cake bake controller [name]
+```
+
+If the name argument is omitted all valid model names would be printed.
 
 ### View bake
 
@@ -60,12 +67,19 @@ View baking needs to be updated to reflect changes in the ORM and new convention
 * `--connection` The connection data to generate against.
 * `--prefix` The routing/namespace prefix to use.
 
-	$ Console/cake bake view all
-	$ Console/cake bake view [name]
+```
+$ Console/cake bake view all
+$ Console/cake bake view [name]
+```
+If the name argument is omitted all valid model names would be printed.
 
 ## Test bake
 
 Test bake needs a significant overhaul, as the conventions around test cases, and many of the components in CakePHP have had constructor signature changes. The interactive mode was never overly useful and can easily be removed.
+
+```
+$ Console/cake bake test <type> <class>
+```
 
 ## Fixture bake
 
