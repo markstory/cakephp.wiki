@@ -11,6 +11,7 @@ Bake is an important face of CakePHP that makes it super easy to get an applicat
 * Bake's interactive mode is of questionable value, and creates significant complexity.
 * Using PHP as a templating language for when generating PHP is awkward.
 * Bake is hard to extend with plugin code. Ideally there would be event hooks that allow plugins to extend/enhance bake.
+* Controller, View task require a model to be made before they can be used. Bake should fallback to automodels if concrete classes do not exist.
 
 ## Possible solutions/improvements
 
