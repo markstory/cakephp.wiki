@@ -25,6 +25,7 @@ Model bake needs to generate both entities and table classes. By default with no
 
 * `--no-entity` don't generate the entity class.
 * `--no-table` don't generate the table class.
+* `--table` Use a non-conventional table name.
 * `--no-validation` don't generate the validation rules.
 * `--no-associations` don't generate any associations.
 * `--theme` The bake templates to use.
