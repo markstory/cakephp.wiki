@@ -8,9 +8,10 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 #### 3.0 ideas
 
-* [[Bake cleanup]]
+* [[Extensible bake]]
 * [[Improve Middleware]]
 * [[Non static session]]
+* [[Bake cleanup]] (implemented)
 * [[Model api changes]] (half done)
 * [[Schema subsystem]] (half done. Migration features not started)
 * [[FormHelper cleanup]] (implemented)
