@@ -18,8 +18,9 @@ The `verbose` and `quiet` options are used as a convention to control the output
 Currently CakePHP makes every public method callable from the terminal. Much like controllers this is a balance of ease of use and being explicit. Currently the console libraries have no way of hiding public actions. A possible improvement would be to leverage the existing subcommands in the option parsers.
 
 * If a shell has no defined subcommands, all public methods can be called from the terminal.
-* If a shell defines some subcommands, only those methods/tasks will be callable.
-** If a subcommand could match a task name, or a public method the Task will be called. Tasks will have their main() called when they are set as a subcommand. 
+* If a shell defines subcommands, only those methods/tasks will be callable.
+  * If a subcommand could match a task name, or a public method, the Task will be called. Tasks will have their main() called when they are set as a subcommand.
+  * Tasks invoked as subcommands will have positional arguments sent to their main() method.
 * Tasks cannot be directly called unless they are exposed through subcommands.
 
 
