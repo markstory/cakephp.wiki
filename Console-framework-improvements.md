@@ -27,7 +27,7 @@ Currently CakePHP makes every public method callable from the terminal. Much lik
 
 By default the existing routing would be used for app/plugin commands. However, plugin or app shells can define shorter command aliases. Connected aliases would be looked at *only if* matching an app/core shell fails. For example:
 
-``php
+```php
 // In the asset_compress plugin bootstrap.
 if (php_sapi_name() === 'cli') {
   ShellDispatcher::alias('asset', 'asset_compress.asset_compress');
