@@ -1,5 +1,9 @@
 The cake console has been iteratively improved in each of the major CakePHP releases. There are still a few opportunities to improve the console for 3.0.
 
+### CLI bootstrap file in app skeleton
+
+CLI context is often different from web context. Logging will be different, and additional cli command bootstrapping code may need to be loaded. To this end, an empty `cli_bootstrap.php` file could be included in the app skeleton. This would give an easy place for developers to hook their CLI only logic into.
+
 ### Options and arguments
 
 * Args passed to shell methods - The non-option arguments for console commands should be passed to the shell methods like controller actions.
@@ -19,5 +23,15 @@ Currently CakePHP makes every public method callable from the terminal. Much lik
 * Tasks cannot be directly called unless they are exposed through subcommands.
 
 
-
 ### Command names and aliases
+
+By default the existing routing would be used for app/plugin commands. However, plugin or app shells can define shorter command aliases. Connected aliases would be looked at *only if* matching an app/core shell fails. For example:
+
+``php
+// In the asset_compress plugin bootstrap.
+if (php_sapi_name() === 'cli') {
+  ShellDispatcher::alias('asset', 'asset_compress.asset_compress');
+}
+```
+
+This would enable `Console/cake asset` to be callable. The aliased forms would also be used by the CommandListShell. 
