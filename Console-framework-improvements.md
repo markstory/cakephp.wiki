@@ -35,4 +35,8 @@ if (php_sapi_name() === 'cli') {
 }
 ```
 
-This would enable `Console/cake asset` to be callable. If however, an application defines an `asset` shell, that shell will be used instead. Aliased shells can still be invoked from their original name as well. The aliased forms would also be output by the CommandListShell. 
+This would enable `Console/cake asset` to be callable. If however, an application defines an `asset` shell, that shell will be used instead. Aliased shells can still be invoked from their original name as well. The aliased forms would also be output by the CommandListShell.
+
+### Events
+
+Perhaps this should wait until 3.1? 
