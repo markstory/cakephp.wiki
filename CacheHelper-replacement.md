@@ -42,4 +42,9 @@ When a request is received that has a cached response, the response body will be
 
 ### Basic HTTP reverse proxy
 
-Because ESI normally requires a reverse proxy to be built, we'll need a very basic reverse proxy implementation to afford scenarios where Varnish or Squid is not available.
+Because ESI normally requires a reverse proxy to be built, we'll need a very basic reverse proxy implementation to afford scenarios where Varnish or Squid is not available. This reverse proxy will need to support basic caching scenarios like:
+
+* Using response headers to create cache file durations. If a response does not include caching headers a default of 1 minute would be used.
+* Allowing clients to request fresh data using cache control headers.
+
+
