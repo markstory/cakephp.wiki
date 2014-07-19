@@ -15,6 +15,8 @@ While CacheHelper has proven useful it has many problems:
 
 I think that [ESI(Edge Side Includes)](http://en.wikipedia.org/wiki/Edge_Side_Includes) will provide a robust, flexible and scalable solution to full page caching. Using an ESI based model allows applications to replace a PHP implementation with full fledged servers like Varnish. Only the `esi:include` tag is necessary, as the other parts of the spec pertain to CDN features.
 
+There is no solid reason why full-page caching should be included in CakePHP core, when all the features it needs are available to plugins. Making full page caching a separate plugin will let us keep CakePHP smaller and iterate more quickly on the full page caching features.
+
 ## Edge side includes
 
 The ESI implementation in CakePHP could be built as a Helper and DispatcherFilter. The helper would make it easier for developers to generate ESI tags without having to know the details of ESI tags.
@@ -23,11 +25,10 @@ The ESI implementation in CakePHP could be built as a Helper and DispatcherFilte
 $this->Esi->render(['controller' => 'News', 'action' => 'latest']);
 ```
 
-The above would resolve the route, and generate an ESI tag for the `/news/latest` URL. In addition to using the Helper, developers could enable the `EsiFilter` which will resolve & replace `<esi:include />` tags into their respective blocks of content. In addition to the EsiFilter, an `HttpCache` filter would be provided. This would provide a very basic caching reverse proxy for development environments, or hosting where varnish is not available.
+The above would resolve the route, and generate an ESI tag for the `/news/latest` URL. In addition to using the Helper, developers could enable the `PageCache.ReverseProxyFilter` which will resolve & replace `<esi:include />` tags into their respective blocks of content. In addition, the ReverseProxyFilter will provide a basic caching reverse proxy for development environments, or hosting where varnish is not available.
 
 ```php
-DispatcherFactory::add('HttpCache');
-DispatcherFactory::add('Esi');
+DispatcherFactory::add('PageCache.ReverseProxy');
 ```
 
 Would enable ESI tag replacement, and basic reverse proxying. Pages would be cached **before** ESI tags are replaced.
@@ -45,6 +46,8 @@ When a request is received that has a cached response, the response body will be
 Because ESI normally requires a reverse proxy to be built, we'll need a very basic reverse proxy implementation to afford scenarios where Varnish or Squid is not available. This reverse proxy will need to support basic caching scenarios like:
 
 * Using response headers to create cache file durations. If a response does not include caching headers a default of 1 minute would be used.
-* Allowing clients to request fresh data using cache control headers.
+* Allowing clients to request fresh data by sending `Cache-Control: no-cache` in the headers.
+
+
 
 
