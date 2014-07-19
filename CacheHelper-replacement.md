@@ -11,7 +11,7 @@ While CacheHelper has proven useful it has many problems:
 * The helper cannot effectively preserve all the response headers.
 * The solution CacheHelper provides leaves no 'room to grow'. You cannot easily replace it with a beefier system as it is completely custom.
 
-## Replacement Options
+## Replacement Plugin
 
 I think that [ESI(Edge Side Includes)](http://en.wikipedia.org/wiki/Edge_Side_Includes) will provide a robust, flexible and scalable solution to full page caching. Using an ESI based model allows applications to replace a PHP implementation with full fledged servers like Varnish. Only the `esi:include` tag is necessary, as the other parts of the spec pertain to CDN features.
 
