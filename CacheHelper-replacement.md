@@ -34,4 +34,12 @@ Would enable ESI tag replacement, and basic reverse proxying. Pages would be cac
 
 ### ESI tag replacement
 
+When a request is received that has a cached response, the response body will be scanned for `<esi:include />` tags and replace those. Each `esi:include` tag will 
+
+1. Have a sub-request made. 
+2. Each sub-request will have a header set that allows the EsiHelper to disable layout rendering. 
+3. The esi tag will be replaced with the content from the sub-request.
+
 ### Basic HTTP reverse proxy
+
+Because ESI normally requires a reverse proxy to be built, we'll need a very basic reverse proxy implementation to afford scenarios where Varnish or Squid is not available.
