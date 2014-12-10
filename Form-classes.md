@@ -58,11 +58,12 @@ class ContactForm extends Form
 Using a form from a controller would work similar to using an ORM table:
 
 ```php
+// Less verbose API
 $form = new ContactForm();
-if (!$form->errors($this->request->data())) {
-	$form->process();
+if ($form->process($this->request->data())) {
+	// Success!
 } else {
-	// Validation failed.
+	$errors = $form->errors();
 }
 ```
 
