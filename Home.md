@@ -8,14 +8,14 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 #### 3.0 ideas
 
-* [[CacheHelper replacement]]
+* [[CacheHelper replacement]] (scrapped)
 * [[Console framework improvements]](implemented)
 * [[Improve Middleware]](implemented)
 * [[Non static session]](implemented)
 * [[Extensible bake]] (implemented)
 * [[Bake cleanup]] (implemented)
 * [[Model api changes]] (half done)
-* [[Schema subsystem]] (half done. Migration features not started)
+* [[Schema subsystem]] (half done. Migration features not implemented)
 * [[FormHelper cleanup]] (implemented)
 * [[Separate CSRF Component]] (implemented)
 * [[Behavior changes]] (implemented)
@@ -29,6 +29,10 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[Router.next]] (implemented)
 * [[Update bootstrapping]] (implemented)
 * [[Form classes]]
+
+## 3.1 Ideas
+
+* [[Console macros]]
 
 
 This is a forked repository. Have a look at
