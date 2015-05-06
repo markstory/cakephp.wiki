@@ -23,4 +23,10 @@ We could provide a small selection of macros to start with and expand as the com
 * Table - Create well formatted tables. This is already needed in the RouteShell.
 * Progress - Create single line progress bars.
 
+### Macro Conventions
+
+* Macros would live in `App\Shell\Macro` and have the `Macro` suffix.
+* Macros need to implement `output($args)`
+* Macros get the ConsoleIo instance in their constructor.
+
 
