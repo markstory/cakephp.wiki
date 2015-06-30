@@ -34,6 +34,10 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 * [[Console macros]]
 
+## 3.2 Ideas
+
+* [[PSR-7 support]]
+
 
 This is a forked repository. Have a look at
         "cakephp's cakephp wiki":/cakephp/cakephp
