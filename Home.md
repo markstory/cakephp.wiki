@@ -34,8 +34,9 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 * [[Console macros]]
 
-## 3.2 Ideas
+## 3.3 Ideas
 
+* [[Single Table Inheritance Support]]
 * [[PSR-7 support]]
 
 
