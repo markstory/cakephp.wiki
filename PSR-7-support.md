@@ -82,9 +82,11 @@ HttpFactory::dispatcher()->dispatch($request, $response);
 Instead of trying to augment dispatch filters and controllers, we could instead make the CakePHP 'application' a PSR7-compliant component. This new 'application' class would contain the following:
 
 1. Converting/decorating the PSR7 request/response into CakePHP equivalents.
-2. Invoking the dispatch filters.
-3. Invoking the controller.
-4. Extracting the PSR7 response out of the CakePHP response.
+2. Loading any application middleware.
+3. Invoking the dispatch filters. Dispatcher filters would become deprecated.
+4. Applying routing.
+5. Invoking the controller.
+6. Extracting the PSR7 response out of the CakePHP response.
 
 The CakePHP application could be decorated with any number of PSR7 'middleware' layers. This approach has the lowest risk of breaking an existing application as all the application internals remain the same.
 
@@ -151,14 +153,16 @@ class Application
 
 This interface allows middleware stack manipulation similar to that offered by Rails `config.middleware`. The `middleware` hook would be invoked after application setup, but before the request was processed.
 
-### Related Issues
+This approach would allow new middleware objects to receive PSR7 request/response objects. For backwards compatibility reasons, controllers would continue to receive the mutable Request/Response objects. The mutable objects would have their API's expanded to cover the PSR7 interface methods so that in a future release we can deprecate/remove the problematic/redundant features on the present day request/response objects.
+
+## Related Issues
 
 There have been a few related issues come up recently. I think before we try and solve these, we should make a decision on if/how we want to approach PSR-7 middleware, as that could impact how these problems are approached.
 
 * #6925 - Separate Auth from controller logic.
 * #6769 - Separate Cookies from controller component.
 
-### Open Issues
+## Open Issues
 
 * While I've suggested using zend-diactoros, we could either re-implement the interfaces, or use a different implementation. I'm open to anything at this point.
 * Are there other high-level approaches we should consider?
