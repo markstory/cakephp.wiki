@@ -39,6 +39,10 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[Single Table Inheritance Support]]
 * [[PSR-7 support]]
 
+## 3.4 Ideas
+
+* [[PSR-7 request object]]
+
 
 This is a forked repository. Have a look at
         "cakephp's cakephp wiki":/cakephp/cakephp
