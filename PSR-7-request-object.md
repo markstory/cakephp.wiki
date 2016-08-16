@@ -1,0 +1,42 @@
+In 3.3, we added a PSR7 'bridge' component. For 3.4, and beyond I'm proposing that `Cake\Network\Request` also implement the PSR7 `ServerRequestInterface`. This provides a few benefits:
+
+* Consistency across the framework. Both middleware and controllers/components have access to the PSR7 interface methods.
+* More immutable objects. Immutable objects have some nice benefits and having more of them feels like a good thing.
+* Less duplication. Currently our request object, and the PSR7 transformer duplicates a significant amount of code with the diactoros. By adopting the PSR7 features in `Cake\Network\Request` we would be able to remove a large chunck of duplicate code.
+
+I also feel that the PSR7 interfaces help promote consistency across the various PHP frameworks, which is beneficial to new users who have used other PHP frameworks. We of course will continue to offer 'sugar' methods that make using the lower level APIs simpler.
+
+## Dealing with Mixed Mode Requests
+
+Currently out request objects are mutable, while the PSR7 requests are *immutable*. Bridging this gap will not be feasible. Instead we should continue to honor in-place mutation for the existing methods, and offer new immutable interfaces. The various methods to manipulate request data would have their setter mode deprecated.
+
+## Combined Getter/Setters
+
+The various methods to manipulate request data would have their setter mode deprecated. The existing get mode would remain unchanged, while we'd introduce new methods for the setter mode in the conventional PSR7 style:
+
+```php
+// The following would become deprecated
+$request->data('Post.title', 'Some title');
+$request->query('page', 2);
+$request->param('controller', 'Articles');
+```
+
+New setters would be introduced:
+
+```php
+$request = $request->withData('Post.title', 'Some title');
+$request = $request->withQuery('page', 2);
+$request = $request->withParam('controller', 'Articles');
+```
+
+## Deprecate ArrayAccess methods
+
+The ArrayAccess interface was added in 2.x to provide an easier upgrade path from 1.x. It would be officially deprecated in 3.4. It is not possible to support ArrayAccess and immutable objects long term.
+
+## Deprecate magic methods
+
+The magic methods `__get`, `__isset` and `__set` would also be deprecated. These interfaces are infrequently used, and become harder to support in an immutable context.
+
+## Deprecate public properties
+
+The existing public properties `query`, `data`, `here`, `cookies`, `url`, `webroot` would all be deprecated. Instead reads should be done through new/existing public methods. `url`, `here` and `webroot` would be set through `withAttribute()` in the PSR7 interface.
