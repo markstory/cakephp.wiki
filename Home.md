@@ -32,16 +32,16 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 ## 3.1 Ideas
 
-* [[Console macros]]
+* [[Console macros]] (implemented as console helpers)
 
 ## 3.3 Ideas
 
 * [[Single Table Inheritance Support]]
-* [[PSR-7 support]]
+* [[PSR-7 support]] (implemented)
 
 ## 3.4 Ideas
 
-* [[PSR-7 request object]]
+* [[PSR-7 request object]] 
 
 
 This is a forked repository. Have a look at
