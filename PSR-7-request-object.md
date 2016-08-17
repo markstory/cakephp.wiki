@@ -31,12 +31,24 @@ $request = $request->withParam('controller', 'Articles');
 
 ## Deprecate ArrayAccess methods
 
-The ArrayAccess interface was added in 2.x to provide an easier upgrade path from 1.x. It would be officially deprecated in 3.4. It is not possible to support ArrayAccess and immutable objects long term.
+The ArrayAccess interface was added in 2.x to provide an easier upgrade path from 1.x. It would be officially deprecated in 3.4. It is not possible to support ArrayAccess and immutable objects long term. This would break access like:
+
+```php
+$request['controller']; // Access $request->params['controller']
+$request['url']; // Alias for $request->query;
+$request['data']; // Alias for $request->data;
+```
 
 ## Deprecate magic methods
 
-The magic methods `__get`, `__isset` and `__set` would also be deprecated. These interfaces are infrequently used, and become harder to support in an immutable context.
+The current magic methods `__get`, `__isset` would also be deprecated. These interfaces are infrequently used, and become harder to support in an immutable context. This would break access like:
+
+```php
+$request->controller; // Access $request->params['controller']
+```
 
 ## Deprecate public properties
 
 The existing public properties `query`, `data`, `here`, `cookies`, `url`, `webroot` would all be deprecated. Instead reads should be done through new/existing public methods. `url`, `here` and `webroot` would be set through `withAttribute()` in the PSR7 interface.
+
+There are a few potential issues I can see coming up from deprecating public properties. I'm proposing we replace these properties with PSR7 attributes, however, keeping the attributes and public parameters in sync will require using `__get` and `__set`. This kind of approach creates some edge cases around array functions operating on the fake properties.
