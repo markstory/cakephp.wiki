@@ -52,3 +52,18 @@ $request->controller; // Access $request->params['controller']
 The existing public properties `query`, `data`, `here`, `cookies`, `url`, `webroot` would all be deprecated. Instead reads should be done through new/existing public methods. `url`, `here` and `webroot` would be set through `withAttribute()` in the PSR7 interface.
 
 There are a few potential issues I can see coming up from deprecating public properties. I'm proposing we replace these properties with PSR7 attributes, however, keeping the attributes and public parameters in sync will require using `__get` and `__set`. This kind of approach creates some edge cases around array functions operating on the fake properties.
+
+
+# Impact to Existing Framework & Application code
+
+* RequestHandler - Cannot manipulate data in place
+* CsrfComponent - Cannot augment the request to add tokens.
+* SecurityComponent - Cannot augment the request to add tokens.
+
+Each of these components *could* be refactored into a logic class and Component 'binding'. To faciliate PSR7 migration we could add middleware that re-uses the logic classes extracted from each of the components. This approach will 
+
+# Unimpacted Core Components
+
+* AuthComponent - No impact as auth manipulates the session which is not-immutable.
+* FlashComponent - Uses Session
+* CookieComponent - Uses Cookies which go into the Response (which is a separate problem)
