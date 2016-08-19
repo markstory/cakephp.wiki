@@ -54,7 +54,7 @@ The existing public properties `query`, `data`, `here`, `cookies`, `url`, `webro
 There are a few potential issues I can see coming up from deprecating public properties. I'm proposing we replace these properties with PSR7 attributes, however, keeping the attributes and public parameters in sync will require using `__get` and `__set`. This kind of approach creates some edge cases around array functions operating on the fake properties.
 
 
-# Impact to Existing Framework & Application code
+# Impact to Existing Components
 
 Several of the core components would be effected by the change to immutable request objects, and would need re-factoring/re-working. While these updates are not critical for 3.4.0 as we'll continue to support the mutable interfaces, but long term we need to replace the effected components with middleware based solutions.
 
@@ -66,7 +66,7 @@ This component could be replaced entirely by a middleware layer. The component c
 
 The input parsing feature of `RequestHandlerComponent` would need to be moved into middleware. The other features of RequestHandlerComponent could stay in the component.
 
-### beforeRedirect conversion into requestAction()
+### beforeRedirect conversion into requestAction
 
 This feature should be deprecated and planned for removal in 4.x. This feature was missed in the 2.x deprecations and should be removed now.
 
