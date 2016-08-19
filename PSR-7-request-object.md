@@ -56,7 +56,7 @@ There are a few potential issues I can see coming up from deprecating public pro
 
 # Impact to Existing Components
 
-Several of the core components would be effected by the change to immutable request objects, and would need re-factoring/re-working. While these updates are not critical for 3.4.0 as we'll continue to support the mutable interfaces, but long term we need to replace the effected components with middleware based solutions.
+Several of the core components would be effected by the change to immutable request objects, and would need re-factoring/re-working. While these updates are not critical for 3.4.0 as we'll continue to support the mutable interfaces, long term we need to replace the effected components with middleware based solutions.
 
 ## Convert CsrfComponent to Middleware
 
