@@ -56,11 +56,23 @@ There are a few potential issues I can see coming up from deprecating public pro
 
 # Impact to Existing Framework & Application code
 
-* RequestHandler - Cannot manipulate data in place
-* CsrfComponent - Cannot augment the request to add tokens.
-* SecurityComponent - Cannot augment the request to add tokens.
+Several of the core components would be effected by the change to immutable request objects, and would need re-factoring/re-working. While these updates are not critical for 3.4.0 as we'll continue to support the mutable interfaces, but long term we need to replace the effected components with middleware based solutions.
 
-Each of these components *could* be refactored into a logic class and Component 'binding'. To faciliate PSR7 migration we could add middleware that re-uses the logic classes extracted from each of the components. This approach will 
+## Convert CsrfComponent to Middleware
+
+This component could be replaced entirely by a middleware layer. The component could be deprecated entirely, we could recommend people update to the new Middleware layer.
+
+## RequestHandlerComponent Input Parsing
+
+The input parsing feature of `RequestHandlerComponent` would need to be moved into middleware. The other features of RequestHandlerComponent could stay in the component.
+
+### beforeRedirect conversion into requestAction()
+
+This feature should be deprecated and planned for removal in 4.x. This feature was missed in the 2.x deprecations and should be removed now.
+
+## Convert SecurityComponent to Middleware
+
+SecurityComponent token validation could be converted into Middleware as well. The `requireAuth` and `requireSecure` features could be moved into a separate middleware allowing each layer to be more focused on solving specific problems. The underlying token validation and token generation should be moved into a utility class that can be re-used in both the component and middleware layer.
 
 # Unimpacted Core Components
 
