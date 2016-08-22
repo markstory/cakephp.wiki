@@ -1,18 +1,18 @@
-In 3.3, we added a PSR7 'bridge' component. For 3.4, and beyond I'm proposing that `Cake\Network\Request` also implement the PSR7 `ServerRequestInterface`. This provides a few benefits:
+In 3.3, we added a PSR7 'bridge' component. For 3.4, I'm proposing that `Cake\Network\Request` implement the PSR7 `ServerRequestInterface`. This provides a few benefits:
 
-* Consistency across the framework. Both middleware and controllers/components have access to the PSR7 interface methods.
+* Consistency across the framework. Both middleware and controllers/components will have access to the PSR7 interface methods.
 * More immutable objects. Immutable objects have some nice benefits and having more of them feels like a good thing.
-* Less duplication. Currently our request object, and the PSR7 transformer duplicates a significant amount of code with the diactoros. By adopting the PSR7 features in `Cake\Network\Request` we would be able to remove a large chunck of duplicate code.
+* Less duplication. Currently our request object, and the PSR7 transformers duplicate a significant amount of code with diactoros. By adopting the PSR7 features in `Cake\Network\Request` we would be able to remove a large chunk of duplicate code.
 
-I also feel that the PSR7 interfaces help promote consistency across the various PHP frameworks, which is beneficial to new users who have used other PHP frameworks. We of course will continue to offer 'sugar' methods that make using the lower level APIs simpler.
+I also feel that the PSR7 interfaces help promote consistency across different PHP frameworks, which is beneficial to new users who have used other PHP frameworks. We of course will continue to offer additional 'sugar' methods that make using the PSR7 objects more ergonomic. For example setting cache headers will continue to have higher level methods, as the PSR7 interfaces are too low-level.
 
-## Dealing with Mixed Mode Requests
+## Dealing with Mixed Mode Operations in Requests
 
-Currently out request objects are mutable, while the PSR7 requests are *immutable*. Bridging this gap will not be feasible. Instead we should continue to honor in-place mutation for the existing methods, and offer new immutable interfaces. The various methods to manipulate request data would have their setter mode deprecated.
+Currently our request objects are mutable, while PSR7 requests are *immutable*. Bridging this gap will seamlessly is not be feasible. Instead, I'm proposing we take the same approach we took with `Cake\Http\Client\Response`, and continue to honor in-place mutation for the existing methods, while offering new immutable interfaces.
 
 ## Combined Getter/Setters
 
-The various methods to manipulate request data would have their setter mode deprecated. The existing get mode would remain unchanged, while we'd introduce new methods for the setter mode in the conventional PSR7 style:
+The methods that act as both a setter & getter would have their setter mode deprecated. The existing getter mode would remain unchanged, but may be deprecated where there exists a clear overlap with the PSR7 methods. For example `header()` and `getHeaderLine()`. We would introduce new methods for the setter mode in the conventional PSR7 style:
 
 ```php
 // The following would become deprecated
@@ -31,7 +31,7 @@ $request = $request->withParam('controller', 'Articles');
 
 ## Deprecate ArrayAccess methods
 
-The ArrayAccess interface was added in 2.x to provide an easier upgrade path from 1.x. It would be officially deprecated in 3.4. It is not possible to support ArrayAccess and immutable objects long term. This would break access like:
+The ArrayAccess interface was added in 2.x to provide an easier upgrade path from 1.x. This interface would be deprecated in 3.4. It is not possible to support ArrayAccess and immutable objects long term. Long term, this would remove calls like:
 
 ```php
 $request['controller']; // Access $request->params['controller']
@@ -41,7 +41,7 @@ $request['data']; // Alias for $request->data;
 
 ## Deprecate magic methods
 
-The current magic methods `__get`, `__isset` would also be deprecated. These interfaces are infrequently used, and become harder to support in an immutable context. This would break access like:
+The current magic methods `__get`, `__isset` would be deprecated. These interfaces are infrequently used, and become harder to support in an immutable context. This would break access like:
 
 ```php
 $request->controller; // Access $request->params['controller']
@@ -49,14 +49,19 @@ $request->controller; // Access $request->params['controller']
 
 ## Deprecate public properties
 
-The existing public properties `query`, `data`, `here`, `cookies`, `url`, `webroot` would all be deprecated. Instead reads should be done through new/existing public methods. `url`, `here` and `webroot` would be set through `withAttribute()` in the PSR7 interface.
+The existing public properties `query`, `data`, `here`, `cookies`, `url`, `webroot` would be deprecated. Instead data should be read through new/existing public methods. `url`, `here` and `webroot` would be set through `withAttribute()` in the PSR7 interface.
+
+
+*TODO* Outline how this would work better.
 
 There are a few potential issues I can see coming up from deprecating public properties. I'm proposing we replace these properties with PSR7 attributes, however, keeping the attributes and public parameters in sync will require using `__get` and `__set`. This kind of approach creates some edge cases around array functions operating on the fake properties.
 
 
 # Impact to Existing Components
 
-Several of the core components would be effected by the change to immutable request objects, and would need re-factoring/re-working. While these updates are not critical for 3.4.0 as we'll continue to support the mutable interfaces, long term we need to replace the effected components with middleware based solutions.
+Several core components would be effected by the switch to immutable request objects, and would need to be re-factored/re-built. While these updates are not critical for 3.4.0 as we'll continue to support the in-place mutation methods, long term we need to replace the effected components with middleware based solutions, and I think it is important to have plans now on how those updates will be done.
+
+I am not recommending these changes be done in 3.4.0. In order to keep releases smaller, component to middleware changes could be done in 3.5.0.
 
 ## Convert CsrfComponent to Middleware
 
@@ -77,5 +82,5 @@ SecurityComponent token validation could be converted into Middleware as well. T
 # Unimpacted Core Components
 
 * AuthComponent - No impact as auth manipulates the session which is not-immutable.
-* FlashComponent - Uses Session
-* CookieComponent - Uses Cookies which go into the Response (which is a separate problem)
+* FlashComponent - Uses Session data exclusively.
+* CookieComponent - Uses Cookies which go into the Response (which is a separate harder problem).
