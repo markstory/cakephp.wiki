@@ -14,8 +14,8 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[Non static session]](implemented)
 * [[Extensible bake]] (implemented)
 * [[Bake cleanup]] (implemented)
-* [[Model api changes]] (half done)
-* [[Schema subsystem]] (half done. Migration features not implemented)
+* [[Model api changes]] (implemented)
+* [[Schema subsystem]] (implemented. Migration features not implemented in cakephp/cakephp)
 * [[FormHelper cleanup]] (implemented)
 * [[Separate CSRF Component]] (implemented)
 * [[Behavior changes]] (implemented)
@@ -28,7 +28,7 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[Merge variables in 3.0]] (implemented)
 * [[Router.next]] (implemented)
 * [[Update bootstrapping]] (implemented)
-* [[Form classes]]
+* [[Form classes]] (implemented)
 
 ## 3.1 Ideas
 
@@ -41,7 +41,11 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 ## 3.4 Ideas
 
-* [[PSR-7 request object]] 
+* [[PSR-7 request object]] (implemented)
+
+## 3.5 Ideas
+
+* [[Middleware pipelines]]
 
 
 This is a forked repository. Have a look at
