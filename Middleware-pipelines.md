@@ -31,6 +31,8 @@ function routing($routes)
 }
 ```
 
+## Detailed Steps
+
 * `RouteBuilder` would be updated to have new methods for registering middleware into the `RouteCollection`.
 * After routes are matched, `RoutingMiddleware` could fetch the middleware for a given URL similar to how we do scope matching today. `$next = Router::getMiddlewareForRequest($request, $next);`
 * Middleware would be matched by the registered scopes.
