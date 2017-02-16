@@ -1,7 +1,7 @@
 When this was last brought up Jose-Lorenzo wanted middleware integrated into routing. I originally thought this might be really hard, and it still might be, but here is a rough idea of what the API could be:
 
 * The `Cake\Routing\Middleware\RoutingMiddleware` class would take an `Application` as a parameter. If that parameter is provided, the middleware will invoke the `routing` hook method on the application.
-* The `Application::routing()` method would provide an object wrapper for `config/routes.php`  like `Application::bootstrap()` provides for `config/bootstrap.php`. This method would be passed an instance of `Cake\Routing\MiddlewareRoutingBuilder` (name subject to change). Alternatively we could expand the existing `RouteBuilder`.
+* The `Application::routing()` method would provide an object wrapper for `config/routes.php`  like `Application::bootstrap()` provides for `config/bootstrap.php`. Inside this method routes could be connected, much as they are today.
 
 By default the `routing` hook would simply include `config/routes.php`, but it could be overridden as well.
 
@@ -31,6 +31,9 @@ function routing($routes)
 }
 ```
 
-* The `RouteBuilder` could register scopes -> middleware stacks into a collection.
-* The `RoutingMiddleware` could fetch the middleware for a given URL similar to how we do scope matching today.
-* Once middleware if any is found, the `$next` passed to the RoutingMiddleware, could be decorated in the path specific stack and invoked.
+* `RouteBuilder` would be updated to have new methods for registering middleware into the `RouteCollection`.
+* After routes are matched, `RoutingMiddleware` could fetch the middleware for a given URL similar to how we do scope matching today. `$next = Router::getMiddlewareForRequest($request, $next);`
+* Middleware would be matched by the registered scopes.
+* Once found, middleware objects would be added to a new `MiddlewareStack` object.
+* The `$next` parameter would be appended to the `MiddlewareStack` containing route specific middleware.
+* `RoutingMiddleware` would invoke `$next` as it currently does.
