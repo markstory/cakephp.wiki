@@ -17,11 +17,22 @@ public function console(CommandCollection $collection)
 }
 ```
 
+In addition to the hook method a `Console.buildCommands` event would be emitted to enable plugins to register commands by default.
+
 Each added command defines their respective option parsers and sub-commands as they do today. The additional console hook lets us do the following:
 
-1. Deprecate `ShellDispatcher` and 
+1. Deprecate the existing bootstrap process and rely on `Application`
+2. Use `Application::bootstrap()` to bootstrap the application
+3. Use `Application::routes()` to load the HTTP routing so URL generation works.
+4. Use `Application::console()`` to load the console routing.
+5. Use the created CommandCollection to dispatch the CLI command.
 
-* Does Application define console 'routing'?
-* How does that stay backwards compatible? Autodiscovery by default?
-* How does ShellDispatcher load the application? Parameter enables new CLI mode?
-* What does the interface for mounting console commands look like? Look at CLImate and Symfony/Console
+:warning: Finish off what the interface of CommandCollection looks like.
+
+### Changes to ShellDispatcher
+
+:warning: Build this.
+
+### Backwards Compatibility for upgrading applications
+
+* :warning: How does that stay backwards compatible? Autodiscovery by default?
