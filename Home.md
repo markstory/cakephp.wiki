@@ -45,8 +45,9 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 ## 3.5 Ideas
 
-* [[Middleware pipelines]]
-* [[CookieCollections]]
+* [[Middleware pipelines]] (implemented)
+* [[CookieCollections]] (implemented)
+* [[Console Applications]]
 
 
 This is a forked repository. Have a look at
