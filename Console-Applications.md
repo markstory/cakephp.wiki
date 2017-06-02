@@ -39,5 +39,4 @@ To better fit the conventional names used across other frameworks and libraries,
 
 ## Backwards Compatibility for upgrading applications
 
-By leaving the old ShellDispatcher alone, we ensure backwards compatibility.
-* :warning: How does that stay backwards compatible? Autodiscovery by default?
+By leaving the old ShellDispatcher alone, we ensure backwards compatibility. Upgrading applications would replace `bin/cake.php` with a new file from the skeleton, and implement the `console()` hook in their Application if the default auto-discovery was not sufficient.
