@@ -30,9 +30,11 @@ The `CommandCollection` class would provide the following methods:
 - `addCommand($name, $command)` Add a command to the collection.
 - `removeCommand($name)` Remove a command.
 - `hasCommand($name)` Check if a command has been set.
-- `autoDiscover()` Glob the application, and vendor packages for commands.
+- `autoDiscover()` Search the application, and plugins for commands.
+- IteratorInterface for iterating attached commands.
+- Other methods?
 
-The `CommandCollection` will have two commands built in. `help/-h/--help` and `-v/--version` will map to commands that provide their current behavior. Users will be able to replace/remove these commands if they wish.
+The `CommandCollection` will be initialized with two commands. `help/-h/--help` and `-v/--version` will map to commands that provide their current behavior. Users will be able to replace/remove these commands if they wish.
 
 ## Deprecate and replace ShellDispatcher
 
@@ -78,4 +80,4 @@ To better fit the conventional names used across other frameworks and libraries,
 
 ## Backwards Compatibility for upgrading applications
 
-By leaving the old ShellDispatcher alone, we ensure backwards compatibility. Upgrading applications would replace `bin/cake.php` with a new file from the skeleton, and implement the `console()` hook in their Application if the default auto-discovery was not sufficient.
+By leaving `ShellDispatcher` alone, we ensure backwards compatibility. Upgrading applications would replace `bin/cake.php` with a new file from the skeleton, and implement the `console()` hook in their Application if the default auto-discovery was not sufficient.
