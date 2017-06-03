@@ -26,6 +26,9 @@ The `CommandCollection` class would provide the following methods:
 - `addCommand($name, $command)` Add a command to the collection.
 - `removeCommand($name)` Remove a command.
 - `hasCommand($name)` Check if a command has been set.
+- `autoDiscover()` Glob the application, and vendor packages for commands.
+
+The `CommandCollection` will have two commands built in. `help/-h/--help` and `-v/--version` will map to commands that provide their current behavior. Users will be able to replace/remove these commands if they wish.
 
 ## Deprecate and replace ShellDispatcher
 
