@@ -1,10 +1,14 @@
 The `Application` class added in 3.3 is not currently used in the CLI context. This will prevent `Application` from being the canonical way to bootstrap an application, load configuration, define routing and more. To remedy this the Console entry point needs to start using `Application`.
 
+We have also had a number of requests to allow console 'routing' and allow creating standalone CLI tools more easily.
+
 ## Application::console hook
 
-The `Application::console()` hook is called after bootstrapping is complete, and is passed a `CommandCollection` that allows commands to be added and aliases to be set
+By adding a hook method to `Application` we can enable applications to declare their CLI commands or continue using the auto-discovery we have today. The `Application::console()` hook would be called after bootstrapping is complete, and is passed a `CommandCollection` that allows commands to be added and aliases to be set
 
 ```php
+// In App\Application.
+
 public function console(CommandCollection $collection)
 {
    $collection->add('bake', BakeShell::class);
