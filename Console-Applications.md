@@ -21,7 +21,11 @@ In addition to the hook method a `Console.buildCommands` event would be emitted 
 
 Each added command defines its option parser and sub-commands as they do today. The additional console hook lets users define the commands they want loaded, with short aliases, and load commands from plugins. It also makes it easier to split the console libraries into a standalone library.
 
-:warning: Finish off what the interface of CommandCollection looks like.
+The `CommandCollection` class would provide the following methods:
+
+- `addCommand($name, $command)` Add a command to the collection.
+- `removeCommand($name)` Remove a command.
+- `hasCommand($name)` Check if a command has been set.
 
 ## Deprecate and replace ShellDispatcher
 
@@ -32,6 +36,34 @@ Each added command defines its option parser and sub-commands as they do today. 
 3. Use `Application::routes()` to load the HTTP routing so URL generation works.
 4. Use `Application::console()`` to load the console routing.
 5. Use the created CommandCollection to dispatch the CLI command.
+
+A sketch of the new CLI entrypoint is:
+
+```php
+#!/usr/bin/php -q
+<?php
+// Check PHP version from composer.json, or default value.
+$minVersion = '5.6.0';
+if (file_exists('composer.json')) {
+    $composer = json_decode(file_get_contents('composer.json'));
+    if (isset($composer->require->php)) {
+        $minVersion = preg_replace('/([^0-9\.])/', '', $composer->require->php);
+    }
+}
+if (version_compare(phpversion(), $minVersion, '<')) {
+    fwrite(STDERR, sprintf("Minimum PHP version: %s. You are using: %s.\n", $minVersion, phpversion()));
+    exit(-1);
+}
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use App\Application;
+use Cake\Console\CommandRunner;
+
+// Build the runner with an application and root executable name.
+$runner = new CommandRunner(new Application(dirname(__DIR__) . '/config', 'cake');
+exit($runner->run($argv));
+```
 
 ## Rename Shell to Command
 
