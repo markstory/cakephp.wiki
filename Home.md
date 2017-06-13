@@ -48,7 +48,7 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[Middleware pipelines]] (implemented)
 * [[CookieCollections]] (implemented)
 * [[Console Applications]]
-
+* [[New CakePHP Authorization Layer API]]
 
 This is a forked repository. Have a look at
         "cakephp's cakephp wiki":/cakephp/cakephp
