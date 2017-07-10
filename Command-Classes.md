@@ -2,7 +2,7 @@ The current Shell/Tasks classes have a number of rough spots which are mostly du
 
 * Public properties for `args` and `params`. These simple arrays have been partially wrapped with methods, but they are still a bit clunky to use.
 * Subcommands can be tasks or shell methods. Having both options makes it hard to give people clear directions on which approach they should use.
-* TODO add more.
+* The API of Shell is confusing. Feature both methods like `out()` `err()` and `abort()` as well as user land code. Shell has too many concerns.
 
 ## Focused Commands
 
@@ -14,12 +14,26 @@ Sub-commands can be created by mounting commands in a nested fashion. For exampl
 
 If each command is single purpose, we'll need a good way to share logic between commands. We've had good success so far with Traits being utilized to allow access to models, logging and mailers. We can leverage those traits in Commands to cover most of the need for shared logic. In addition to traits, we can improve ShellHelpers to enable more code re-use.
 
-Shared option parser settings is another place where I can see logic needing to be shared. :warning: Still need to solve this problem :warning:
+Shared option parser settings is another place where I can see logic needing to be shared. This can be addressed by enabling option parsers to be standalone classes like we did with validators.
+
+## Command Life-Cycle
+
+Commands would have the following life-cycle:
+
+1. `CommandRunner` locates a command based on the CLI arguments.
+2. `CommandRunner` constructs the command. The `CommandCollection` would be injected if necessary.
+3. The command's OptionParser is created with `getOptionParser()`
+4. CLI options are parsed. An error will be output if required options/arguments are missing.
+5. Help might be displayed if requested.
+6. The `Command.initialize` event would be triggered. Calling the command's `initialize()` hook if defined.
+7. The command's `execute()` method would be called receiving the `InputArguments` and `ConsoleIo` objects as parameters.
+8. The return value of the command would be converted into an exit code, and passed out to the CLI environment.
 
 
-## Event hooks
+## InputArguments class
 
 :warning: TODO
+
 
 ## Command Example
 
@@ -34,5 +48,3 @@ $commands->add('bake', BakeBundle::class);
 ```
 
 :warning: How do bundles work with auto-discovery? :warning:
-
-:warning: TODO
