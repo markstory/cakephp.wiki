@@ -34,11 +34,17 @@ Commands would have the following life-cycle:
 The `InputArguments` class provides an interface for interacting with the parameters and passed arguments in a command. It is passed to commands after the CLI arguments have been parsed, and would feature methods like:
 
 ```php
+// Get all parameters
+$input->getParams();
+
 // Get the parameter. No default option as defaults are defined in the option parser.
 $input->getParam('debug');
 
 // Bool if parameter is defined.
 $input->hasParam('optional_thing');
+
+// Get all arguments
+$input->getArguments();
 
 // Get the first argument
 $input->getArgument(0);
