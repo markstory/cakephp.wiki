@@ -29,13 +29,71 @@ Commands would have the following life-cycle:
 7. The command's `execute()` method would be called receiving the `InputArguments` and `ConsoleIo` objects as parameters.
 8. The return value of the command would be converted into an exit code, and passed out to the CLI environment.
 
-
 ## InputArguments class
 
-:warning: TODO
+The `InputArguments` class provides an interface for interacting with the parameters and passed arguments in a command. It is passed to commands after the CLI arguments have been parsed, and would feature methods like:
+
+```php
+// Get the parameter. No default option as defaults are defined in the option parser.
+$input->getParam('debug');
+
+// Bool if parameter is defined.
+$input->hasParam('optional_thing');
+
+// Get the first argument
+$input->getArgument(0);
+
+// Get arguments by name
+$input->getArgument('classname');
+
+// Bool if argument exists
+$input->hasArgument(0); $input->hasArgument('classname');
+```
+
+## ConsoleIo & ConsoleOptionParser
+
+Theses classes would be unchanged from today. I think the current API of them works pretty well.
 
 
 ## Command Example
+
+An example showing the various classes in concert could look like:
+
+```php
+<?php
+// Namespace change
+namespace App\Command;
+
+use Cake\Console\Command;
+use Cake\Console\ConsoleIo;
+use Cake\Console\InputArguments;
+
+class OrmCacheBuildCommand extends Command
+{
+
+    public function execute(InputArguments $input, ConsoleIo $io)
+    {
+        $schema = $this->getSchema($input->getParam('connection'));
+        if (!$schema) {
+            $io->err('No schema found.');
+            return false;
+        }
+        $tables = $input->getArguments();
+        if (empty($tables)) {
+            $tables = $schema->listTables();
+        }
+        foreach ($tables as $table) {
+            $io->verbose('Building metadata cache for ' . $table);
+            $schema->describe($table, ['forceRefresh' => true]);
+        }
+        $io->out('<success>Cache build complete</success>');
+
+        return true;
+    }
+}
+```
+
+## Subcommands
 
 :warning: TODO
 
