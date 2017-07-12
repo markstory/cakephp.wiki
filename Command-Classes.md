@@ -99,10 +99,6 @@ class OrmCacheBuildCommand extends Command
 }
 ```
 
-## Subcommands
-
-:warning: TODO
-
 ## Command Bundles
 
 If commands are single purpose, we'll want a way for console 'applications' to be built in a way that host applications can easily consume them. Take `bake` as an example. A developer should not have to manually add all of the bake commands to their command list. Instead we'll need a simple way for them to add all the commands as a single bundle.
@@ -112,3 +108,8 @@ $commands->add('bake', BakeBundle::class);
 ```
 
 :warning: How do bundles work with auto-discovery? :warning:
+
+
+## Subcommands
+
+:warning: TODO
