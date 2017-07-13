@@ -32,7 +32,7 @@ Router::scope('/', function (RouteBuilder $routes) {
     $routes->get('/users', ['controller' => 'users', 'action' => 'index'])->applyMiddleware('users');
 
     // .. or apply multiple middleware at once
-    $routes->get('/users', ['controller' => 'users', 'action' => 'index'])->applyMiddleware('users', 'cookie);
+    $routes->get('/users', ['controller' => 'users', 'action' => 'index'])->applyMiddleware('users', 'cookie');
 
     // Maybe you want a different config for POST
     $routes->post('/users', ['controller' => 'users', 'action' => 'index'])->applyMiddleware('users', new UsersMiddleware(/* different config */));
