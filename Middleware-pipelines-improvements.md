@@ -38,3 +38,35 @@ Router::scope('/', function (RouteBuilder $routes) {
     $routes->post('/users', ['controller' => 'users', 'action' => 'index'])->applyMiddleware('users', new UsersMiddleware(/* different config */));
 });
 ```
+
+Another approach would be to change how middleware and scopes work. Instead of a route inheriting the middleware from each parent scope, instead routes only have middleware defined in the closest scope applied. Take the following example:
+
+```php
+Router::scope('/', function($routes) {
+  $routes->applyMiddleware('one', 'two');
+  $routes->scope('/api', function ($routes) {
+    $routes->applyMiddleware('api');
+    $routes->get('/ping');
+  });
+});
+```
+
+In the above example, the `/api/ping` route would only have the 'api' middleware applied. The 'one', 'two' middleware *would not* be applied. This behavior allows us to remove/redefine middleware in nested scopes. Because middleware would need to be defined in nested scopes, we should also add the concept of 'middleware groups'.
+
+```php
+Router::scope('/', function ($routes) {
+  // Add middleware
+  $routes->registerMiddleware('auth', new AuthMiddleware());
+  $routes->registerMiddleware('cookie', ...);
+  // Define the middleware groups
+  $routes->middlewareGroup('web', ['cookie', 'auth']);
+  $routes->middlewareGroup('api', ['auth.api']);
+
+  $routes->applyMiddleware('web');
+
+  $routes->scope('/api', function ($routes) {
+    // Apply the middleware in the api group. Web will not be applied.
+    $routes->applyMiddleware('api');
+  });
+});
+```
