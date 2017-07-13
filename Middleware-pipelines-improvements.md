@@ -3,7 +3,7 @@ A common use case would be, to use an already registered middleware again in a m
 
 Following is a rough sketch on how the api for that could look like.
 
-```
+```php
 Router::scope('/', function (RouteBuilder $routes) {
 
     $routes->registerMiddleware('cookie', new CookieMiddleware(/* config */));
