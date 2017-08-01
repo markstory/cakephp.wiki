@@ -44,5 +44,5 @@ $users->behaviors()->get('SingleTableInheritance')->addType('clowns', 'Clowns');
 ### Prior Art
 
 * [Doctrine](http://doctrine-orm.readthedocs.org/projects/doctrine-orm/en/latest/reference/inheritance-mapping.html#single-table-inheritance)
-* [robertusers/cakephp-table-inheritance](https://github.com/robotusers/cakephp-table-inheritance)
+* [robotusers/cakephp-table-inheritance](https://github.com/robotusers/cakephp-table-inheritance)
 * [Rails](http://api.rubyonrails.org/classes/ActiveRecord/Inheritance.html)
