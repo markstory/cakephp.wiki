@@ -101,15 +101,14 @@ class OrmCacheBuildCommand extends Command
 
 ## Command Bundles
 
-If commands are single purpose, we'll want a way for console 'applications' to be built in a way that host applications can easily consume them. Take `bake` as an example. A developer should not have to manually add all of the bake commands to their command list. Instead we'll need a simple way for them to add all the commands as a single bundle.
+If commands are single purpose, we'll want a way for console 'applications' to be built in a way that host applications can easily consume them. Take `bake` as an example. A developer should not have to manually add all of the bake commands to their command list. Instead we'll need a simple way for them to add all the commands as a single bundle. Self contained console applications will likely come from plugins. We can improve `Application` to handle plugin loading and utilize 'plugin classes' to interact with the application's bootstrapping process to add console commands.
 
-```php
-$commands->add('bake', BakeBundle::class);
-```
-
-:warning: How do bundles work with auto-discovery? :warning:
-
+The core console commands would be added through this 'plugin class' system as well removing the need for autodiscovery as it currently exists for shell classes.
 
 ## Subcommands
 
-:warning: TODO
+Sub-commands do not exist in a single purpose command class system. Instead 'subcommands' are bound to the command collection as commands with spaces in their names.
+
+```php
+$commands->add('bake controller', ControllerCommand::class);
+```
