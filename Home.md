@@ -48,6 +48,9 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[Middleware pipelines]] (implemented)
 * [[CookieCollections]] (implemented)
 * [[Console Applications]] (implemented)
+
+## 3.6 Ideas
+
 * [[Command Classes]]
 * [[New CakePHP Authorization Layer API]]
 
