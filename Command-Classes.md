@@ -101,9 +101,9 @@ class OrmCacheBuildCommand extends Command
 
 ## Command Bundles
 
-If commands are single purpose, we'll want a way for console 'applications' to be built in a way that host applications can easily consume them. Take `bake` as an example. A developer should not have to manually add all of the bake commands to their command list. Instead we'll need a simple way for them to add all the commands as a single bundle. Self contained console applications will likely come from plugins. We can improve `Application` to handle plugin loading and utilize 'plugin classes' to interact with the application's bootstrapping process to add console commands.
+If commands are single purpose, we'll want a way for console 'applications' to be built in a way that host applications can easily consume them. Take `bake` as an example. A developer should not have to manually add all of the bake commands to their command list. Instead we'll need a simple way for them to add all the commands as a single bundle. Self contained console applications will likely come from plugins. We can extend `Application` to handle plugin loading and introduce 'plugin classes' that interact with the application's bootstrapping process to add console commands.
 
-The core console commands would be added through this 'plugin class' system as well removing the need for autodiscovery as it currently exists for shell classes.
+The core console commands could be added through the same 'plugin class' system. This should remove the need to autodiscover commands, as both CakePHP and plugins will use the same system to add their commands. At a high-level, 'plugin classes' would add their console commands *before* `Application::console()` is called so that the application can replace/remove any commands provided by plugins.
 
 ## Subcommands
 
