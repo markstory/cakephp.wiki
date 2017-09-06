@@ -132,8 +132,6 @@ when necessary.
 
 # Policy and gate based authorization
 
-💡 Do we really need Policies and Gates? [Pundit](https://github.com/elabs/pundit) only offers policies, and I think having fewer terms/abstractions will make the initial offering simpler to understand *-mark* 💡 
-
  * **A gate** is the entry to a policy. It will allow you to map an ability (like editing a record) to a resource. A resource can be in theory any object in a system. The gate will pass the identity and ability to a policy based on the object.
  * **A policy** will resolve the ability of an identity to do something with a specific object.
 
