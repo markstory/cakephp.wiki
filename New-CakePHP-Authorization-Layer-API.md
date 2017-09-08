@@ -1,3 +1,4 @@
+
 This is a proposal for a new CakePHP authorization layer. The current AuthComponent couples authorization and authentication into a single component. This has resulted in a complex hard to maintain class that is complected by multiple concerns & adapters for both concerns. Furthermore, the authorization aspects of AuthComponent are coupled to the controller layer, and are not usable in other domain/application layers. Authentication has already been addressed via the new [Authentication plugin](https://github.com/cakephp/authentication). Authorization is currently unsolved.
 
 -----
@@ -42,7 +43,25 @@ class BookmarksController extends AppController
 }
 ```
 
-Authorization is often applied to single records, but can also be applied to Query objects. Applying 'authorization' to query objects often means adding additional conditions/restrictions to the result set so that it only applies to the current user. A high-level example of that could look like:
+If you need more context than a single object to make your authorization
+decision, you can pass additional context to `authorize()`:
+
+```php
+$this->authorize($bookmark, 'update', $more, $context);
+
+// The policy class would look like
+class BookmarkPolicy
+{
+    public function update($user, $bookmark, $more, $context)
+    {
+    }
+}
+```
+
+Authorization is often applied to single records, but can also be applied to
+Query objects. Applying 'authorization' to query objects often means adding
+additional conditions/restrictions to the result set so that it only applies to
+the current user. A high-level example of that could look like:
 
 ```php
 class BookmarksController extends AppController
@@ -53,6 +72,7 @@ class BookmarksController extends AppController
   {
     $query = $this->Bookmarks->find();
     // Apply conditions to restrict to the current user.
+    // PolicyScope will be located based on the query's `repository()`.
     $query = $this->authorizeScope($query);
     $this->set('bookmarks', $this->Paginator->paginate($query));
   }
@@ -71,25 +91,77 @@ The `authorize()` and `authorizeScope` controller methods are provided by the
 `AuthorizeTrait` which add sugar methods allowing you to more easily access the
 current user and its policy classes.
 
-## Policy Classes & Policy Resolution
+## Policy Classes
 
-Policy classes don't have a proper interface, but the default policy resolver
-will apply the following conventions:
+Policy classes don't have a proper interface, but the authorization plugin
+expects the following:
+
+1. Policy methods always a `$user`.
+2. Policy methods may optionally take a `$resource`, and other arguments
+3. Policy methods return `true` when the action is allowed, and `false` when it
+   is not allowed.
+
+Policy Scopes work a bit differently as seen below.
+
+## Policy Resolution
+
+Policy resolution is used to locate policy classes for application objects. By
+default the authorization plugin features a conventions based policy resolver,
+but you can replace the resolver if it doesn't fit your needs.
+
+The conventions based PolicyResolver applies the following conventions:
 
 1. Policies live in `App\Policy`
 2. Policy classes end with the `Policy` class suffix.
-3. Policy class names are based off of the Entity class name.
 
-In addition to the above, any entity not from the Application namespace will
-have the following rules applied:
+Using conventions the default resolver uses the following rules:
 
-1. If a policy in the application is found it will be used. e.g
-   `App\Policy\Bookmarks\BookmarkPolicy` for
-   `Bookmarks\Model\Entity\Bookmark`.
-2. If no application policy can be found, a plugin policy will be checked. e.g.
+#### EntityInterface
+
+1. The entity classname is used to generate the policy class name. e.g
+   `App\Model\Entity\Bookmark` will map to `App\Policy\BookmarkPolicy`
+2. Plugin entities will first check for an application policy e.g
+   `App\Policy\Bookmarks\BookmarkPolicy` for `Bookmarks\Model\Entity\Bookmark`.
+3. If no application override policy can be found, a plugin policy will be checked. e.g.
    `Bookmarks\Policy\Bookmark`
 
-If no policy class can be resolved, an exception will be raised.
+#### QueryInterface
+
+Policy Scopes act on `QueryInterface` objects. They feature only one method
+`apply`. They also feature different conventions/resolution rules:
+
+1. The Query's `repository()` method is used to get the repository.
+2. The repository's class name is used to generate the policy class name. e.g
+   `App\Model\Table\BookmarksTable` will map to
+   `App\Policy\BookmarksTablePolicy`.
+2. Plugin repositories will first check for an application policy e.g
+   `App\Policy\Bookmarks\BookmarksTablePolicy` for `Bookmarks\Model\Table\BookmarksTable`.
+3. If no application override policy can be found, a plugin policy will be checked. e.g.
+   `Bookmarks\Policy\BookmarksTablePolicy`
+
+In all scenarios, if no policy class can be resolved, an exception will be raised.
+
+### Replacing the Policy Resolver
+
+If the conventions based resolver does not fit your needs you can implement your
+own resolver or use the `MapPolicyResolver` when building the middleware:
+
+```php
+$resolver = new ApplicationPolicyResolver();
+$authz = new AuthorizationMiddleware($resolver);
+
+
+// Use the MapPolicyResolver
+$resolver = new MapPolicyResolver([
+    Bookmark::class => BookmarkPolicy::class
+    Human::class => UserPolicy::class
+]);
+$authz = new AuthorizationMiddleware($resolver);
+```
+
+This allows you to integrate the policy resolver with a DI container if you are
+using one, or provide specific mappings between your domain objects and their
+policies.
 
 ## Identity Decoration
 
