@@ -12,14 +12,13 @@ Controllers and Application Services (Domain Services) are the target place wher
 ```php
 class BookmarksController extends AppController
 {
-  use AuthorizeTrait;
 
   public function view($id)
   {
     $bookmark = $this->Bookmarks->get($id);
     // Check that the current user has access to the bookmark.
     // Use conventions to translate from the bookmark class to the matching policy.
-    $this->authorize($bookmark);
+    $this->Authorization->authorize($bookmark);
     $this->set('bookmark', $bookmark);
   }
 }
@@ -30,13 +29,11 @@ By default the policy method is inferred from the controller action. However, yo
 ```php
 class BookmarksController extends AppController
 {
-  use AuthorizeTrait;
-
   public function modify($id)
   {
     $bookmark = $this->Bookmarks->get($id);
     // Use the 'update' policy method.
-    $this->authorize($bookmark, 'update');
+    $this->Authorization->authorize($bookmark, 'update');
 
     // Rest of action.
   }
@@ -73,7 +70,7 @@ class BookmarksController extends AppController
     $query = $this->Bookmarks->find();
     // Apply conditions to restrict to the current user.
     // PolicyScope will be located based on the query's `repository()`.
-    $query = $this->authorizeScope($query);
+    $query = $this->Authorization->authorizeQuery($query);
     $this->set('bookmarks', $this->Paginator->paginate($query));
   }
 }
@@ -84,12 +81,11 @@ After creating the appropriate Policy class, you can use the `authorize()`
 helper like normal:
 
 ```php
-$this->authorize('dashboard', 'view');
+$this->Authorization->authorize('dashboard', 'view');
 ```
 
-The `authorize()` and `authorizeScope` controller methods are provided by the
-`AuthorizeTrait` which add sugar methods allowing you to more easily access the
-current user and its policy classes.
+The `authorize()` and `authorizeQuery` methods are provided by the
+`AuthorizationComponent` which would be provided by a plugin. This component provides a simpler API to find the user, and call `can()` or `authorizeQuery()` on it.
 
 ## Policy Classes
 
@@ -127,7 +123,7 @@ Using conventions the default resolver uses the following rules:
 
 #### QueryInterface
 
-Policy Scopes act on `QueryInterface` objects. They feature only one method
+Query Policies act on `QueryInterface` objects. They feature only one method
 `apply`. They also feature different conventions/resolution rules:
 
 1. The Query's `repository()` method is used to get the repository.
