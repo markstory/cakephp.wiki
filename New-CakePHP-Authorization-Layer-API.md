@@ -193,7 +193,15 @@ However, it should be noted that the decorator approach will break naive
 possible.
 
 The `AuthorizationMiddleware` will allow the `IdentityDecorator` to be customized
-when necessary.
+via an option:
+
+```php
+$middleware = new AuthorizationMiddleware([
+  'identityDecorator' => function ($user) {
+     return new AppIdentityDecorator($user);
+  }
+]);
+```
 
 
 ----
