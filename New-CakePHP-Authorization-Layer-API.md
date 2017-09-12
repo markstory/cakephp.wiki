@@ -68,9 +68,10 @@ class BookmarksController extends AppController
   public function index()
   {
     $query = $this->Bookmarks->find();
+
     // Apply conditions to restrict to the current user.
-    // PolicyScope will be located based on the query's `repository()`.
-    $query = $this->Authorization->authorizeQuery($query);
+    $query = $this->Authorization->authorize('bookmarks', 'index', $query);
+
     $this->set('bookmarks', $this->Paginator->paginate($query));
   }
 }
@@ -84,20 +85,33 @@ helper like normal:
 $this->Authorization->authorize('dashboard', 'view');
 ```
 
-The `authorize()` and `authorizeQuery` methods are provided by the
-`AuthorizationComponent` which would be provided by a plugin. This component provides a simpler API to find the user, and call `can()` or `authorizeQuery()` on it.
+The `authorize()` method are provided by the
+`AuthorizationComponent` which would be provided by a plugin. This component provides a simpler API to find the user, and call `can()` on it.
 
 ## Policy Classes
 
-Policy classes don't have a proper interface, but the authorization plugin
-expects the following:
+Policy classes don't have a defined interface, but the authorization plugin expects the following:
 
 1. Policy methods always a `$user`.
 2. Policy methods may optionally take a `$resource`, and other arguments
-3. Policy methods return `true` when the action is allowed, and `false` when it
+3. Policy methods return `true` or `null` when the action is allowed, and `false` when it
    is not allowed.
+4. If a policy method raises an exception it will be interpreted as an authorization failure.
 
-Policy Scopes work a bit differently as seen below.
+Policy classes also allow for resource wide checks to be applied. If a policy defines the `before` method, it will be called before the policy method is called. This allows you to easily enforce permissions that effect all operations with a resource.
+
+```php
+public function before($user)
+{
+  if (!$user->isSiteAdmin()) {
+    return false;
+  }
+}
+```
+
+If a `before` returns anything other than `false`, the policy method will be invoked.
+
+When an authorization fails a `Cake\Authorization\FailedAuthorizationException` will be raised. The exception will contain the check that failed and resource that failed authorization.
 
 ## Policy Resolution
 
@@ -121,21 +135,7 @@ Using conventions the default resolver uses the following rules:
 3. If no application override policy can be found, a plugin policy will be checked. e.g.
    `Bookmarks\Policy\Bookmark`
 
-#### QueryInterface
-
-Query Policies act on `QueryInterface` objects. They feature only one method
-`apply`. They also feature different conventions/resolution rules:
-
-1. The Query's `repository()` method is used to get the repository.
-2. The repository's class name is used to generate the policy class name. e.g
-   `App\Model\Table\BookmarksTable` will map to
-   `App\Policy\BookmarksTablePolicy`.
-2. Plugin repositories will first check for an application policy e.g
-   `App\Policy\Bookmarks\BookmarksTablePolicy` for `Bookmarks\Model\Table\BookmarksTable`.
-3. If no application override policy can be found, a plugin policy will be checked. e.g.
-   `Bookmarks\Policy\BookmarksTablePolicy`
-
-In all scenarios, if no policy class can be resolved, an exception will be raised.
+If no policy class can be resolved, an exception will be raised.
 
 ### Replacing the Policy Resolver
 
@@ -203,6 +203,11 @@ $middleware = new AuthorizationMiddleware([
 ]);
 ```
 
+## Ensuring Authorization is used
+
+Because calling policy methods is a manual step, it can be forgotten/missed by accident. By enabling the `verifyAuthorization` configuration option of the plugin, you can ensure that during debug mode a policy is always applied. This feature is only intended as a development aid and is not intended as a failsafe.
+
+When the `AuthorizationMiddleware` receives a response, it will raise an exception when a policy was not called. For methods that require no authorization, you can use `$this->Authorize->skipAuthorization()` to mark an action as one that doesn't require explicit authorization.
 
 ----
 
