@@ -24,7 +24,7 @@ class BookmarksController extends AppController
 }
 ```
 
-By default the policy method is inferred from the controller action. However, you can be explicit as well:
+By default the policy method is inferred from the controller action. The policy method is prefixed with `can` prefix. However, you can be explicit as well:
 
 ```php
 class BookmarksController extends AppController
@@ -32,7 +32,7 @@ class BookmarksController extends AppController
   public function modify($id)
   {
     $bookmark = $this->Bookmarks->get($id);
-    // Use the 'update' policy method.
+    // Use the 'canUpdate' policy method.
     $this->Authorization->authorize($bookmark, 'update');
 
     // Rest of action.
@@ -49,7 +49,7 @@ $this->authorize($bookmark, 'update', $more, $context);
 // The policy class would look like
 class BookmarkPolicy
 {
-    public function update($user, $bookmark, $more, $context)
+    public function canUpdate($user, $bookmark, $more, $context)
     {
     }
 }
@@ -92,11 +92,12 @@ The `authorize()` method are provided by the
 
 Policy classes don't have a defined interface, but the authorization plugin expects the following:
 
-1. Policy methods always a `$user`.
-2. Policy methods may optionally take a `$resource`, and other arguments
-3. Policy methods return `true` or `null` when the action is allowed, and `false` when it
+1. Policy methods are prefixed with `can` prefix
+2. Policy methods always take a `$user`.
+3. Policy methods may optionally take a `$resource`, and other arguments
+4. Policy methods return `true` or `null` when the action is allowed, and `false` when it
    is not allowed.
-4. If a policy method raises an exception it will be interpreted as an authorization failure.
+5. If a policy method raises an exception it will be interpreted as an authorization failure.
 
 Policy classes also allow for resource wide checks to be applied. If a policy defines the `before` method, it will be called before the policy method is called. This allows you to easily enforce permissions that effect all operations with a resource.
 
