@@ -22,10 +22,10 @@ Commands would have the following life-cycle:
 
 1. `CommandRunner` locates a command based on the CLI arguments.
 2. `CommandRunner` constructs the command. The `CommandCollection` would be injected if necessary.
-3. The command's OptionParser is created with `getOptionParser()`
-4. CLI options are parsed. An error will be output if required options/arguments are missing.
-5. Help might be displayed if requested.
-6. The `Command.initialize` event would be triggered. Calling the command's `initialize()` hook if defined.
+3. The `Command.initialize` event would be triggered. Calling the command's `initialize()` hook if defined.
+4. The command's OptionParser is created with `getOptionParser()`
+5. CLI options are parsed. An error will be output if required options/arguments are missing.
+6. Help might be displayed if requested.
 7. The command's `execute()` method would be called receiving the `InputArguments` and `ConsoleIo` objects as parameters.
 8. The return value of the command would be converted into an exit code, and passed out to the CLI environment.
 
