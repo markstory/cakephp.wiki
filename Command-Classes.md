@@ -8,7 +8,7 @@ The current Shell/Tasks classes have a number of rough spots which are mostly du
 
 If shells were stripped down their goals are to provide a series of 'commands'. Each command is effectively a callable that can be invoked from the CLI. The callable could have the input/output wrappers passed in removing the need for most state in a command.
 
-Sub-commands can be created by mounting commands in a nested fashion. For example `bake test` could be a name that points to `Bake\Console\Console\TestCommand` while `bake controller` could be a name that resolves to `Bake\Console\Console\ControllerCommand`. Each command can focus on only the task they need to accomplish.
+Sub-commands can be created by mounting commands in a nested fashion. For example `bake test` could be a name that points to `Bake\Command\TestCommand` while `bake controller` could be a name that resolves to `Bake\Command\ControllerCommand`. Each command can focus on only the task they need to accomplish.
 
 ## Code Reuse in Commands
 
@@ -68,7 +68,7 @@ An example showing the various classes in concert could look like:
 ```php
 <?php
 // Namespace change
-namespace App\Console;
+namespace App\Command;
 
 use Cake\Console\Command;
 use Cake\Console\ConsoleIo;
