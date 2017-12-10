@@ -44,7 +44,7 @@ If you need more context than a single object to make your authorization
 decision, you can pass additional context to `authorize()`:
 
 ```php
-$this->authorize($bookmark, 'update', $more, $context);
+$this->Authorization->authorize($bookmark, 'update', $more, $context);
 
 // The policy class would look like
 class BookmarkPolicy
@@ -63,7 +63,6 @@ the current user. A high-level example of that could look like:
 ```php
 class BookmarksController extends AppController
 {
-  use AuthorizeTrait;
 
   public function index()
   {
@@ -85,8 +84,7 @@ helper like normal:
 $this->Authorization->authorize('dashboard', 'view');
 ```
 
-The `authorize()` method are provided by the
-`AuthorizationComponent` which would be provided by a plugin. This component provides a simpler API to find the user, and call `can()` on it.
+The AuthorizationComponent provides a simpler API to find the user, and call `can()` on it.
 
 ## Policy Classes
 
