@@ -3,7 +3,7 @@ This is a proposal for a new CakePHP authorization layer. The current AuthCompon
 
 -----
 
-# Policy Classes & AuthorizeTrait
+# Policy Classes & AuthorizationComponent
 
 ## High-level Usage Example
 
