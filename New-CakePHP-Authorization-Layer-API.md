@@ -132,7 +132,7 @@ Using conventions the default resolver uses the following rules:
 2. Plugin entities will first check for an application policy e.g
    `App\Policy\Bookmarks\BookmarkPolicy` for `Bookmarks\Model\Entity\Bookmark`.
 3. If no application override policy can be found, a plugin policy will be checked. e.g.
-   `Bookmarks\Policy\Bookmark`
+   `Bookmarks\Policy\BookmarkPolicy`
 
 If no policy class can be resolved, an exception will be raised.
 
