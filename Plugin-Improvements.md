@@ -14,3 +14,19 @@ The new plugin initialization should aim to solve the above problems, and have t
 * Enable loading plugins with a single method call.
 * Allow plugins to load configuration, routes, add console commands, and middleware automatically.
 * Allow application developers to disable all of the above and handle those resource types manually.
+
+
+## Plugin App Classes
+
+Encapsulating the default behavior of a plugin can be supported by creating
+plugin 'application' classes. Plugin app classes can be added to the host
+application via a inside its `bootstrap()` hook.
+
+Plugin classes can define the following hook methods:
+
+* `bootstrap()` Load plugin configuration, constants and global event listeners.
+* `console(CommandCollection $commands)` Add console commands for the plugin.
+* `middleware(MiddlewareStack $middleware)` Add middleware for the plugin.
+* `routes(RouterBuilder $routes)` Define routes for the plugin.
+
+:warning: Not even close to done.
