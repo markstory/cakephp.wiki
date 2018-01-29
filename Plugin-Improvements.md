@@ -25,8 +25,62 @@ application via a inside its `bootstrap()` hook.
 Plugin classes can define the following hook methods:
 
 * `bootstrap()` Load plugin configuration, constants and global event listeners.
+  Called after application bootstrapping is complete.
 * `console(CommandCollection $commands)` Add console commands for the plugin.
+  Called after application commands are added to the CommandCollection.
 * `middleware(MiddlewareStack $middleware)` Add middleware for the plugin.
-* `routes(RouterBuilder $routes)` Define routes for the plugin.
+  Called after the application middleware hook is called.
+* `routes(RouterBuilder $routes)` Define routes for the plugin. Called after the
+  application routes have been defined.
 
-:warning: Not even close to done.
+By implementing any of these hook methods, a plugin will have them automatically
+invoked by the application at the appropriate time.
+
+## Loading Plugins
+
+Plugins are added into the application during the application `bootstrap()`. You
+can load plugins by object, or classname:
+
+```php
+// In Application::bootstrap()
+
+// By classname - Accepts all defaults.
+$this->addPlugin(ExamplePlugin::class)
+
+// By object, allows customization
+$plugin = new OtherPlugin($this);
+$this->addPlugin($plugin)
+```
+
+## Taking Control of Plugin Setup
+
+The `PluginApp` base class provides a suite of configuration methods that allow
+the application to disable specific hooks on a plugin as needed:
+
+```php
+$plugin = new ExamplePlugin($application);
+
+// Disable hooks
+$plugin->disableRoutes();
+$plugin->disableMiddleware();
+$plugin->disableConsole();
+$plugin->disableBootstrap();
+
+$application->addPlugin($plugin);
+```
+
+Plugins also accept an array of options in their constructor to disable hooks:
+
+```php
+$plugin = new ExamplePlugin($this, [
+    'routes' => false,
+    'middleware' => false,
+    'console' => false
+]);
+```
+
+### Customizing Plugin Routes
+
+
+
+### Customizing Plugin
