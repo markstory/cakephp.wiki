@@ -52,6 +52,19 @@ $plugin = new OtherPlugin($this);
 $this->addPlugin($plugin)
 ```
 
+Once loaded application plugins are inserted into `Cake\Core\Plugin` for
+backwards compatibility. They are also added to `$application->plugins` which is
+a collection object similar `Cake\Console\CommandCollection` providing accessor
+methods and an iterator. It will also support fetching plugins that match
+ given method support. For example plugins with routing enabled:
+
+```php
+// In the scope of an application object
+foreach ($this->plugins->with('routes') as $plugin) {
+    $plugin->routes($routeBuilder);
+}
+```
+
 ## Taking Control of Plugin Setup
 
 The `PluginApp` base class provides a suite of configuration methods that allow
@@ -81,6 +94,20 @@ $plugin = new ExamplePlugin($this, [
 
 ### Customizing Plugin Routes
 
+Sometimes applications need to apply additional routing scopes around plugin
+routes, or place them higher in the routes file. After disabling automatic route
+loading with `disableRoutes()` a plugin's routes can be loaded in the
+application routes.
 
+```php
+// In Application::routes() or config/routes.php
 
-### Customizing Plugin
+$routes->scope('/plugs', function ($routes) {
+    $routes->loadPlugin('Example');
+});
+```
+
+This leverages the existing plugin route loading method on `RouteBuilder`, and
+the static `Plugin` class to gain access to the correct plugin and invoke it's
+routes hook. In 4.x the `RouteBuilder` can be provided the collection of loaded
+plugins.
