@@ -51,9 +51,13 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 ## 3.6 Ideas
 
-* [[Command Classes]]
-* [[New CakePHP Authorization Layer API]]
-* [[Plugin Improvements]]
+* [[Command Classes]] (implemented)
+* [[New CakePHP Authorization Layer API]] (implemented)
+* [[Plugin Improvements]] (implementeD)
+
+## 3.7 Ideads
+
+* [[PSR16 Cache bridge]]
 
 This is a forked repository. Have a look at
         "cakephp's cakephp wiki":/cakephp/cakephp
