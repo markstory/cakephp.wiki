@@ -82,7 +82,7 @@ and it could also be used in conjunction with DI containers.
 
 ## Dependency Injection Compatibility
 
-The `pool` method makes it reasonably simple to use `Cache` as a factory for
+The `pool` and `getPool()` methods make it reasonably simple to use `Cache` as a factory for
 caching engines in the future. As an example using PHP-Di as a reference:
 
 ```php
@@ -93,7 +93,7 @@ return [
     'MyThing' => DI\autowire(),
 
     // Get a specific cache adapter.
-    'cache.fast' => function(CachePoolRegistry $registry) {
+    'cache.fast' => function(CacheRegistry $registry) {
         return $registry->getPool('fast');
     }
 ];
