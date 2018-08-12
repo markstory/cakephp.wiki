@@ -55,7 +55,7 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[New CakePHP Authorization Layer API]] (implemented)
 * [[Plugin Improvements]] (implementeD)
 
-## 3.7 Ideads
+## 3.7 Ideas
 
 * [[PSR16 Cache bridge]]
 
