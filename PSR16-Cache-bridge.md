@@ -74,16 +74,12 @@ Internally `Cache` would be updated to use `pool` instead of `engine` to reduce
 the amount of churn in 4.0 and attempt to front-load regression testing into
 3.7-betas.
 
-### CacheRegistry::getPool() added.
-
-This new method would provide would allow `CacheRegistry` to manage PSR16
-bridge adapters as they are created. Internally `Cache` would use this method,
-and it could also be used in conjunction with DI containers.
 
 ## Dependency Injection Compatibility
 
-The `pool` and `getPool()` methods make it reasonably simple to use `Cache` as a factory for
-caching engines in the future. As an example using PHP-Di as a reference:
+In 4.x with all Cache engines being PSR16 implementations, the `CacheRegistry`
+can be used as a factory to define named services that can be injected elsewhere.
+As an example using PHP-Di as a reference:
 
 ```php
 // in a service definition file
@@ -98,6 +94,9 @@ return [
     }
 ];
 ```
+
+Using `CacheRegistry` would not be required as individual cache adapters could
+be registered individually.
 
 ## Deprecations for 3.7
 
