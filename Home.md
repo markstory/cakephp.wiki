@@ -55,14 +55,10 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[New CakePHP Authorization Layer API]] (implemented)
 * [[Plugin Improvements]] (implemented)
 
-# 4.1 Ideas
-
-* [[Debug output improvement thoughts]]
-
 ## 3.7 Ideas
 
 * [[PSR16 Cache bridge]]
 
-This is a forked repository. Have a look at
-        "cakephp's cakephp wiki":/cakephp/cakephp
-        for more information.
+## 4.1 Ideas
+
+* [[Debug output improvement thoughts]]
