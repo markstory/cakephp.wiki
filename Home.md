@@ -53,7 +53,11 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 * [[Command Classes]] (implemented)
 * [[New CakePHP Authorization Layer API]] (implemented)
-* [[Plugin Improvements]] (implementeD)
+* [[Plugin Improvements]] (implemented)
+
+# 4.1 Ideas
+
+* [[Debug output improvement thoughts]]
 
 ## 3.7 Ideas
 
