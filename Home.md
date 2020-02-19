@@ -57,8 +57,9 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 ## 3.7 Ideas
 
-* [[PSR16 Cache bridge]]
+* [[PSR16 Cache bridge]] (implemented)
 
 ## 4.1 Ideas
 
 * [[Debug output improvement thoughts]]
+* [[Dependency Injection Container]]
