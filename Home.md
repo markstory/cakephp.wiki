@@ -61,5 +61,5 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 ## 4.1 Ideas
 
-* [[Debug output improvement thoughts]]
+* [[Debug output improvement thoughts]](implemented)
 * [[Dependency Injection Container]]
