@@ -8,7 +8,8 @@ injection container directly it would be useful for application developers.
 As applications increase in complexity they need ways to centralize object creation, reduce coupling
 to dependencies, and have a central place to build reusable objects and the relationships between them.
 
-TODO More problems, and code examples.
+A container solves these problems by acting as a configurable factory for a variety of objects. By 
+fetching objects from the container, the container can resolve dependency trees based on the configured state. Having a central factory makes swapping implementations for testing or refactoring simpler as all the creation logic is located in one place.
 
 ## Proposed Implemenation
 
