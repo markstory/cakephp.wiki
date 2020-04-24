@@ -11,7 +11,7 @@ to dependencies, and have a central place to build reusable objects and the rela
 A container solves these problems by acting as a configurable factory for a variety of objects. By 
 fetching objects from the container, the container can resolve dependency trees based on the configured state. Having a central factory makes swapping implementations for testing or refactoring simpler as all the creation logic is located in one place.
 
-## Proposed Implemenation
+## Proposed Implementation
 
 This proposal does not include the creation of a container implementation. Instead, we should re-use an
 existing container based on PSR-11. Using a PSR-11 container and coupling to those interfaces allow
@@ -41,7 +41,7 @@ Services would be registered during the `register()` hook method implemented on 
 - `register(ContainerInterface $container): ContainerInterface` - Implemented by applications to register their services.
 - `getContainer(): ContainerInterface` - Creates the new container if one has not been created, registers all application and plugin services. Once the container is prepared references to the container will be returned.
 
-Having a new interface ensure that container features are opt-in for standalone http and console applications.
+Having a new interface ensures that container features are opt-in for standalone HTTP and console applications.
 
 #### Plugin Services
 
@@ -57,7 +57,7 @@ The `PluginInterface::VALID_HOOKS` constant would be updated to include the `reg
 
 ### Tagged and Deferred Services
 
-Most of the container options listed below offer the creation of deferred, and tagged services, which enables applications with many services to improve performance and customization. 
+Most of the container options listed below offer the creation of deferred and tagged services, which enables applications with many services to improve performance and customization. 
 
 ### Configuration Service
 
