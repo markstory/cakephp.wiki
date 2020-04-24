@@ -38,31 +38,34 @@ Services would be registered during the `register()` hook method implemented on 
 `BaseApplication` and `BasePlugin` classes. Application classes would implement a new interface,
 (`ContainerApplicationInterface`). This interface would define the following methods:
 
-- `register(ContainerInterface $container): ContainerInterface`
-- `getContainer(): ContainerInterface`
+- `register(ContainerInterface $container): ContainerInterface` - Implemented by applications to register their services.
+- `getContainer(): ContainerInterface` - Creates the new container if one has not been created, registers all application and plugin services. Once the container is prepared references to the container will be returned.
 
-Having a new interface ensure that container features are opt-in for standalone
-http and console applications.
+Having a new interface ensure that container features are opt-in for standalone http and console applications.
 
-We would also need a new interface for plugin classes. The new interface would define
-the following methods:
+#### Plugin Services
 
-- `register(ContainerInterface $container): ContainerInterface`
+Plugins would be able to register services in an application's container. Plugins would have a `register` hook method called *after* the application services are registered.
 
-A new interface is required as we cannot change the `PluginInterface` due to
-backwards compatibility concerns. Both interfaces should implement the same signature
-so that methods on applications and plugins are consistent reducing human memory requirements.
+```
+register(ContainerInterface $container): ContainerInterface
+```
 
-Most of the container options listed below offer the creation of deferred, and
-tagged services, which enables applications with many services to improve
-performance and customization. 
+Would be the signature of `BasePlugin::register()`. The `register()` method would be implemented on `BasePlugin` and added to the `PluginInterface` via a `@method` annotation because of backwards compatibility. Adding another interface is an alternative approach but I'd prefer to avoid it as it adds complexity and most plugins inherit from `BasePlugin` anyways.
+
+The `PluginInterface::VALID_HOOKS` constant would be updated to include the `register` value. This is required to enable `with('register')` to work.
+
+### Tagged and Deferred Services
+
+Most of the container options listed below offer the creation of deferred, and tagged services, which enables applications with many services to improve performance and customization. 
 
 ### Configuration Service
 
 If possible, CakePHP would register the state of `Configure` as a 'service'.
 Doing so allows services to access configuration information without having to
 refer to `Configure`. Because DI containers are class/interface based, configuration
-data would be wrapped in a wrapper class that includes the following methods:
+data would be wrapped in a wrapper class (`Config`, `ConfigData` or `Configuration`)
+that includes the following methods:
 
 - `has(string $key): bool` Test for a value.
 - `get(string $key, $default = null): mixed` Read a value.
@@ -75,6 +78,25 @@ Controllers and Commands would receive registered services as constructor argume
 parameters to action methods. The construction of controllers and commands is contained
 within factory classes which can both easily be passed `Application` references. The same
 is true of command execution and controller action invocation.
+
+An example controller action using injection would be:
+
+```php
+function index(RepositoryService $repos)
+{
+  // RepositoryService would be injected from the container.
+  $records = $repos->findAll($user);
+}
+```
+
+If a controller action accepts passed parameters, services would be appended to the *end* of the argument list:
+
+```php
+function edit(int $pullRequestId, int $commentId, RepositoryService $repos)
+{
+  // method body.
+}
+```
 
 ### Container Library Options
 
