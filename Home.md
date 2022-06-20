@@ -30,36 +30,36 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 * [[Update bootstrapping]] (implemented)
 * [[Form classes]] (implemented)
 
-## 3.1 Ideas
+#### 3.1 Ideas
 
 * [[Console macros]] (implemented as console helpers)
 
-## 3.3 Ideas
+#### 3.3 Ideas
 
 * [[Single Table Inheritance Support]]
 * [[PSR-7 support]] (implemented)
 
-## 3.4 Ideas
+#### 3.4 Ideas
 
 * [[PSR-7 request object]] (implemented)
 
-## 3.5 Ideas
+#### 3.5 Ideas
 
 * [[Middleware pipelines]] (implemented)
 * [[CookieCollections]] (implemented)
 * [[Console Applications]] (implemented)
 
-## 3.6 Ideas
+#### 3.6 Ideas
 
 * [[Command Classes]] (implemented)
 * [[New CakePHP Authorization Layer API]] (implemented)
 * [[Plugin Improvements]] (implemented)
 
-## 3.7 Ideas
+#### 3.7 Ideas
 
 * [[PSR16 Cache bridge]] (implemented)
 
-## 4.1 Ideas
+#### 4.1 Ideas
 
 * [[Debug output improvement thoughts]] (implemented)
-* [[Dependency Injection Container]]
+* [[Dependency Injection Container]] (implemented)
