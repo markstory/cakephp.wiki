@@ -66,4 +66,8 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 
 #### 4.5 Ideas
 
-* [[Minimal Database Replication API]]
+* [[Minimal Database Replication API]] (implemented with several improvements from other maintainers)
+
+#### 5.0 Ideas
+
+* [[ORM query expression builders]]
