@@ -9,9 +9,9 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 #### 3.0 ideas
 
 * [[CacheHelper replacement]] (scrapped)
-* [[Console framework improvements]](implemented)
-* [[Improve Middleware]](implemented)
-* [[Non static session]](implemented)
+* [[Console framework improvements]] (implemented)
+* [[Improve Middleware]] (implemented)
+* [[Non static session]] (implemented)
 * [[Extensible bake]] (implemented)
 * [[Bake cleanup]] (implemented)
 * [[Model api changes]] (implemented)
