@@ -1,4 +1,4 @@
-With namespaced functions, I think we are at a place where we could offer a more succinct and expressive ORM. We can take code
+With namespaced functions, I think we are at a place where we could offer a more succinct and expressive Database API & ORM. We can take code
 like: 
 
 ```php
@@ -15,10 +15,10 @@ $query->select([
 And convert it into
 
 ```php
-use function Cake\ORM\Query\countExpr;
-use function Cake\ORM\Query\dateFormat;
-use function Cake\ORM\Query\identifier;
-use function Cake\ORM\Query\literal;
+use function Cake\Database\Query\countExpr;
+use function Cake\Database\Query\dateFormat;
+use function Cake\Database\Query\identifier;
+use function Cake\Database\Query\literal;
 
 $query->select([
     'total' => countExpr('DISTINCT process_id'),
@@ -36,7 +36,7 @@ interface QueryFunctionBuilder() {
     public function __construct(...$args) {
     }
 
-    // Called by Database\Query and Orm\Query when a function builder is added to the query.
+    // Called by Database\Query when a function builder is added to the query.
     public function build(Cake\Database\Query $query): Cake\Database\Query
     {
         // Use the existing imperative pattern to modify the query.
@@ -45,3 +45,23 @@ interface QueryFunctionBuilder() {
 ```
 
 This interface also gives us an extensible interface that application developers can use to build their own typehinted DSL to build queries.
+
+### Functions to include
+
+Basic builders:
+
+- `identifier($column)` creates an `IdentifierExpression`.
+- `literal($value)` creates a `QueryExpression`.
+
+Comparison operators:
+
+- `isNull($field)` proxies `QueryExpression` method.
+- `isNotNull($field)` proxies `QueryExpression` method.
+- `like()` proxies `QueryExpression` method.
+- `notLike()` proxies `QueryExpression` method.
+- `exists()` proxies `QueryExpression` method.
+- `notExists()` proxies `QueryExpression` method.
+- `between()` proxies `QueryExpression` method.
+
+I think we should intentionally avoid providing functions that cover common keywords/operators. The risk of creating difficult to read code is too high. We could use suffix/prefixes on the functions to disambiguate the Database API functions. Many of the function on `FunctionBuilder` should only have global functions added if we can find a prefix or suffix.
+
