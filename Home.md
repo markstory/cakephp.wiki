@@ -71,3 +71,4 @@ The wiki pages here are mostly notes and in progress ideas that I needed to writ
 #### 5.0 Ideas
 
 * [[ORM query expression builders]]
+* [[ORM entity values]]
